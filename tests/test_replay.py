@@ -5,10 +5,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))
 from replay_results import compute, eligible, index_rows, number, rows
+from verify_package import compare_payload
 
 
 class ReplayTests(unittest.TestCase):
+    def test_result_comparison_allows_only_float_roundoff(self):
+        compare_payload({"x": 0.13054683595845684}, {"x": 0.1305468359584569})
+        with self.assertRaises(ValueError):
+            compare_payload({"x": 0.13}, {"x": 0.1300000001})
+        with self.assertRaises(ValueError):
+            compare_payload({"x": 1.0}, {"x": float("nan")})
+
+    def test_result_comparison_keeps_counts_and_structure_exact(self):
+        for actual in ({"n": 211}, {"n": 210.0}, {}, {"n": 210, "extra": 0}):
+            with self.assertRaises(ValueError):
+                compare_payload({"n": 210}, actual)
+
     def test_published_keyword_table(self):
         expected = {
             "retrieval": (131, .939, .000, .000, .425),

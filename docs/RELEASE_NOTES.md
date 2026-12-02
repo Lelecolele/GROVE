@@ -27,9 +27,13 @@ Validated on Windows with Python 3.13.5, NumPy 2.1.3, pandas 2.2.3, and Matplotl
 - 11/11 traceability assertions and no affirmative forbidden-overclaim matches.
 - 451-row scatter reconstruction: Spearman 0.5365; 130 opposing quadrants, split 65/65.
 - Five-system leaderboard and 210-pair ESM3 output JSON exactly match the released results after regeneration.
-- Six-system keyword comparison recomputed from candidate-level data; six regression/input-validation tests pass.
+- Six-system keyword comparison recomputed from candidate-level data; eight regression/input-validation tests pass.
 - Four supplementary figures rebuilt successfully in an isolated copy.
 - Main and supplementary manuscript sources compile to 8 and 13 pages in an isolated copy.
 - Text privacy/credential scan and PDF metadata scan found no flagged payload items; local Markdown links resolve.
 
 These checks establish release integrity and the stated replay results. They do not establish biological validity, independent scientific review, or fresh end-to-end model regeneration.
+
+## Cross-version verification correction
+
+The initial hosted run passed on Python 3.12 but failed exact JSON equality on Python 3.10 after all scientific checks passed. Local Python 3.10 reproduction isolated two floating-point differences in paired MRR (5.56e-17 and 2.78e-17). Result comparison now checks all fields and allows only finite-float absolute roundoff of 1e-14; discrete values, structure, input hashes, and the scientific protocols remain exact. Regression tests reject larger numeric changes and mismatched counts/types.

@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import shutil
 import subprocess
 import sys
@@ -10,6 +11,28 @@ import tempfile
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent
+
+
+def compare_payload(expected, actual, path="result"):
+    """Compare every field, allowing only float roundoff across Python versions."""
+    if type(expected) is not type(actual):
+        raise ValueError(f"Result type differs: {path}")
+    if isinstance(expected, dict):
+        if expected.keys() != actual.keys():
+            raise ValueError(f"Result keys differ: {path}")
+        for key in expected:
+            compare_payload(expected[key], actual[key], f"{path}/{key}")
+    elif isinstance(expected, list):
+        if len(expected) != len(actual):
+            raise ValueError(f"Result length differs: {path}")
+        for index, (left, right) in enumerate(zip(expected, actual)):
+            compare_payload(left, right, f"{path}/{index}")
+    elif isinstance(expected, float):
+        if not (math.isfinite(expected) and math.isfinite(actual)
+                and math.isclose(expected, actual, rel_tol=0, abs_tol=1e-14)):
+            raise ValueError(f"Numeric result differs beyond float roundoff: {path}")
+    elif expected != actual:
+        raise ValueError(f"Result differs: {path}")
 
 
 def verify_manifest(root=ROOT):
@@ -64,9 +87,9 @@ def main():
             print(f"[PASS] {label}", flush=True)
         for name in ("grove_w2_leaderboard_5sys.json", "grove_esm3_conditioned_matched_audit.json"):
             relative = Path("data/processed") / name
-            if json.loads((ROOT / relative).read_text()) != json.loads((sandbox / relative).read_text()):
-                raise RuntimeError(f"Recomputed result differs from released artifact: {name}")
-        print("[PASS] regenerated leaderboard and matched-pair JSON equal released results", flush=True)
+            compare_payload(json.loads((ROOT / relative).read_text()),
+                            json.loads((sandbox / relative).read_text()), name)
+        print("[PASS] all regenerated result fields match (float absolute tolerance 1e-14)", flush=True)
     verify_manifest()
     print("[PASS] tracked inputs unchanged; no model inference was run", flush=True)
 

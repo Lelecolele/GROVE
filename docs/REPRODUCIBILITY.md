@@ -11,7 +11,7 @@ Run `python verify_package.py` from the repository root after installing `requir
 | Manuscript numerical/protocol assertions | `src/grove_final_manuscript_claim_gate.py` | 280/280 |
 | Traceability and claim wording | `src/grove_reviewer_audit.py` | 11/11; no forbidden affirmative overclaim matches |
 | Structural scatter | `paper/figures/build_fig3_data.py` | 451 rows; Spearman 0.5365; 130 opposing quadrants, split 65/65 |
-| Five-system complete RC | `src/grove_w2_leaderboard_5sys.py` | Recomputed JSON equals retained JSON |
+| Five-system complete RC | `src/grove_w2_leaderboard_5sys.py` | All fields match; floating-point tolerance 1e-14 |
 | Matched ESM3 | `src/grove_esm3_conditioned_matched_audit.py` | 210 pairs; complete RC 0.495238 → 0.633333 |
 | Six-system keyword table | `scripts/replay_results.py` | README table reproduced from rows |
 
@@ -38,3 +38,7 @@ The matched ESM3 audit uses 10,000 specification-level bootstrap resamples, base
 ## Maintenance
 
 `MANIFEST.sha256` covers every released payload except itself. Intentional edits require regenerating the manifest before verification. Use `python scripts/update_manifest.py`, then review the diff and rerun the verifier. Regenerating hashes certifies bytes, not scientific correctness.
+
+## Cross-version numerical equality
+
+Python 3.10 and 3.12+ can differ in the last floating-point bits when summing the same retained scores. The release check compares every JSON field, requires exact types, counts, keys, strings, and hashes, and allows an absolute tolerance of 1e-14 for finite floating-point values only. A local Python 3.10 reproduction found two differences in the paired MRR summary, at most 5.56e-17. No reference thresholds, bootstrap samples, candidate counts, or published precision change.

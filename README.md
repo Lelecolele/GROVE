@@ -60,7 +60,7 @@ On **210 matched ESM3 specification pairs**, complete RC increases from 0.495 to
 | Component | Included | Verification scope |
 |---|---|---|
 | Processed candidate, score, rank, and summary tables | Yes | Hashes, consistency checks, selected row-level recomputation |
-| Keyword comparison and matched ESM3 analysis | Yes | CPU replay and exact comparison with retained result JSON |
+| Keyword comparison and matched ESM3 analysis | Yes | CPU replay and field-wise comparison with retained result JSON |
 | Structural scatter and supplementary figure builders | Yes | CPU replay; supplementary rendering also requires LaTeX |
 | Historical scorer entry points | Yes | Portable path configuration; no fresh model inference in release validation |
 | Manuscript and supplement source snapshot | Yes | Retained anonymous submission source, not a camera-ready edition |
