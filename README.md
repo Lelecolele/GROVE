@@ -6,9 +6,9 @@ Code, processed data, and evaluation tools for **GROVE: Rethinking Evaluation of
 
 A protein sequence can score well against a functional description because it responds to the target, resembles a known reference protein, or matches many descriptions equally well. **GROVE separates these explanations.** Given generated sequences, their assigned specifications, a shared scorer, and a declared reference database, it reports two complementary audits: reference control and same-task target ranking. Structural and annotation evidence stays visible as supporting context.
 
-<p align="center">
-  <img src="docs/assets/workflow.png" alt="GROVE: reference control and same-task target ranking, with separate structural and annotation diagnostics" width="100%">
-</p>
+[![GROVE: reference control and same-task target ranking, with separate structural and annotation diagnostics](docs/assets/workflow.svg)](docs/assets/workflow.svg)
+
+[View full-size figure](docs/assets/workflow.svg) · [PDF](paper/figures/figure1_workflow_static.pdf) · [PNG](docs/assets/workflow.png)
 
 This repository contains the manuscript-aligned processed tables, scorer entry points, analysis scripts, and figure builders. The released ranking table contains **3,061 candidate rows** across three evaluation scopes. The main results can be checked on a CPU using the retained scores; new model scoring requires external assets.
 

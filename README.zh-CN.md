@@ -6,9 +6,9 @@
 
 蛋白质序列与功能描述的匹配分数很高，可能源于对目标功能的响应，也可能源于与已知参考蛋白相似，或对许多描述都具有较高匹配度。**GROVE 将这些解释分开评估。** 给定候选序列、指定功能、共享评分模型和声明的参考数据库，GROVE 分别报告参考控制与同任务目标排序，并保留结构和注释作为辅助证据。
 
-<p align="center">
-  <img src="docs/assets/workflow.png" alt="GROVE 的参考控制、同任务目标排序与辅助诊断流程" width="100%">
-</p>
+[![GROVE 的参考控制、同任务目标排序与辅助诊断流程](docs/assets/workflow.svg)](docs/assets/workflow.svg)
+
+[查看完整大图](docs/assets/workflow.svg) · [PDF](paper/figures/figure1_workflow_static.pdf) · [PNG](docs/assets/workflow.png)
 
 仓库提供与论文对应的处理后数据、评分入口、分析脚本和图形生成代码。已发布的排序表包含三个评测范围内的 **3,061 条候选记录**。主要结果可基于保留分数在 CPU 上复核；重新运行模型评分需要另行配置外部资源。
 
