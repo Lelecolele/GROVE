@@ -1,0 +1,741 @@
+
+\def\aaaianonymous{true}
+
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+    
+\ifdefined\aaaianonymous
+    \usepackage[submission]{aaai2027}
+\else
+    \usepackage{aaai2027}
+\fi
+
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+\setcounter{secnumdepth}{0}
+
+\title{GROVE: Rethinking Evaluation of Function-Conditioned Protein Design—Target Specificity or Reference Overlap?}
+
+\author{
+    Anonymous Authors
+}
+\affiliations{
+    Anonymous Institution
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+
+Function-conditioned protein design turns a functional specification, such as a
+natural-language description or a set of ontology terms, into a protein sequence
+meant to carry that function. Benchmarks report protein--text alignment beside
+foldability, novelty, and diversity, but broad coverage does not attribute a
+high alignment score to its cause: it may reflect genuine response to the
+target, resemblance to a protein already in the reference database, or broad
+compatibility with many specifications. On public
+PDFBench outputs, an exact-retrieval probe outscores the evaluated generators on
+alignment in both task settings, while unconditioned protein language models
+stay below the reference-similarity threshold yet rank their assigned
+specification near chance among same-task alternatives. Removing near-duplicates
+and establishing target specificity are therefore different requirements.
+We introduce GROVE, which reports a candidate-level diagnostic vector built from
+two complementary audits. \emph{Reference control} asks whether a candidate
+favors its specification over a fixed control without closely matching a
+declared reference. \emph{Same-task target ranking} asks whether its
+specification outranks every alternative in the task. Structural and annotation
+evidence is retained as separate supporting context. Conditioning a generator on
+InterPro annotations improves both audits together, and GROVE separates three
+cases that a single score conflates: exact retrieval, reference-distant but
+specification-insensitive generation, and a scorer-consistent signature of
+functional conditioning.
+\end{abstract}
+
+\section{Introduction}
+
+Function-conditioned protein design seeks to generate protein sequences that
+satisfy a functional specification, such as a natural-language description,
+Gene Ontology terms \cite{ashburner2000go,geneontology2026}, or InterPro
+protein-family and domain annotations \cite{blum2025interpro}. Expressing desired
+biological roles directly as conditioning information has motivated multimodal
+systems that jointly model protein sequence, structure, and function
+\cite{hayes2025esm3}. As these systems improve, evaluation must answer more than
+whether a candidate receives a high score: it must determine what evidence
+produced that score and whether the evidence is specific to the requested
+function.
+
+Current benchmarks already report candidate quality across several axes,
+including protein--text alignment, predicted foldability, novelty, and
+diversity \cite{kuang2025pdfbench}. Widening that panel does not by itself
+attribute a score to its cause. Foldability concerns structural plausibility,
+whereas alignment measures compatibility between a sequence and a functional
+specification. Crucially, a high alignment score can arise because the candidate
+responds specifically to the target, resembles an annotated reference protein,
+or is broadly compatible with many specifications. Filtering out close
+references addresses only the second possibility: a reference-distant candidate
+may still fail to distinguish its assigned function from alternatives. The
+central evaluation problem is therefore one of attribution---determining whether
+a candidate's apparent success is supported by target-specific evidence rather
+than reference overlap or nonspecific compatibility. This is the
+shortcut-learning problem \cite{geirhos2020shortcut} in benchmark form, as
+hypothesis-only baselines once revealed for natural language inference
+\cite{gururangan2018annotation}: showing that a candidate is right for the
+right reason \cite{ross2017right} requires controls that isolate the intended
+signal.
+
+To make this attribution explicit, we introduce GROVE
+(\textbf{G}enerator \textbf{R}eference-\textbf{O}verlap
+\textbf{V}ector \textbf{E}valuation), a candidate-level evaluation framework
+that reports a short diagnostic vector instead of a scalar validity score. The
+vector contains the separately reported outcomes of two complementary core
+audits. \emph{Reference control} asks whether a candidate favors its assigned
+specification over a fixed control without closely matching a declared
+reference. \emph{Same-task target ranking} asks whether the assigned
+specification scores above the alternative specifications in the same task.
+Predicted structural quality and domain or ontology evidence are retained as
+supporting diagnostics rather than treated as a third core audit. Because every
+field is kept, a candidate that does not pass is attributable to a specific
+cause---ineligibility, an unfavorable control margin, or reference
+overlap---instead of an unexplained low score (Figure~\ref{fig}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/figure1_workflow_static.pdf}
+\caption{Overview of GROVE. The framework reports two complementary core
+audits---reference control and same-task target ranking---together with
+supporting structural and annotation diagnostics. Their separately reported
+outcomes form a candidate-level diagnostic vector rather than a scalar validity
+score.}
+\label{fig}
+\end{figure*}
+
+We apply GROVE to fixed public outputs from PDFBench
+\cite{kuang2025pdfbench}. When evaluated on the same specifications, an
+exact-reference retrieval probe surprisingly receives higher protein--text
+alignment than the evaluated generators; on the keyword task, it also achieves
+the strongest own-target ranking while exactly reproducing declared reference
+proteins. This shows that target compatibility alone does not establish
+independence from known references. The converse also occurs: unconditioned
+protein language models remain below the declared reference-similarity threshold
+but rank their assigned specifications near random among same-task alternatives.
+Reference distance alone therefore does not establish target specificity. Nor
+is the resulting gap confined to probes and controls: on the benchmark's own
+published CFP-Gen outputs, three quarters of the candidates that clear the
+declared reference-similarity filter still fail to place their assigned
+specification in the top five of the 260-specification pool. In a matched ESM3
+comparison, conditioning on InterPro annotations improves both
+reference-control passage and same-task target ranking, providing positive
+evidence that the two audits register stronger use of functional conditioning.
+Reference overlap and target specificity must therefore be evaluated jointly
+but reported separately.
+
+Our contributions are as follows:
+\begin{itemize}
+\item \textbf{An evaluation diagnosis.}
+We show that exact-reference retrieval can dominate protein--text alignment,
+while reference-distant unconditioned outputs can remain insensitive to
+their assigned specifications. These opposing signatures expose a shared
+attribution gap that alignment or reference distance alone cannot resolve.
+
+\item \textbf{A candidate-level evaluation framework.}
+We introduce GROVE, which reports reference control and same-task target
+ranking as complementary core audits while retaining structural and
+domain-level evidence as supporting diagnostics.
+
+\item \textbf{An audit of a public benchmark.}
+We instantiate GROVE on PDFBench and separate the diagnostic signatures of
+exact retrieval, unconditioned generation, and explicit functional
+conditioning. The audit is deliberately confined to fixed public outputs so
+that every reported value is traceable to a released artifact. Because the
+reference gate, control mapping, and ranking pool are declared rather than
+assumed, the same protocol transfers to any benchmark that declares them.
+
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Function-conditioned protein generation.}
+Autoregressive protein language models such as ProtGPT2 and ProGen2 learn from
+natural sequence distributions and generate plausible candidates without an
+explicit target-function prompt
+\cite{ferruz2022protgpt2,nijkamp2023progen2}. More recent multimodal systems
+couple generation to natural-language descriptions or structured functional
+annotations. ProteinDT aligns protein sequences with text through ProteinCLAP
+and generates sequences from the resulting multimodal representation
+\cite{liu2025text}. ESM3 jointly models sequence, structure, and function,
+allowing generation from partial functional prompts
+\cite{hayes2025esm3}. Related lines of work retrieve evolutionary context to
+support function prediction \cite{truong2025poet2}, align protein structures
+with functional text for retrieval \cite{wu2025proteinlanguage}, and study the
+design space of multimodal protein language models
+\cite{hsieh2025multimodalplm}. These systems make responsiveness to the
+conditioning specification a distinct evaluation requirement, rather than a
+consequence of sequence plausibility or predicted foldability.
+
+\paragraph{Evaluation of function-conditioned design.}
+PDFBench provides a unified evaluation of description- and keyword-guided
+protein generation across plausibility, foldability, protein--text alignment,
+similarity, novelty, and diversity \cite{kuang2025pdfbench}. ProteinBench
+\cite{ye2024proteinbench} and PFMBench \cite{gao2025pfmbench} broaden coverage
+further, scoring protein foundation models across many tasks and quality
+dimensions. These benchmarks establish what a system achieves on average;
+GROVE asks the complementary question of what evidence supports an individual
+candidate. Protein--text
+models such as ProteinCLAP \cite{liu2025text} and ProTrek
+\cite{su2024protrek} support this evaluation by measuring sequence--text
+compatibility in a learned representation space. Nearest-reference identity
+instead measures a candidate's relation to a particular reference set and
+search configuration, while structural confidence \cite{lin2023evolutionary}
+and functional annotations \cite{blum2025interpro} provide additional but
+different forms of computational evidence. These signals are complementary
+rather than interchangeable: an alignment score does not encode candidate
+provenance or preference for the intended specification over alternatives,
+whereas low reference identity alone does not establish target-specific
+behavior.
+
+\paragraph{Positioning of GROVE.}
+Existing multi-metric benchmarks broaden evaluation coverage and support
+system-level comparison. GROVE addresses the complementary question of what
+evidence supports an individual candidate's apparent success. Its two core
+audits report overlap with a declared reference set and preference for the
+candidate's own specification over same-task alternatives, while structural
+and domain evidence is kept as separate supporting context. This
+candidate-level diagnostic view distinguishes exact
+retrieval from reference-distant but specification-insensitive behavior without
+combining heterogeneous signals into another aggregate quality score.
+\section{GROVE Method}
+\label{sec:method}
+
+GROVE represents each candidate with a diagnostic vector whose fields remain
+separate rather than being aggregated into a single validity score. For a task
+\(t\) with same-task specification pool
+\(\mathcal{F}_t=\{f_1,\ldots,f_K\}\), a candidate \(y\) assigned to \(f_i\),
+and a declared reference database \(R\), GROVE computes two complementary core
+audits. The \emph{reference-control} (RC) audit tests whether an eligible
+candidate favors its assigned specification over a fixed control while passing
+a declared-reference gate. \emph{Same-task target ranking} measures where the
+assigned specification ranks among all alternatives in \(\mathcal{F}_t\).
+Scorer robustness, predicted structural confidence, and annotation evidence
+are reported separately as supporting diagnostics.
+
+\paragraph{Eligibility.}
+The eligibility indicator \(m(y)\in\{0,1\}\) checks the accepted amino-acid
+alphabet and the task-specific admissible length range. All candidates in the
+prespecified reference-control audit set remain in its denominator, with
+ineligible candidates counted as non-passes.
+
+\subsection{Reference Control}
+\label{sec:reference_control}
+
+The reference-control audit combines a fixed target--control contrast with an
+explicit declared-reference gate. Let \(s(y,f)\) denote the primary
+protein--text alignment score between candidate \(y\) and specification \(f\),
+instantiated by ProTrek \cite{su2024protrek} in our experiments. Each target is
+assigned one control through a prespecified fixed-point-free mapping \(c_t\)
+over the within-task specification indices:
+\[
+f_i^{-}=f_{c_t(i)}, \qquad c_t(i)\neq i.
+\]
+We instantiate \(c_t\) as a cyclic shift of the prespecified task order, with
+the offset given in the experimental protocol.
+
+The target--control margin is
+\[
+\Delta_i(y)=s(y,f_i)-s(y,f_i^{-}).
+\]
+A positive margin indicates that the candidate favors its assigned
+specification over the corresponding fixed control.
+
+Reference overlap is evaluated separately from the margin. For a completed
+sequence search against \(R\), let \(\mathcal{H}_{R}(y)\) denote the returned
+hits. When at least one hit is returned, the operational nearest-reference
+identity is
+\[
+r_R(y)=
+\max_{h\in\mathcal{H}_{R}(y)}
+\operatorname{fident}(y,h),
+\]
+where identity is represented on \([0,1]\). At threshold \(\tau\), the
+declared-reference gate is
+\[
+g_{\tau,R}(y)=
+\begin{cases}
+1,
+& \mathcal{H}_{R}(y)=\emptyset,\\[1mm]
+\mathbf{1}\!\left[r_R(y)\leq\tau\right],
+& \mathcal{H}_{R}(y)\neq\emptyset.
+\end{cases}
+\]
+A completed search with no returned hit therefore passes the operational gate,
+but the outcome is retained as ``no hit'' rather than represented as identity
+zero.
+
+For a candidate with a defined margin and completed reference search, complete
+reference-control passage is defined as
+\[
+\mathrm{RC}_{i,\tau,R}(y)
+=
+m(y)\,
+\mathbf{1}\!\left[\Delta_i(y)>0\right]\,
+g_{\tau,R}(y).
+\]
+Candidates with an undefined margin or incomplete reference search receive
+\(\mathrm{RC}_{i,\tau,R}(y)=0\). The complete RC passage rate is the mean of
+this indicator over the prespecified audit set. GROVE also retains the
+eligibility, margin, nearest-reference, and no-hit fields separately, allowing
+the audit to distinguish the source of each non-passing outcome.
+
+\subsection{Same-Task Target Ranking}
+\label{sec:target_specificity}
+
+Same-task target ranking evaluates whether a candidate is more compatible with
+its assigned specification than with the other specifications in the same
+task. For candidate \(y\) assigned to \(f_i\), the own-target rank is
+\[
+\pi_i(y)
+=
+1+
+\sum_{\substack{j=1\\j\neq i}}^{K}
+\mathbf{1}\!\left[s(y,f_j)>s(y,f_i)\right].
+\]
+Rank \(1\) indicates that no alternative specification scores strictly higher.
+The strict inequality implements the minimum-rank convention, under which tied
+specifications share the better rank.
+
+For the \(N_t\) candidates with all \(K\) within-task scores defined, let
+\(\pi_n\) denote the own-target rank of candidate \(n\). We report
+\[
+\begin{aligned}
+\mathrm{MRR}_t
+&=
+\frac{1}{N_t}
+\sum_{n=1}^{N_t}\frac{1}{\pi_n},\\
+\mathrm{Recall@5}_t
+&=
+\frac{1}{N_t}
+\sum_{n=1}^{N_t}
+\mathbf{1}\!\left[\pi_n\leq 5\right].
+\end{aligned}
+\]
+We additionally report the median own-target rank. All systems compared within
+a task use the same specification pool and ranking scope.
+
+\subsection{Robustness and Supporting Diagnostics}
+\label{sec:supporting}
+
+Robustness analyses test whether the central conclusions depend on the primary
+scorer or the fixed control construction. A ProteinCLAP target--control margin
+provides a cross-scorer comparison \cite{liu2025text}, while a primary-scorer
+margin against a separately prespecified semantic-hard alternative evaluates
+control sensitivity. ESMFold mean pLDDT and pTM summarize predicted local and
+global structural confidence \cite{lin2023evolutionary}. Pfam-A and Pfam2GO
+provide domain- and ontology-level evidence \cite{blum2025interpro}, with
+generic domain detection distinguished from recovery of reference-associated
+families or ontology terms. These measurements contextualize the two core
+audits but do not enter their definitions.
+
+The primary scorer, control mapping, specification pool, reference database,
+and operating threshold are prespecified before system comparison.
+Alternative controls, scorers, thresholds, and reference settings are used
+only for sensitivity analyses.
+\section{Experimental Setup}
+\label{sec:setup}
+
+We evaluate GROVE on fixed candidate outputs from the keyword- and
+description-guided task settings of PDFBench \cite{kuang2025pdfbench}.
+Candidate sets, specification assignments, scoring pools, control mappings,
+reference settings, and operating thresholds are prespecified before system
+comparison. We instantiate the two GROVE audits in three empirical study
+designs: exact-retrieval calibration, same-task target ranking, and a
+matched comparison of conditioned and unconditioned ESM3.
+
+Complete reference-control passage is evaluated over every row in its
+study-specific manifest, with ineligible candidates and undefined required
+fields counted as non-passes. Same-task ranking is evaluated independently
+over every candidate with a complete within-task score vector and is not
+conditioned on reference-control passage. We report the effective sample size
+for each analysis and keep the keyword and description tasks separate.
+
+\subsection{Benchmarks and Study Designs}
+
+The keyword setting uses CFP-Gen outputs; the description setting uses ProDVa
+outputs. Table~\ref{tab:analysis_scopes} summarizes the prespecified study
+scopes. Exact-retrieval rows contain one annotated reference and one
+corresponding generated candidate per specification; matched ESM3 rows contain
+one conditioned and one unconditioned output per specification. Per-system row
+counts and complete manifests are provided in the supplement.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Study design} & \textbf{Task} & \textbf{Specifications}
+& \textbf{Candidate rows} & \textbf{Text-pool size} \\
+\midrule
+Exact-retrieval calibration & Keyword     & 131 & 262       & --  \\
+Exact-retrieval calibration & Description & 325 & 650       & --  \\
+Same-task ranking: system comparison & Keyword & 260 & 1{,}381 & 260 \\
+Same-task ranking: output completion & Keyword & 260 & 780     & 260 \\
+Same-task ranking: system comparison & Description & 300 & 900 & 300 \\
+Matched ESM3 comparison     & Keyword     & 210 & 420       & 260 \\
+\bottomrule
+\end{tabular}
+\caption{Prespecified study scopes. Text-pool size denotes the number of
+same-task specifications each candidate is ranked against. The two keyword
+ranking scopes are analyzed separately: the system comparison uses one
+candidate per specification, whereas the published-output completion uses all
+three retained responses per specification.}
+\label{tab:analysis_scopes}
+\end{table*}
+
+\paragraph{Exact-retrieval calibration.}
+
+For each included specification, the annotated reference sequence is paired
+with the corresponding CFP-Gen or ProDVa output. Both sequences pass through
+the same eligibility, alignment, and declared-reference search pipeline.
+Exact retrieval is a calibration probe rather than a generator baseline: it
+characterizes protein--text alignment under maximal overlap with the declared
+reference set.
+
+\paragraph{Same-task target ranking.}
+
+The keyword ranking scope includes CFP-Gen, exact retrieval, unconditioned ESM3
+\cite{hayes2025esm3}, ProGen2 \cite{nijkamp2023progen2}, ProtGPT2
+\cite{ferruz2022protgpt2}, and InterPro-conditioned ESM3. Conditioned ESM3
+receives InterPro family and domain annotations
+\cite{blum2025interpro}. For models that receive no functional specification,
+candidate--target assignments are fixed before scoring and serve as negative
+controls. All keyword candidates are scored against the same pool of 260
+specifications. The description audit analogously scores 900 fixed ProDVa
+candidate rows against a pool of 300 descriptions.
+
+\paragraph{Matched conditioning comparison.}
+
+The matched comparison contains 210 keyword specifications for which both
+conditioned and unconditioned ESM3 outputs are available. For each
+specification, the two outputs are scored against the same 260 texts and
+evaluated with the same reference database and operating threshold. We report
+paired changes in complete reference-control passage and own-target ranking.
+This design holds the specification set and evaluation scope constant between
+the two conditions.
+
+\subsection{Metric Instantiation}
+
+\paragraph{Eligibility and sequence quality.}
+
+The eligibility indicator \(m(y)\) accepts sequences containing only the 20
+canonical amino acids and falling within the task-specific length range:
+\(40\leq L\leq400\) for the keyword task and
+\(40\leq L\leq600\) for the description task. We additionally flag candidates
+whose 5-mer repeat burden exceeds \(0.15\). This sequence-quality diagnostic
+does not alter eligibility or either core-audit outcome.
+
+\paragraph{Protein--text scoring and controls.}
+
+The primary score \(s(y,f)\) is the temperature-scaled similarity logit from
+\texttt{ProTrek\_650M} \cite{su2024protrek}. The same checkpoint supplies the
+target--control margins and complete within-task score vectors. We instantiate
+the target-to-control mapping as a cyclic shift of \(+7\) over the prespecified
+within-task specification order:
+\[
+c_t(i)=1+\bigl((i-1+7)\bmod K\bigr).
+\]
+This mapping is shared by every candidate and evaluated system within a task.
+
+Under tie-free uniform ranking, the expected MRR and Recall@5 are \(0.024\)
+and \(0.019\), respectively, for \(K=260\), and \(0.021\) and \(0.017\) for
+\(K=300\).
+
+\paragraph{Declared-reference search.}
+
+The primary reference database \(R_{\mathrm{PDF}}\) contains 6{,}006 unique
+PDFBench sequences after exact deduplication. We search this database using
+MMseqs2 \texttt{easy-search} \cite{steinegger2017mmseqs2} and use the maximum
+reported sequence identity among returned hits as \(r_R(y)\), as defined for
+the reference-control audit. Completed searches with no returned hit retain a
+distinct ``no hit'' outcome.
+
+Primary analyses use the declared-reference threshold \(\tau=0.5\).
+Sensitivity analyses vary \(\tau\) from \(0.1\) to \(0.9\) and repeat the
+search against a fixed Swiss-Prot snapshot containing 575{,}503 sequences.
+Database provenance, search commands, hit settings, and coverage-sensitive
+measurements are provided in the supplement.
+
+\subsection{Sensitivity and Supporting Diagnostics}
+
+Threshold and reference-database analyses test whether conclusions depend on a
+particular declared-reference setting. Mutation stress tests and
+coverage-weighted overlap measurements further characterize the operating
+boundary of the reference gate; these analyses are reported in the supplement.
+
+Supporting diagnostics are kept separate from the two core audits. ProteinCLAP
+\cite{liu2025text} supplies an alternative target--control margin for
+cross-scorer comparison, while a separately prespecified semantic-hard control
+tests sensitivity to control construction. ESMFold
+\cite{lin2023evolutionary} supplies mean pLDDT divided by \(100\) and pTM.
+HMMER searches against Pfam-A provide domain and Pfam2GO annotation evidence.
+Full control-construction procedures, database versions, annotation
+denominators, and supporting results are provided in the supplement.
+
+\subsection{Statistical Analysis}
+
+We compute tie-aware Spearman correlations using average ranks. Paired and
+multirow comparisons use cluster bootstrap resampling at the specification
+level, preserving all within-specification rows and pairings; the matched ESM3
+comparison uses 10{,}000 resamples of the 210 paired specifications. Marginal
+proportions in the supplement carry Wilson 95\% intervals
+\cite{wilson1927probable}. Tasks and study designs are analyzed separately
+rather than pooled into an overall generator ranking.
+\section{Results}
+\label{sec:results}
+
+\subsection{Same-Task Ranking Exposes a Target-Specificity Gap}
+
+We first complete the published CFP-Gen retrieval evaluation on the same 780
+retained IPR+GO outputs, comprising three candidates for each of 260
+specifications. Every candidate is scored against all 260 same-task texts.
+
+% Declared one subsection ahead of its \ref on purpose: a figure* can never be
+% typeset on the page where it is declared, so this placement is what puts it on
+% the same page as the exact-retrieval discussion that cites it. Check the
+% rendered page if this block is moved.
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_ranking_flip.pdf}
+\caption{Exact-retrieval calibration on 131 keyword-guided and 325
+description-guided specifications. Retrieval receives higher mean
+protein--text alignment than the generator in both settings (a), yet no
+retrieved sequence passes complete reference control (b). Bars are paired
+bootstrap (a) and Wilson (b) \(95\%\) intervals.}
+\label{fig:flip}
+\end{figure*}
+
+The published metrics and GROVE diagnostics answer different questions:
+Novelty-Seq is defined relative to UniProtKB rather than the benchmark
+reference set, and Retrieval Accuracy uses \(T-1\) sampled negatives rather
+than the complete pool.
+
+Published Normal Retrieval Accuracy already declines as the sampled comparison
+set grows, from \(57.95\%\) at \(T=4\) to \(35.51\%\) at \(T=20\). Same-task
+ranking is the limit of that protocol: it replaces the \(T-1\) sampled
+negatives with the complete within-task pool and reports rank-sensitive
+statistics rather than a top-1 rate. Measured against all 259 alternatives,
+\(9.74\%\) of candidates rank their assigned specification first,
+\(28.08\%\) place it in the top five, and the median own-target rank is
+\(19.5\).
+
+GROVE scores the annotated reference protein through the identical pipeline,
+so it also supplies a calibration baseline. Against the same 260-text pool---on
+the 131 specifications carrying an annotated reference---that protein reaches
+Recall@1 \(0.290\) and Recall@5 \(0.573\) at median rank \(4\). That the baseline is itself far from perfect is the point:
+generator values become interpretable against it rather than against a nominal
+\(1.0\).
+
+It also identifies where the scorer demonstrably resolves the pool. On the
+\(75/131\) specifications whose own reference ranks in the top five, CFP-Gen
+reaches MRR \(0.299\) against \(0.249\) over all reference specifications,
+while the unconditioned models stay at \(0.015\)--\(0.038\) either way.
+Restricting to the calibrated subset sharpens the separation rather than
+removing it---the opposite of what a scorer-error explanation predicts.
+
+Reference-gate passage does not close that gap. Of the \(620/780\) candidates
+passing the declared-reference gate, 154 place their assigned specification in
+the top five, a rate of \(0.248\) against the baseline's \(0.573\).
+
+\subsection{Alignment Favors Exact Retrieval Despite Maximal Reference
+Overlap}
+
+Exact retrieval returns the declared reference associated with each
+specification and provides a direct calibration probe for protein--text
+alignment. On 131 shared keyword specifications, retrieval receives a higher
+mean ProTrek score than CFP-Gen (\(10.73\) versus \(7.50\)). All 131 retrieved
+references nevertheless fail the declared-reference gate and consequently
+complete RC. CFP-Gen passes the gate for \(105/131\) candidates and complete
+RC for \(87/131\) (Figure~\ref{fig:flip}).
+
+The same diagnostic signature appears on 325 description-guided
+specifications. Retrieval receives a mean ProTrek score of \(13.92\), compared
+with \(8.61\) for ProDVa, while again obtaining zero reference-gate and
+complete-RC passage. ProDVa reaches passage rates of \(0.511\) and \(0.455\),
+respectively. Across both task settings, protein--text alignment therefore
+favors an output with maximal declared-reference overlap.
+
+This is not a defect of the scorer. ProTrek is trained to match proteins to
+their descriptions, and a declared reference is the description's own protein,
+so a high score is the expected output. The problem is what a leaderboard
+infers from it: used alone, the score cannot distinguish a sequence that was
+designed for the specification from one that was copied from it.
+
+\subsection{Reference-Gate Passage Alone Does Not Establish Target
+Specificity}
+
+The opposite diagnostic signature appears among unconditioned generators. On
+the fixed pool of 260 keyword specifications, tie-free uniform ranking has
+expected MRR \(0.024\) and Recall@5 \(0.019\). Unconditioned ESM3, ProGen2,
+and ProtGPT2 pass the declared-reference gate at rates of
+\(0.950\)--\(0.988\), yet their MRR values remain between \(0.021\) and
+\(0.026\), close to the uniform baseline. Reference-gate passage alone
+therefore provides no evidence that these candidates prefer their assigned
+specifications.
+
+Function-conditioned outputs differ: CFP-Gen and InterPro-conditioned ESM3
+reach MRR \(0.190\) and \(0.152\), while the retrieval baseline reaches
+\(0.425\) with zero gate passage (Table~\ref{tab:target-specificity}).
+
+Reporting the two components separately splits the systems into three groups
+(Figure~\ref{fig:plane}). Retrieval clears the target--control margin for
+\(0.939\) of its candidates and the gate for none; the unconditioned models
+invert this, clearing the gate at \(0.950\)--\(0.988\) but the margin at only
+\(0.469\)--\(0.531\); the conditioned generators clear both. Because the
+per-system scopes differ, these rates are read within a system, not ranked
+across the column. A single score reports one component and hides the other.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_audit_plane.pdf}
+\caption{The two reference-control components span a plane, not one axis.
+Retrieval prefers its own target yet never clears the gate; the unconditioned
+controls do the reverse; the conditioned generators clear both. Bars are
+Wilson \(95\%\) intervals. Scopes are the per-system ones of
+Table~\ref{tab:target-specificity}.}
+\label{fig:plane}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{System} & \(N\) & \textbf{Margin} & \textbf{Gate} & \textbf{MRR} \\
+\midrule
+Retrieval          & 131 & \textbf{0.939} & \textbf{0.000} & 0.425 \\
+CFP-Gen            & 260 & 0.773 & 0.812 & 0.190 \\
+ESM3 (InterPro)    & 210 & 0.724 & 0.876 & 0.152 \\
+ESM3 (uncond.)     & 260 & 0.531 & 0.988 & 0.026 \\
+ProGen2 (uncond.)  & 260 & 0.469 & 0.958 & 0.024 \\
+ProtGPT2 (uncond.) & 260 & 0.504 & 0.950 & 0.021 \\
+\bottomrule
+\end{tabular}
+\caption{Values behind Figure~\ref{fig:plane}. Margin is the fraction with
+\(\Delta_i(y)>0\), Gate is declared-reference passage, and complete RC is their
+product with eligibility. \(N\) is each system's prespecified scope; every
+candidate is ranked against the same 260-text keyword pool. Recall@5 and
+median own-target rank are reported in the supplement.}
+\label{tab:target-specificity}
+\end{table}
+
+\subsection{InterPro Conditioning Improves Both Core Audits}
+
+The matched ESM3 comparison asks whether functional conditioning is reflected
+in both GROVE audits. Across 210 paired keyword specifications scored on the
+common 260-text pool, InterPro conditioning improves complete-RC passage and
+every ranking statistic, and median own-target rank falls from \(140\) to
+\(32\).
+
+Decomposing the same pairs shows that this net gain hides a trade-off
+(Table~\ref{tab:esm3-tradeoff}). Conditioning raises the target--control margin
+but lowers gate passage: conditioned outputs resemble known proteins more
+closely, and complete RC improves only because the margin gain dominates. A
+single aggregate would report the net change alone.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \textbf{Uncond.} & \textbf{InterPro} & \(\Delta\) & \textbf{95\% CI} \\
+\midrule
+Margin       & 0.509 & 0.724 & \(+0.214\) & $[0.133,\,0.295]$ \\
+Gate         & 0.991 & 0.876 & \(-0.114\) & $[-0.162,-0.067]$ \\
+Complete RC  & 0.495 & 0.633 & \(+0.138\) & $[0.057,\,0.224]$ \\
+\midrule
+MRR          & 0.021 & 0.152 & \(+0.131\) & $[0.092,\,0.171]$ \\
+Recall@5     & 0.014 & 0.219 & \(+0.205\) & $[0.148,\,0.267]$ \\
+\bottomrule
+\end{tabular}
+\caption{InterPro conditioning on 210 matched ESM3 specification pairs.
+Intervals are specification-level cluster bootstraps. The two
+reference-control components move in opposite directions: conditioning
+improves the target--control margin and reduces reference distance, and the
+positive net change in complete RC follows from the larger margin gain.}
+\label{tab:esm3-tradeoff}
+\end{table}
+
+\subsection{Robustness and Complementary Structure Evidence}
+
+\paragraph{Sensitivity to the reference setting.}
+
+Exact retrieval stays at zero complete RC throughout \(\tau\in[0.1,0.9]\), by
+construction: its maximum returned-hit identity is \(1.0\). The substantive
+check is the database swap---retrieval is still rejected against Swiss-Prot,
+and the two databases agree on \(86.9\%\) of reference-gate labels across the
+651 rerun rows.
+
+Generator-level rates depend more strongly on the declared setting. At
+\(\tau=0.5\), CFP-Gen shows higher complete-RC passage than unconditioned
+ProtGPT2 against the PDFBench reference set (\(0.612\) versus \(0.465\)),
+whereas the ordering reverses against the fixed Swiss-Prot snapshot
+(\(0.408\) versus \(0.458\)): absolute generator rates and ordering must be
+read relative to the declared database and threshold. Complete threshold,
+database, coverage-weighted, and mutation analyses are in the supplement.
+
+\paragraph{Cross-scorer sensitivity.}
+
+Re-scoring the same 1{,}680 candidates with ProteinCLAP \cite{liu2025text}
+yields a positive target--control margin for \(0.809\) of them, against
+\(0.843\) under ProTrek, and the two scorers agree on the sign of the margin
+for \(0.773\) (CI \([0.754,0.793]\)). Margin-level conclusions therefore do not
+depend on the primary scorer. Rank-level ordering does: the two margins
+correlate at only \(\rho=0.382\), so generator-versus-generator rankings are
+scorer-relative. The exact-retrieval diagnosis is not, because its rejection
+turns on a sequence-identity search rather than on the alignment model.
+Structure stays supporting context for the same reason: pLDDT and alignment
+disagree for \(28.8\%\) of a stratified 451-candidate subset (supplement).
+
+\section{Discussion and Conclusion}
+\label{sec:discussion}
+
+Benchmark success should be represented as separable claims rather than a
+single score. The controlled baselines show why: retrieval scores well on
+alignment and ranking despite maximal reference overlap, unconditioned
+generators pass the gate without target preference, and conditioning moves
+both audits at once. GROVE separates the three cases a single score conflates
+---a candidate matching a declared reference, one reference-distant but
+indifferent to its target, and one showing both---and making that distinction
+auditable is a clearer basis for comparison.
+
+\paragraph{Implications and scope.}
+
+Benchmarks should include exact retrieval and unconditioned generation as
+diagnostic controls, and where the pool is tractable, ranking against it should
+accompany sampled retrieval. Reference-based results should declare the
+database, search configuration, and gate threshold, extending to evaluation the
+documentation practices established for models and datasets
+\cite{mitchell2019model,gebru2021datasheets}. The evidence here concerns fixed
+outputs from two PDFBench task settings, relative to the declared scorer, pool,
+reference database, and threshold: GROVE diagnoses the evidence a benchmark
+provides, not biological activity, de novo provenance, absence from training
+data, or a universal generator ordering, and experimental validation remains
+necessary.
+
+\bibliography{grove}
+\end{document}

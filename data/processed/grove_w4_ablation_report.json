@@ -1,0 +1,101 @@
+{
+  "n_specs": 260,
+  "thresholds": {
+    "0.3": {
+      "default": {
+        "grounded_success": 0.246,
+        "wilson95": [
+          0.198,
+          0.302
+        ]
+      },
+      "best_protrek": {
+        "grounded_success": 0.269,
+        "wilson95": [
+          0.219,
+          0.326
+        ]
+      },
+      "margin_only": {
+        "grounded_success": 0.319,
+        "wilson95": [
+          0.266,
+          0.378
+        ]
+      },
+      "verifier": {
+        "grounded_success": 0.408,
+        "wilson95": [
+          0.35,
+          0.468
+        ]
+      },
+      "verifier_minus_default": 0.162,
+      "verifier_minus_best_protrek": 0.139
+    },
+    "0.5": {
+      "default": {
+        "grounded_success": 0.612,
+        "wilson95": [
+          0.551,
+          0.669
+        ]
+      },
+      "best_protrek": {
+        "grounded_success": 0.662,
+        "wilson95": [
+          0.602,
+          0.716
+        ]
+      },
+      "margin_only": {
+        "grounded_success": 0.735,
+        "wilson95": [
+          0.678,
+          0.785
+        ]
+      },
+      "verifier": {
+        "grounded_success": 0.819,
+        "wilson95": [
+          0.768,
+          0.861
+        ]
+      },
+      "verifier_minus_default": 0.207,
+      "verifier_minus_best_protrek": 0.157
+    },
+    "0.7": {
+      "default": {
+        "grounded_success": 0.754,
+        "wilson95": [
+          0.698,
+          0.802
+        ]
+      },
+      "best_protrek": {
+        "grounded_success": 0.823,
+        "wilson95": [
+          0.772,
+          0.865
+        ]
+      },
+      "margin_only": {
+        "grounded_success": 0.9,
+        "wilson95": [
+          0.858,
+          0.931
+        ]
+      },
+      "verifier": {
+        "grounded_success": 0.912,
+        "wilson95": [
+          0.871,
+          0.94
+        ]
+      },
+      "verifier_minus_default": 0.158,
+      "verifier_minus_best_protrek": 0.089
+    }
+  }
+}

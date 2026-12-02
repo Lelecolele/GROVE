@@ -1,0 +1,29 @@
+{
+  "date": "2026-06-26",
+  "assessment": "narrow check feasible; broader external-generalization experiment not feasible from local scored assets alone",
+  "feasible_check": {
+    "check": "Swiss-Prot novelty stress check on keyword-guided W2 pool",
+    "n_candidates": 651,
+    "external_asset": "Swiss-Prot nearest-neighbor identities in grove_nn_swissprot.csv",
+    "novelty_gate_agreement": 0.869,
+    "rc_pass_rate_swissprot": {
+      "cfpgen": 0.408,
+      "retrieval": 0.0,
+      "protgpt2": 0.458
+    },
+    "honest_leaderboard_swissprot": {
+      "cfpgen": 0.408,
+      "retrieval": 0.0,
+      "protgpt2": 0.458
+    },
+    "retrieval_shortcut_still_collapses": true,
+    "scope": "Reference-set robustness for the novelty gate and retrieval-shortcut collapse; not a new non-PDFBench task benchmark."
+  },
+  "blockers_for_broader_external_generalization": [
+    "No local scored non-PDFBench target/spec set with generator candidates and controlled negatives.",
+    "Swiss-Prot identities are precomputed only for the keyword-guided W2 extended pool, not for the ProDVa W3 reranking pool.",
+    "InterPro/Pfam assets support independent-axis diagnostics for existing PDFBench-selected candidates, but do not supply external target labels plus generated candidates by themselves.",
+    "Running a broader external generator/scoring benchmark would require new candidate generation and ProTrek/MMseqs/HMMER scoring beyond a small local analysis pass."
+  ],
+  "claim_boundary": "Supports reference-set robustness, not beyond-PDFBench generalization."
+}

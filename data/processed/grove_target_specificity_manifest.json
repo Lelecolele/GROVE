@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-07-06T07:02:21.727463+00:00",
+  "candidate_manifest": "data\\processed\\grove_target_specificity_candidates.csv",
+  "text_manifest": "data\\processed\\grove_target_specificity_texts.csv",
+  "candidate_counts": {
+    "keyword_w2": 1381,
+    "keyword_rerank": 780,
+    "description_rerank": 900
+  },
+  "text_counts": {
+    "description_rerank": 300,
+    "keyword_rerank": 260,
+    "keyword_w2": 260
+  },
+  "same_task_matrix_pairs": {
+    "description_rerank": 270000,
+    "keyword_rerank": 202800,
+    "keyword_w2": 359060
+  },
+  "metrics_after_scoring": [
+    "rank(f_i | y_i)",
+    "MRR",
+    "Recall@1",
+    "Recall@5",
+    "s(y_i, f_i) - max_{j != i} s(y_i, f_j)"
+  ],
+  "claim_boundary": "Manifest only. The current local environment cannot run ProTrek or ProteinCLAP scoring; do not report target-specificity metrics until the score matrix exists."
+}

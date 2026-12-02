@@ -1,0 +1,79 @@
+{
+  "collected_at": "2026-07-10T18:43:58+08:00",
+  "collection_mode": "read-only provenance query against the scoring host",
+  "mmseqs2": {
+    "version": "4fe20e6bb0aa219a35f6190322a91ab19cb6898d",
+    "main_command": "easy-search CAND REFS RES TMP --format-output query,target,fident -s 5.7 --max-seqs 5 -e 10 -v 1",
+    "coverage_command": "easy-search QUERY REFS RESULT TMP --format-output query,target,fident,alnlen,qstart,qend,tstart,tend,qlen,tlen,qcov,tcov,evalue,bits -s 7.5 --max-seqs 10 -e 10 -v 1"
+  },
+  "references": {
+    "pdfbench": {
+      "sequences": 6006,
+      "bytes": 2545052,
+      "sha256": "4b87d057b38d821b3c8acb1cf1d5542a69e7152b64ea2ce48f12a85f238e50da"
+    },
+    "swiss_prot": {
+      "sequences": 575503,
+      "bytes": 288037659,
+      "mtime": "2026-06-11T04:00:00+08:00",
+      "sha256": "d8cd0e868ed436aeeeb129ad17ca96e526bb4bb8c354243e8e4e203afbb3b9d5"
+    }
+  },
+  "protrek": {
+    "source_commit": "48715468b8daa08236d05ff3310cd61db1896e94",
+    "checkpoint_repo": "westlake-repl/ProTrek_650M_UniRef50",
+    "checkpoint_file": "ProTrek_650M.pt",
+    "checkpoint_sha256": "578b1e15d1a9468bbdb23731d09e2c2243c1527eb2c99acf10fb3eccf2299052",
+    "declared_environment": {
+      "torch": "2.0.1+cu118",
+      "transformers": "4.28.0",
+      "pytorch_lightning": "2.1.3",
+      "torchmetrics": "0.9.3"
+    }
+  },
+  "esmfold": {
+    "model_id": "facebook/esmfold_v1",
+    "snapshot": "75a3841ee059df2bf4d56688166c8fb459ddd97a",
+    "precision": "fp32",
+    "trunk_chunk_size": 64,
+    "plddt_aggregation": "mean of the returned pLDDT tensor",
+    "ptm_aggregation": "mean of the returned pTM tensor"
+  },
+  "protein_dt_proteinclap": {
+    "source_commit": "761f384bf8ec5be7cc3286b598fb23d87a0779ea",
+    "checkpoint_repo": "chao1224/ProteinDT",
+    "checkpoint_folder": "ProteinDT/ProtBERT_BFD-512-1e-5-1-text-512-1e-5-1-EBM_NCE-1-batch-9-gpu-8-epoch-10",
+    "protein_backbone": {
+      "model_id": "Rostlab/prot_bert_bfd",
+      "snapshot": "6c5c8a55a52ff08a664dfd584aa1773f125a0487"
+    },
+    "text_backbone": {
+      "model_id": "allenai/scibert_scivocab_uncased",
+      "snapshot": "24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1"
+    },
+    "protein_max_length": 512,
+    "text_max_length": 512,
+    "latent_dimension": 256,
+    "normalization": false,
+    "score": "latent-vector dot product",
+    "checkpoint_sha256": {
+      "protein_model.pth": "676d6bddc1e5a0876cda692acd9daf93804f0b1065446a724932d3934ff83fee",
+      "text_model.pth": "376a91a0605b7dd6ddd0a9124d890cf4cc1d37025eb8465f0be5134f21f609d9",
+      "protein2latent_model.pth": "1a55687060fc96636505903056f64adc3a853b4c5f10f3575934e157ca46542a",
+      "text2latent_model.pth": "79a546d70de2ee818b96610206b831ad8bff269d44dc5abe0d0196a00ab15880"
+    }
+  },
+  "hmmer_pfam": {
+    "hmmscan_version": "3.4 (Aug 2023)",
+    "command": "hmmscan --cpu 8 -E 1e-5 --domE 1e-5 --domtblout DOMTBL Pfam-A.hmm QUERY.fasta",
+    "pfam_a_hmm_bytes": 2246909846,
+    "pfam_a_hmm_sha256": "4b0da6399b97d2b23329de82190b2e5705bde1dea4cb2d028a52712d5966739e",
+    "pfam2go_version_date": "2026-04-28T13:48:58",
+    "pfam2go_sha256": "96fa2f86c8affa7f5e9a771a09217b3785b217be8823262d5ff7e416a9f39d06"
+  },
+  "limitations": [
+    "Raw PDFBench cache files are not included in the current package, so their hashes are unavailable.",
+    "The Swiss-Prot FASTA has a local snapshot timestamp and hash but no retained UniProt release identifier.",
+    "The Pfam-A HMM has a hash but no retained Pfam release label."
+  ]
+}

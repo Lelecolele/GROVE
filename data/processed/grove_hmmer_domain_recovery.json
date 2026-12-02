@@ -1,0 +1,71 @@
+{
+  "axis": "Pfam domain recovery (independent of ProTrek/novelty)",
+  "tasks": {
+    "keyword": {
+      "n_candidates_scored": 497,
+      "per_policy": {
+        "default": {
+          "n": 260,
+          "pct_with_domain": 0.0,
+          "pct_with_domain_wilson95": [
+            0.0,
+            0.015
+          ],
+          "mean_domains": 0.0
+        },
+        "best_protrek": {
+          "n": 260,
+          "pct_with_domain": 0.0,
+          "pct_with_domain_wilson95": [
+            0.0,
+            0.015
+          ],
+          "mean_domains": 0.0
+        },
+        "verifier": {
+          "n": 260,
+          "pct_with_domain": 0.0,
+          "pct_with_domain_wilson95": [
+            0.0,
+            0.015
+          ],
+          "mean_domains": 0.0
+        }
+      },
+      "verifier_not_worse": true
+    },
+    "description": {
+      "n_candidates_scored": 589,
+      "per_policy": {
+        "default": {
+          "n": 300,
+          "pct_with_domain": 0.98,
+          "pct_with_domain_wilson95": [
+            0.957,
+            0.991
+          ],
+          "mean_domains": 1.56
+        },
+        "best_protrek": {
+          "n": 300,
+          "pct_with_domain": 0.983,
+          "pct_with_domain_wilson95": [
+            0.962,
+            0.993
+          ],
+          "mean_domains": 1.607
+        },
+        "verifier": {
+          "n": 300,
+          "pct_with_domain": 0.987,
+          "pct_with_domain_wilson95": [
+            0.966,
+            0.995
+          ],
+          "mean_domains": 1.64
+        }
+      },
+      "verifier_not_worse": true
+    }
+  }
+}

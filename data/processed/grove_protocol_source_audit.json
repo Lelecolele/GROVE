@@ -1,0 +1,164 @@
+{
+  "verdict": "PASS",
+  "scope": "executable protocol, configuration, tie, and retained-row invariants named in the final supplement",
+  "n_checks": 23,
+  "n_pass": 23,
+  "n_fail": 0,
+  "source_sha256": {
+    "src/grove_w1_build_subset_lg.py": "862ab273e79c8076122a40f0f5092a1f17c272d8f941a84efb76df09e540b084",
+    "src/grove_w2_build_candidates.py": "3bdca665fd421c970177e924ef14c59e466da245c204d6c5210b2285271c1ba0",
+    "src/grove_w2_build_prodva.py": "fb7efc77145ed0c151e7dddc3c38f7137115b1b5ac9df69de4dbffc02f7f9dc1",
+    "src/grove_w3_build_candidates.py": "fb49f986a076e7c8fe96aec99a52a3abb4e2676238cef26fc9bf7bae14afc356",
+    "src/grove_w3_build_prodva.py": "5060837fd7c89f6ce901afe00d66057f50617452ded77a0d7e875b48fa1cd3b6",
+    "src/grove_method_novelty_hardening.py": "8bb91515b152e1e7c809050d69f451a85ff23fabb6af03aa3c112ef1f7a60e96",
+    "scripts/h20/grove_target_specificity_protrek.py": "ca70cfcfbff293253989e2ad9a7dd8787e9f45e3162e0e61b2349831f4e5ba6d",
+    "scripts/h20/grove_w1_nn_identity.py": "5ea7c95bc421bbfde490bd5f6f80f1be03a7f19205ad42c6d62f640c0dba6432",
+    "scripts/h20/grove_nn_identity_coverage.py": "75f4118b113846d7635efbccdf40cc7002749d3bf7ed9877ed70191281472e39",
+    "scripts/h20/grove_esm3_conditioned_gen.py": "eeced94ec60152a320d9713ca5aecd23509b72692a0ead2e205e624dc5fbdf65",
+    "src/grove_reviewer_bestofn_sweep.py": "b4fac8351571dfc18ad4c83019374fbd2c0ba43aff0622240629a4a7b14cb382",
+    "src/grove_reviewer_paired_significance.py": "c68bf9694056a2e374a8af83da153e554332aafa7b57201bfd8eb680f64a36b1",
+    "src/grove_claim_rescue_reanalysis.py": "e1f6e212b572d2dcafdb7beda030f371a9d97b02c4af9120ed5e02b5533bf5e1"
+  },
+  "failures": [],
+  "checks": [
+    {
+      "name": "W1 eligibility, repeat burden, threshold, seed, and global +7 control",
+      "pass": true,
+      "evidence": "src/grove_w1_build_subset_lg.py",
+      "detail": "all literal implementation fragments present"
+    },
+    {
+      "name": "keyword pool eligibility and deterministic within-task +7 control",
+      "pass": true,
+      "evidence": "src/grove_w2_build_candidates.py",
+      "detail": "all literal implementation fragments present"
+    },
+    {
+      "name": "keyword pool uses no random sampling",
+      "pass": true,
+      "evidence": "src/grove_w2_build_candidates.py",
+      "detail": "deterministic traversal and +7 control only"
+    },
+    {
+      "name": "description W2 eligibility, seed, and within-task +7 control",
+      "pass": true,
+      "evidence": "src/grove_w2_build_prodva.py",
+      "detail": "all literal implementation fragments present"
+    },
+    {
+      "name": "keyword reranking eligibility and within-task +7 control",
+      "pass": true,
+      "evidence": "src/grove_w3_build_candidates.py",
+      "detail": "all literal implementation fragments present"
+    },
+    {
+      "name": "description reranking eligibility, seed, and within-task +7 control",
+      "pass": true,
+      "evidence": "src/grove_w3_build_prodva.py",
+      "detail": "all literal implementation fragments present"
+    },
+    {
+      "name": "semantic-hard token, stem, exclusion, and scoring rules",
+      "pass": true,
+      "evidence": "src/grove_method_novelty_hardening.py",
+      "detail": "all literal implementation fragments present"
+    },
+    {
+      "name": "target-rank strict-greater tie rule and temperature-scaled score",
+      "pass": true,
+      "evidence": "scripts/h20/grove_target_specificity_protrek.py",
+      "detail": "all literal implementation fragments present"
+    },
+    {
+      "name": "main MMseqs2 command and maximum-returned-fident aggregation",
+      "pass": true,
+      "evidence": "scripts/h20/grove_w1_nn_identity.py",
+      "detail": "all literal implementation fragments present"
+    },
+    {
+      "name": "coverage-risk command and maximum-risk aggregation",
+      "pass": true,
+      "evidence": "scripts/h20/grove_nn_identity_coverage.py",
+      "detail": "all literal implementation fragments present"
+    },
+    {
+      "name": "conditioned ESM3 annotation and generation settings",
+      "pass": true,
+      "evidence": "scripts/h20/grove_esm3_conditioned_gen.py",
+      "detail": "all literal implementation fragments present"
+    },
+    {
+      "name": "best-of-N bootstrap configuration",
+      "pass": true,
+      "evidence": "src/grove_reviewer_bestofn_sweep.py",
+      "detail": "all literal implementation fragments present"
+    },
+    {
+      "name": "paired bootstrap configuration",
+      "pass": true,
+      "evidence": "src/grove_reviewer_paired_significance.py",
+      "detail": "all literal implementation fragments present"
+    },
+    {
+      "name": "reference-set rank-stability bootstrap configuration",
+      "pass": true,
+      "evidence": "src/grove_claim_rescue_reanalysis.py",
+      "detail": "all literal implementation fragments present"
+    },
+    {
+      "name": "w1 retained sequence eligibility",
+      "pass": true,
+      "evidence": "data/processed/grove_w1_subset_lg.csv",
+      "detail": "451 rows; canonical AA; 40<=L<=400"
+    },
+    {
+      "name": "w2_keyword retained sequence eligibility",
+      "pass": true,
+      "evidence": "data/processed/grove_w2_candidates.csv",
+      "detail": "391 rows; canonical AA; 40<=L<=400"
+    },
+    {
+      "name": "w2_description retained sequence eligibility",
+      "pass": true,
+      "evidence": "data/processed/grove_w2_prodva_candidates.csv",
+      "detail": "792 rows; canonical AA; 40<=L<=600"
+    },
+    {
+      "name": "w3_keyword retained sequence eligibility",
+      "pass": true,
+      "evidence": "data/processed/grove_w3_candidates.csv",
+      "detail": "780 rows; canonical AA; 40<=L<=400"
+    },
+    {
+      "name": "w3_description retained sequence eligibility",
+      "pass": true,
+      "evidence": "data/processed/grove_w3_prodva_candidates.csv",
+      "detail": "900 rows; canonical AA; 40<=L<=600"
+    },
+    {
+      "name": "W1 retained repeat field recomputation",
+      "pass": true,
+      "evidence": "data/processed/grove_w1_subset_lg.csv",
+      "detail": "451 rows"
+    },
+    {
+      "name": "W1 retained global +7 control",
+      "pass": true,
+      "evidence": "data/processed/grove_w1_subset_lg.csv",
+      "detail": "451 rows"
+    },
+    {
+      "name": "reranking exact ties retain first insertion-order row",
+      "pass": true,
+      "evidence": "src/grove_reviewer_bestofn_sweep.py",
+      "detail": "first"
+    },
+    {
+      "name": "manuscript and provenance artifact omit identifying host paths",
+      "pass": true,
+      "evidence": "paper/main.tex + paper/supplement.tex + data/processed/grove_reproducibility_provenance.json",
+      "detail": "{}"
+    }
+  ],
+  "explicit_limitation": "The conditioned-ESM3 runner pins neither a framework RNG seed nor a model revision; retained-sequence replay is supported, bitwise regeneration is not."
+}

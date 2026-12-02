@@ -1,0 +1,113 @@
+{
+  "date": "2026-07-06",
+  "status": "PASS",
+  "manifest": "data\\processed\\grove_cross_scorer_manifest.csv",
+  "scores": "data\\processed\\grove_cross_scorer_scores.csv",
+  "scorers": [
+    "ProteinDT-ProteinCLAP"
+  ],
+  "novel_max_identity": 0.5,
+  "n_manifest_rows": 1680,
+  "n_scored_rows": 1680,
+  "tasks": {
+    "keyword_cfpgen": {
+      "label": "keyword-guided CFP-Gen reranking pool",
+      "n_specs": 260,
+      "n_candidates_scored": 780,
+      "identity_vs_heldout_pos_spearman": 0.4319,
+      "policies": {
+        "default": {
+          "n": 260,
+          "heldout_margin_positive": 0.788,
+          "heldout_consensus_lc": 0.5,
+          "heldout_consensus_wilson95": [
+            0.44,
+            0.56
+          ],
+          "mean_heldout_margin": 15.8365,
+          "mean_heldout_pos": -11.4491,
+          "mean_protrek_margin": 4.9585,
+          "pct_novel": 0.812
+        },
+        "best_protrek": {
+          "n": 260,
+          "heldout_margin_positive": 0.823,
+          "heldout_consensus_lc": 0.562,
+          "heldout_consensus_wilson95": [
+            0.501,
+            0.621
+          ],
+          "mean_heldout_margin": 17.877,
+          "mean_heldout_pos": -10.3945,
+          "mean_protrek_margin": 6.3776,
+          "pct_novel": 0.8
+        },
+        "verifier": {
+          "n": 260,
+          "heldout_margin_positive": 0.804,
+          "heldout_consensus_lc": 0.669,
+          "heldout_consensus_wilson95": [
+            0.61,
+            0.724
+          ],
+          "mean_heldout_margin": 16.9888,
+          "mean_heldout_pos": -10.7955,
+          "mean_protrek_margin": 6.6946,
+          "pct_novel": 0.923
+        }
+      },
+      "verifier_vs_default_consensus_delta": 0.169,
+      "verifier_vs_best_protrek_consensus_delta": 0.107
+    },
+    "description_prodva": {
+      "label": "description-guided ProDVa reranking pool",
+      "n_specs": 300,
+      "n_candidates_scored": 900,
+      "identity_vs_heldout_pos_spearman": -0.2448,
+      "policies": {
+        "default": {
+          "n": 300,
+          "heldout_margin_positive": 0.803,
+          "heldout_consensus_lc": 0.363,
+          "heldout_consensus_wilson95": [
+            0.311,
+            0.419
+          ],
+          "mean_heldout_margin": 12.9254,
+          "mean_heldout_pos": -12.3966,
+          "mean_protrek_margin": 7.6331,
+          "pct_novel": 0.51
+        },
+        "best_protrek": {
+          "n": 300,
+          "heldout_margin_positive": 0.833,
+          "heldout_consensus_lc": 0.423,
+          "heldout_consensus_wilson95": [
+            0.369,
+            0.48
+          ],
+          "mean_heldout_margin": 13.7191,
+          "mean_heldout_pos": -12.8437,
+          "mean_protrek_margin": 8.9573,
+          "pct_novel": 0.527
+        },
+        "verifier": {
+          "n": 300,
+          "heldout_margin_positive": 0.827,
+          "heldout_consensus_lc": 0.517,
+          "heldout_consensus_wilson95": [
+            0.46,
+            0.573
+          ],
+          "mean_heldout_margin": 13.5989,
+          "mean_heldout_pos": -12.3144,
+          "mean_protrek_margin": 8.8467,
+          "pct_novel": 0.663
+        }
+      },
+      "verifier_vs_default_consensus_delta": 0.154,
+      "verifier_vs_best_protrek_consensus_delta": 0.094
+    }
+  },
+  "claim_boundary": "Held-out scorer is used only for robustness analysis; selection remains ProTrek-margin plus novelty. Do not claim universal protein-text scorer behavior."
+}

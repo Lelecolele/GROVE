@@ -1,0 +1,39 @@
+{
+  "axis": "D = ontology recovery (GO-level, via Pfam2GO); independent of ProTrek/novelty",
+  "task": "description-guided (ProDVa)",
+  "n_refs_with_go": 226,
+  "per_policy": {
+    "default": {
+      "n_evaluable": 226,
+      "go_recovered": 128,
+      "go_recovery_rate": 0.566,
+      "wilson95": [
+        0.501,
+        0.629
+      ],
+      "pct_with_any_go": 0.663
+    },
+    "best_protrek": {
+      "n_evaluable": 226,
+      "go_recovered": 132,
+      "go_recovery_rate": 0.584,
+      "wilson95": [
+        0.519,
+        0.646
+      ],
+      "pct_with_any_go": 0.67
+    },
+    "verifier": {
+      "n_evaluable": 226,
+      "go_recovered": 127,
+      "go_recovery_rate": 0.562,
+      "wilson95": [
+        0.497,
+        0.625
+      ],
+      "pct_with_any_go": 0.667
+    }
+  },
+  "verifier_vs_default": -0.004,
+  "verifier_not_worse": true
+}

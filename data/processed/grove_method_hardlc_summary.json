@@ -1,0 +1,215 @@
+{
+  "date": "2026-06-29",
+  "status": "PASS",
+  "hard_score_file": "data\\processed\\grove_method_hard_negative_protrek_scores.csv",
+  "definition": "Hard-LC success requires lexical margin > 0, semantic hard-negative margin > 0, nearest-reference identity <= 0.5, and existing candidate validity gates.",
+  "main_threshold": 0.5,
+  "tasks": {
+    "keyword_cfpgen": {
+      "label": "keyword-guided CFP-Gen reranking pool",
+      "n_specs": 260,
+      "n_candidates_scored": 780,
+      "policies": {
+        "default": {
+          "n": 260,
+          "lc_success": 0.612,
+          "lc_wilson95": [
+            0.551,
+            0.669
+          ],
+          "hard_lc_success": 0.385,
+          "hard_lc_wilson95": [
+            0.328,
+            0.445
+          ],
+          "hard_margin_positive_rate": 0.577,
+          "mean_hard_margin": 0.769,
+          "mean_lexical_margin": 4.958
+        },
+        "best_protrek": {
+          "n": 260,
+          "lc_success": 0.662,
+          "lc_wilson95": [
+            0.602,
+            0.716
+          ],
+          "hard_lc_success": 0.415,
+          "hard_lc_wilson95": [
+            0.357,
+            0.476
+          ],
+          "hard_margin_positive_rate": 0.6,
+          "mean_hard_margin": 1.338,
+          "mean_lexical_margin": 6.378
+        },
+        "margin_only": {
+          "n": 260,
+          "lc_success": 0.735,
+          "lc_wilson95": [
+            0.678,
+            0.785
+          ],
+          "hard_lc_success": 0.442,
+          "hard_lc_wilson95": [
+            0.383,
+            0.503
+          ],
+          "hard_margin_positive_rate": 0.585,
+          "mean_hard_margin": 1.292,
+          "mean_lexical_margin": 6.967
+        },
+        "verifier": {
+          "n": 260,
+          "lc_success": 0.819,
+          "lc_wilson95": [
+            0.768,
+            0.861
+          ],
+          "hard_lc_success": 0.488,
+          "hard_lc_wilson95": [
+            0.428,
+            0.549
+          ],
+          "hard_margin_positive_rate": 0.581,
+          "mean_hard_margin": 1.256,
+          "mean_lexical_margin": 6.695
+        },
+        "hard_margin_only": {
+          "n": 260,
+          "lc_success": 0.612,
+          "lc_wilson95": [
+            0.551,
+            0.669
+          ],
+          "hard_lc_success": 0.469,
+          "hard_lc_wilson95": [
+            0.409,
+            0.53
+          ],
+          "hard_margin_positive_rate": 0.758,
+          "mean_hard_margin": 2.009,
+          "mean_lexical_margin": 5.525
+        },
+        "hard_verifier": {
+          "n": 260,
+          "lc_success": 0.731,
+          "lc_wilson95": [
+            0.674,
+            0.781
+          ],
+          "hard_lc_success": 0.519,
+          "hard_lc_wilson95": [
+            0.459,
+            0.579
+          ],
+          "hard_margin_positive_rate": 0.712,
+          "mean_hard_margin": 1.81,
+          "mean_lexical_margin": 5.5
+        }
+      }
+    },
+    "description_prodva": {
+      "label": "description-guided ProDVa reranking pool",
+      "n_specs": 300,
+      "n_candidates_scored": 900,
+      "policies": {
+        "default": {
+          "n": 300,
+          "lc_success": 0.443,
+          "lc_wilson95": [
+            0.388,
+            0.5
+          ],
+          "hard_lc_success": 0.387,
+          "hard_lc_wilson95": [
+            0.333,
+            0.443
+          ],
+          "hard_margin_positive_rate": 0.823,
+          "mean_hard_margin": 5.314,
+          "mean_lexical_margin": 7.633
+        },
+        "best_protrek": {
+          "n": 300,
+          "lc_success": 0.5,
+          "lc_wilson95": [
+            0.444,
+            0.556
+          ],
+          "hard_lc_success": 0.447,
+          "hard_lc_wilson95": [
+            0.391,
+            0.503
+          ],
+          "hard_margin_positive_rate": 0.86,
+          "mean_hard_margin": 6.458,
+          "mean_lexical_margin": 8.957
+        },
+        "margin_only": {
+          "n": 300,
+          "lc_success": 0.51,
+          "lc_wilson95": [
+            0.454,
+            0.566
+          ],
+          "hard_lc_success": 0.45,
+          "hard_lc_wilson95": [
+            0.395,
+            0.507
+          ],
+          "hard_margin_positive_rate": 0.857,
+          "mean_hard_margin": 6.488,
+          "mean_lexical_margin": 9.342
+        },
+        "verifier": {
+          "n": 300,
+          "lc_success": 0.613,
+          "lc_wilson95": [
+            0.557,
+            0.667
+          ],
+          "hard_lc_success": 0.543,
+          "hard_lc_wilson95": [
+            0.487,
+            0.599
+          ],
+          "hard_margin_positive_rate": 0.85,
+          "mean_hard_margin": 6.171,
+          "mean_lexical_margin": 8.847
+        },
+        "hard_margin_only": {
+          "n": 300,
+          "lc_success": 0.473,
+          "lc_wilson95": [
+            0.418,
+            0.53
+          ],
+          "hard_lc_success": 0.427,
+          "hard_lc_wilson95": [
+            0.372,
+            0.483
+          ],
+          "hard_margin_positive_rate": 0.877,
+          "mean_hard_margin": 6.892,
+          "mean_lexical_margin": 8.836
+        },
+        "hard_verifier": {
+          "n": 300,
+          "lc_success": 0.61,
+          "lc_wilson95": [
+            0.554,
+            0.663
+          ],
+          "hard_lc_success": 0.547,
+          "hard_lc_wilson95": [
+            0.49,
+            0.602
+          ],
+          "hard_margin_positive_rate": 0.867,
+          "mean_hard_margin": 6.426,
+          "mean_lexical_margin": 8.452
+        }
+      }
+    }
+  }
+}

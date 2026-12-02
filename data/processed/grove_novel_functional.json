@@ -1,0 +1,39 @@
+{
+  "criterion": "novel (identity<=0.5) AND domain-bearing (>=1 Pfam) - composite independent of the verifier's exact objective",
+  "task": "description-guided (ProDVa)",
+  "per_policy": {
+    "default": {
+      "n": 300,
+      "pct_novel": 0.51,
+      "pct_domain": 0.98,
+      "pct_novel_and_domain": 0.493,
+      "novel_and_domain_wilson95": [
+        0.437,
+        0.55
+      ]
+    },
+    "best_protrek": {
+      "n": 300,
+      "pct_novel": 0.527,
+      "pct_domain": 0.983,
+      "pct_novel_and_domain": 0.517,
+      "novel_and_domain_wilson95": [
+        0.46,
+        0.573
+      ]
+    },
+    "verifier": {
+      "n": 300,
+      "pct_novel": 0.663,
+      "pct_domain": 0.987,
+      "pct_novel_and_domain": 0.65,
+      "novel_and_domain_wilson95": [
+        0.594,
+        0.702
+      ]
+    }
+  },
+  "verifier_vs_default": 0.157,
+  "verifier_vs_best_protrek": 0.133,
+  "verifier_best": true
+}

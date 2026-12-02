@@ -1,0 +1,61 @@
+{
+  "scope": "row-level audit of retained candidate pools and locked control texts",
+  "audits": {
+    "w1_stratified": {
+      "path": "data/processed/grove_w1_subset_lg.csv",
+      "sha256": "2c3a524df9fed4ffa016f3464f0f1047b2c6d439ee9c85837957f418c48f6e92",
+      "n_rows": 451,
+      "n_unique_candidates": 451,
+      "n_specs": 354,
+      "n_positive_equals_control": 3,
+      "min_candidates_per_spec": 1,
+      "max_candidates_per_spec": 4
+    },
+    "w2_keyword": {
+      "path": "data/processed/grove_w2_candidates.csv",
+      "sha256": "a6a82ed9d0104cf438e0d93976be7d606ec181e749246fba323cf74107ee1495",
+      "n_rows": 391,
+      "n_unique_candidates": 391,
+      "n_specs": 260,
+      "n_positive_equals_control": 0,
+      "min_candidates_per_spec": 1,
+      "max_candidates_per_spec": 2
+    },
+    "w2_description": {
+      "path": "data/processed/grove_w2_prodva_candidates.csv",
+      "sha256": "7c6a3bb58f3701902a466e99f0a18070b554b490a84b96357c907b40365165f4",
+      "n_rows": 792,
+      "n_unique_candidates": 792,
+      "n_specs": 467,
+      "n_positive_equals_control": 0,
+      "min_candidates_per_spec": 1,
+      "max_candidates_per_spec": 2
+    },
+    "w3_keyword": {
+      "path": "data/processed/grove_w3_candidates.csv",
+      "sha256": "7e701e665d92f84c195d0a99b2deb35e7836a6517ec0ab5ffcccd282bbf47362",
+      "n_rows": 780,
+      "n_unique_candidates": 780,
+      "n_specs": 260,
+      "n_positive_equals_control": 0,
+      "min_candidates_per_spec": 3,
+      "max_candidates_per_spec": 3
+    },
+    "w3_description": {
+      "path": "data/processed/grove_w3_prodva_candidates.csv",
+      "sha256": "cf9b38ee671c6973005f9f06ce2802e05480e08f87a7f0192bce5c2deb507da8",
+      "n_rows": 900,
+      "n_unique_candidates": 900,
+      "n_specs": 300,
+      "n_positive_equals_control": 0,
+      "min_candidates_per_spec": 3,
+      "max_candidates_per_spec": 3
+    }
+  },
+  "assertions": {
+    "w1_has_three_exact_control_matches": true,
+    "w2_w3_have_no_exact_control_matches": true,
+    "w3_keyword_is_260_by_3": true,
+    "w3_description_is_300_by_3": true
+  }
+}

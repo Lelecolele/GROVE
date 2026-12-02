@@ -1,0 +1,17 @@
+{
+  "n_candidates": 651,
+  "novelty_gate_agreement": 0.869,
+  "pct_novel_pdfbench": 0.704,
+  "pct_novel_swissprot": 0.622,
+  "rc_pass_rate_swissprot": {
+    "cfpgen": 0.408,
+    "retrieval": 0.0,
+    "protgpt2": 0.458
+  },
+  "honest_leaderboard_swissprot": {
+    "cfpgen": 0.408,
+    "retrieval": 0.0,
+    "protgpt2": 0.458
+  },
+  "flip_holds": true
+}

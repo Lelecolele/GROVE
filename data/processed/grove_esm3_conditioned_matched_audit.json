@@ -1,0 +1,80 @@
+{
+  "experiment": "matched conditioned vs unconditioned ESM3",
+  "n_pairs": 210,
+  "full_rc": {
+    "definition": "usable sequence and positive margin and identity <= 0.5",
+    "conditioned_rate": 0.6333333333333333,
+    "unconditioned_rate": 0.49523809523809526,
+    "paired": {
+      "mean_delta": 0.1380952380952381,
+      "bootstrap_95_ci": [
+        0.05714285714285714,
+        0.21904761904761905
+      ],
+      "wins": 57,
+      "losses": 28,
+      "ties": 125,
+      "exact_two_sided_sign_p": 0.0021949089077805926
+    },
+    "invalid_unconditioned_candidate_ids": [
+      "esm3_255"
+    ]
+  },
+  "target_specificity": {
+    "comparison_pool": "same 260 keyword texts",
+    "conditioned": {
+      "mrr": 0.15203869907205655,
+      "recall_at_5": 0.21904761904761905,
+      "median_rank": 32.0
+    },
+    "unconditioned": {
+      "mrr": 0.021491863113599723,
+      "recall_at_5": 0.014285714285714285,
+      "median_rank": 140.0
+    },
+    "paired_mrr": {
+      "mean_delta": 0.13054683595845684,
+      "bootstrap_95_ci": [
+        0.09211194149672149,
+        0.17112581823848172
+      ],
+      "wins": 155,
+      "losses": 55,
+      "ties": 0,
+      "exact_two_sided_sign_p": 3.2447405581999162e-12
+    },
+    "paired_recall_at_5": {
+      "mean_delta": 0.20476190476190476,
+      "bootstrap_95_ci": [
+        0.14761904761904762,
+        0.26666666666666666
+      ],
+      "wins": 46,
+      "losses": 3,
+      "ties": 161,
+      "exact_two_sided_sign_p": 6.981082378842984e-11
+    },
+    "paired_rank_direction": {
+      "mean_delta": 61.0,
+      "bootstrap_95_ci": [
+        47.842261904761905,
+        74.17142857142858
+      ],
+      "wins": 155,
+      "losses": 55,
+      "ties": 0,
+      "exact_two_sided_sign_p": 3.2447405581999162e-12
+    }
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "unit": "matched specification",
+    "base_seed": 20260722
+  },
+  "inputs": {
+    "grove_esm3_conditioned_paired_rows.csv": "4bc280959b651346376011cb8415c7dac40330952a2989025bb692741191c382",
+    "grove_w2_candidates_5sys.csv": "e608b8fb9cf1a7a0314dbe38b2cac92c275a193f7b05bd630f0987f5a716204f",
+    "grove_esm3_cond_cands.csv": "c842191c847ecf4e1cfe8655aaea7af37c81119033e7c263237d50813e58b6de",
+    "grove_target_specificity_protrek.csv": "4d2a60fe083f2c96c393e38825a19ce93a7c4f7290e4c6cbfffa59f9df517f0c"
+  }
+}

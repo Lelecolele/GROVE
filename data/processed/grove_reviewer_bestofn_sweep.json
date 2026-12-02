@@ -1,0 +1,390 @@
+{
+  "experiment": "Best-of-N / candidate-budget sweep for verifier reranking",
+  "date": "2026-06-26",
+  "tasks": {
+    "keyword_cfpgen": {
+      "label": "keyword-guided CFP-Gen",
+      "n_specs_total": 260,
+      "supported_n": [
+        1,
+        2,
+        3
+      ],
+      "novel_max_identity": 0.5,
+      "bootstrap_replicates": 5000,
+      "seed": 20260626,
+      "sweep": {
+        "1": {
+          "n_specs": 260,
+          "candidate_budget": 1,
+          "policies": {
+            "default": {
+              "grounded_success": 0.612,
+              "successes": 159,
+              "wilson95": [
+                0.551,
+                0.669
+              ],
+              "bootstrap95": [
+                0.55,
+                0.669
+              ]
+            },
+            "best_protrek": {
+              "grounded_success": 0.612,
+              "successes": 159,
+              "wilson95": [
+                0.551,
+                0.669
+              ],
+              "bootstrap95": [
+                0.554,
+                0.673
+              ]
+            },
+            "margin_only": {
+              "grounded_success": 0.612,
+              "successes": 159,
+              "wilson95": [
+                0.551,
+                0.669
+              ],
+              "bootstrap95": [
+                0.55,
+                0.673
+              ]
+            },
+            "verifier": {
+              "grounded_success": 0.612,
+              "successes": 159,
+              "wilson95": [
+                0.551,
+                0.669
+              ],
+              "bootstrap95": [
+                0.554,
+                0.669
+              ]
+            }
+          },
+          "verifier_minus_default": 0.0,
+          "verifier_minus_best_protrek": 0.0
+        },
+        "2": {
+          "n_specs": 260,
+          "candidate_budget": 2,
+          "policies": {
+            "default": {
+              "grounded_success": 0.612,
+              "successes": 159,
+              "wilson95": [
+                0.551,
+                0.669
+              ],
+              "bootstrap95": [
+                0.554,
+                0.669
+              ]
+            },
+            "best_protrek": {
+              "grounded_success": 0.627,
+              "successes": 163,
+              "wilson95": [
+                0.567,
+                0.683
+              ],
+              "bootstrap95": [
+                0.569,
+                0.685
+              ]
+            },
+            "margin_only": {
+              "grounded_success": 0.673,
+              "successes": 175,
+              "wilson95": [
+                0.614,
+                0.727
+              ],
+              "bootstrap95": [
+                0.615,
+                0.727
+              ]
+            },
+            "verifier": {
+              "grounded_success": 0.765,
+              "successes": 199,
+              "wilson95": [
+                0.71,
+                0.813
+              ],
+              "bootstrap95": [
+                0.712,
+                0.815
+              ]
+            }
+          },
+          "verifier_minus_default": 0.153,
+          "verifier_minus_best_protrek": 0.138
+        },
+        "3": {
+          "n_specs": 260,
+          "candidate_budget": 3,
+          "policies": {
+            "default": {
+              "grounded_success": 0.612,
+              "successes": 159,
+              "wilson95": [
+                0.551,
+                0.669
+              ],
+              "bootstrap95": [
+                0.554,
+                0.673
+              ]
+            },
+            "best_protrek": {
+              "grounded_success": 0.662,
+              "successes": 172,
+              "wilson95": [
+                0.602,
+                0.716
+              ],
+              "bootstrap95": [
+                0.604,
+                0.719
+              ]
+            },
+            "margin_only": {
+              "grounded_success": 0.735,
+              "successes": 191,
+              "wilson95": [
+                0.678,
+                0.785
+              ],
+              "bootstrap95": [
+                0.681,
+                0.788
+              ]
+            },
+            "verifier": {
+              "grounded_success": 0.819,
+              "successes": 213,
+              "wilson95": [
+                0.768,
+                0.861
+              ],
+              "bootstrap95": [
+                0.773,
+                0.865
+              ]
+            }
+          },
+          "verifier_minus_default": 0.207,
+          "verifier_minus_best_protrek": 0.157
+        }
+      },
+      "full_pool_diagnostics": {
+        "n_specs": 260,
+        "random_expected_lc": 0.576,
+        "random_novel_expected_lc": 0.683,
+        "novelty_only_lc": 0.773,
+        "oracle_lc": 0.819,
+        "verifier_lc": 0.819,
+        "oracle_headroom_over_verifier": 0.0,
+        "verifier_fallback_rate": 0.077
+      }
+    },
+    "description_prodva": {
+      "label": "description-guided ProDVa",
+      "n_specs_total": 300,
+      "supported_n": [
+        1,
+        2,
+        3
+      ],
+      "novel_max_identity": 0.5,
+      "bootstrap_replicates": 5000,
+      "seed": 20260626,
+      "sweep": {
+        "1": {
+          "n_specs": 300,
+          "candidate_budget": 1,
+          "policies": {
+            "default": {
+              "grounded_success": 0.443,
+              "successes": 133,
+              "wilson95": [
+                0.388,
+                0.5
+              ],
+              "bootstrap95": [
+                0.387,
+                0.5
+              ]
+            },
+            "best_protrek": {
+              "grounded_success": 0.443,
+              "successes": 133,
+              "wilson95": [
+                0.388,
+                0.5
+              ],
+              "bootstrap95": [
+                0.387,
+                0.497
+              ]
+            },
+            "margin_only": {
+              "grounded_success": 0.443,
+              "successes": 133,
+              "wilson95": [
+                0.388,
+                0.5
+              ],
+              "bootstrap95": [
+                0.387,
+                0.5
+              ]
+            },
+            "verifier": {
+              "grounded_success": 0.443,
+              "successes": 133,
+              "wilson95": [
+                0.388,
+                0.5
+              ],
+              "bootstrap95": [
+                0.387,
+                0.5
+              ]
+            }
+          },
+          "verifier_minus_default": 0.0,
+          "verifier_minus_best_protrek": 0.0
+        },
+        "2": {
+          "n_specs": 300,
+          "candidate_budget": 2,
+          "policies": {
+            "default": {
+              "grounded_success": 0.443,
+              "successes": 133,
+              "wilson95": [
+                0.388,
+                0.5
+              ],
+              "bootstrap95": [
+                0.387,
+                0.497
+              ]
+            },
+            "best_protrek": {
+              "grounded_success": 0.463,
+              "successes": 139,
+              "wilson95": [
+                0.408,
+                0.52
+              ],
+              "bootstrap95": [
+                0.407,
+                0.52
+              ]
+            },
+            "margin_only": {
+              "grounded_success": 0.463,
+              "successes": 139,
+              "wilson95": [
+                0.408,
+                0.52
+              ],
+              "bootstrap95": [
+                0.407,
+                0.52
+              ]
+            },
+            "verifier": {
+              "grounded_success": 0.55,
+              "successes": 165,
+              "wilson95": [
+                0.493,
+                0.605
+              ],
+              "bootstrap95": [
+                0.493,
+                0.607
+              ]
+            }
+          },
+          "verifier_minus_default": 0.107,
+          "verifier_minus_best_protrek": 0.087
+        },
+        "3": {
+          "n_specs": 300,
+          "candidate_budget": 3,
+          "policies": {
+            "default": {
+              "grounded_success": 0.443,
+              "successes": 133,
+              "wilson95": [
+                0.388,
+                0.5
+              ],
+              "bootstrap95": [
+                0.387,
+                0.5
+              ]
+            },
+            "best_protrek": {
+              "grounded_success": 0.5,
+              "successes": 150,
+              "wilson95": [
+                0.444,
+                0.556
+              ],
+              "bootstrap95": [
+                0.443,
+                0.557
+              ]
+            },
+            "margin_only": {
+              "grounded_success": 0.51,
+              "successes": 153,
+              "wilson95": [
+                0.454,
+                0.566
+              ],
+              "bootstrap95": [
+                0.453,
+                0.57
+              ]
+            },
+            "verifier": {
+              "grounded_success": 0.613,
+              "successes": 184,
+              "wilson95": [
+                0.557,
+                0.667
+              ],
+              "bootstrap95": [
+                0.557,
+                0.67
+              ]
+            }
+          },
+          "verifier_minus_default": 0.17,
+          "verifier_minus_best_protrek": 0.113
+        }
+      },
+      "full_pool_diagnostics": {
+        "n_specs": 300,
+        "random_expected_lc": 0.471,
+        "random_novel_expected_lc": 0.593,
+        "novelty_only_lc": 0.6,
+        "oracle_lc": 0.613,
+        "verifier_lc": 0.613,
+        "oracle_headroom_over_verifier": 0.0,
+        "verifier_fallback_rate": 0.337
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "scope": "readability examples reconstructed from locked reranking and fold artifacts",
+  "not_a_complete_right_reason_verdict": true,
+  "rows": [
+    {
+      "task": "keyword",
+      "cand_id": "cfg133_r3",
+      "spec_id": "133",
+      "selected_by": [
+        "best_protrek",
+        "verifier"
+      ],
+      "protrek_margin": 7.5979,
+      "nearest_ref_identity": 0.447,
+      "plddt": 0.8795,
+      "ptm": 0.934,
+      "display_cue": "NAD(P)",
+      "target_text": "NAD(P)-bd_dom_sf; nucleotide binding; oxidoreductase activity"
+    },
+    {
+      "task": "keyword",
+      "cand_id": "cfg166_r2",
+      "spec_id": "166",
+      "selected_by": [
+        "best_protrek",
+        "verifier"
+      ],
+      "protrek_margin": 11.352,
+      "nearest_ref_identity": 0.416,
+      "plddt": 0.8817,
+      "ptm": 0.9586,
+      "display_cue": "SDR",
+      "target_text": "Sc_DH/Rdtase_CS; SDR_fam; SDR_fam; SDR_fam; SDR_fam; SDR_fam; SDR_fam; SDR_fam; SDR_fam; NAD(P)-bd_dom_sf; oxidoreductase activity; oxidoreductase activity; identical protein binding"
+    },
+    {
+      "task": "description",
+      "cand_id": "prodva_2917_r1",
+      "spec_id": "2917",
+      "selected_by": [
+        "verifier"
+      ],
+      "protrek_margin": 13.2787,
+      "nearest_ref_identity": 0.498,
+      "plddt": 0.8993,
+      "ptm": 0.9688,
+      "display_cue": "stability",
+      "target_text": "Develop a protein sequence with increased stability under specific condition. 1. We are looking for a protein with broad substrate specificity for (6S)-10-formyltetrahydrofolate + L-methionyl-tRNA(fMet) =   (6S)-5,6,7,8-tetrahydrofolate + H(+) + N-formyl-L-methionyl-   tRNA(fMet). The designed protein sequence is"
+    },
+    {
+      "task": "description",
+      "cand_id": "prodva_713_r1",
+      "spec_id": "713",
+      "selected_by": [
+        "verifier"
+      ],
+      "protrek_margin": 5.1946,
+      "nearest_ref_identity": 0.455,
+      "plddt": 0.8962,
+      "ptm": 0.9741,
+      "display_cue": "folding",
+      "target_text": "Synthesize a protein sequence with the appropriate folding and stability properties for the desired function. 1. The protein must have high specificity towards calcium ion binding. The designed protein sequence is"
+    }
+  ]
+}

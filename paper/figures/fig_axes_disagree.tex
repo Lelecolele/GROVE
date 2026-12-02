@@ -1,0 +1,92 @@
+% GROVE Figure 3 --- ESMFold pLDDT versus ProTrek alignment.
+%
+% Palette and typography shared with Figures 1 and 2 ("Ocean Dusk",
+% academic-plotting skill). Single-column figure; natural width ~8.4 cm so
+% \includegraphics[width=\columnwidth] scales close to 1:1.
+%
+% Data: fig3_points.dat, rebuilt by build_fig3_data.py from
+%   grove_w1_subset_lg.csv  (class flag is_repetitive)
+%   grove_w1_protrek_lg.csv (protrek_true)
+%   grove_w1_fold_lg_s0.csv + _s1.csv (plddt_mean)
+% Verified against the published values: n=451, clean 250 / repetitive 201,
+% Spearman rho = 0.5365 -> 0.54, opposing median-split quadrants 130 (28.8%),
+% split 65 / 65. Medians: pLDDT 0.7184, ProTrek 6.5276.
+\documentclass[border=2pt]{standalone}
+% AAAI requires in-figure text to be at least nine-point. This figure is now
+% included at its natural size inside a figure*, so design size equals page
+% size and both size commands are redefined to 9 pt. Previously it was drawn at
+% 7-8 pt and then squeezed from 4.02 in to \columnwidth, landing near 5.7 pt.
+\AtBeginDocument{%
+  \renewcommand{\scriptsize}{\fontsize{9}{11}\selectfont}%
+  \renewcommand{\footnotesize}{\fontsize{9}{11}\selectfont}%
+}
+\usepackage{newtxtext,newtxmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc}
+\pgfplotsset{discard if not/.style 2 args={x filter/.code={\edef\tempa{\thisrow{#1}}\edef\tempb{#2}\ifx\tempa\tempb\else\def\pgfmathresult{inf}\fi}}}
+
+% ---- "Ocean Dusk" palette, shared with Figures 1 and 2 ----
+\definecolor{oceanA}{HTML}{264653}   % clean candidates
+\definecolor{coralW}{HTML}{E76F51}   % repeat-flagged candidates
+\definecolor{arrowg}{HTML}{6B7280}   % median guides
+\definecolor{qtint}{HTML}{F2F4F5}    % opposing-quadrant tint
+
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+\begin{axis}[
+  width=8.9cm, height=6.7cm,
+  scale only axis,
+  xmin=0.24, xmax=0.96, ymin=-7.6, ymax=21.5,
+  xlabel={ESMFold pLDDT (mean, normalized)}, ylabel={ProTrek alignment},
+  xlabel style={font=\scriptsize}, ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  xtick={0.3,0.4,0.5,0.6,0.7,0.8,0.9},
+  ytick={-5,0,5,10,15,20},
+  axis lines=left,
+  tick align=outside,
+  ymajorgrids, xmajorgrids,
+  major grid style={draw=black!8},
+  clip mode=individual,
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.85,
+                text opacity=1,at={(0.015,0.985)},anchor=north west,
+                row sep=-1pt,inner sep=1.5pt},
+  legend cell align=left,
+]
+
+% ---- opposing median-split quadrants, tinted ----
+\addplot[draw=none,fill=qtint,forget plot]
+  coordinates {(0.24,6.5276) (0.7184,6.5276) (0.7184,21.5) (0.24,21.5)}
+  \closedcycle;
+\addplot[draw=none,fill=qtint,forget plot]
+  coordinates {(0.7184,-7.6) (0.96,-7.6) (0.96,6.5276) (0.7184,6.5276)}
+  \closedcycle;
+
+% ---- median guides ----
+\draw[arrowg,dashed,line width=0.5pt]
+  (axis cs:0.7184,-7.6) -- (axis cs:0.7184,21.5);
+\draw[arrowg,dashed,line width=0.5pt]
+  (axis cs:0.24,6.5276) -- (axis cs:0.96,6.5276);
+
+% ---- points ----
+\addplot[only marks,mark=*,mark size=1.05pt,
+         draw=oceanA,fill=oceanA,fill opacity=0.62,draw opacity=0.75]
+  table[x=plddt,y=protrek,discard if not={rep}{0}] {fig3_points.dat};
+\addlegendentry{clean (250)}
+
+\addplot[only marks,mark=x,mark size=1.5pt,line width=0.45pt,
+         draw=coralW,draw opacity=0.8]
+  table[x=plddt,y=protrek,discard if not={rep}{1}] {fig3_points.dat};
+\addlegendentry{repeat-flagged (201)}
+
+% ---- quadrant annotations ----
+\node[font=\scriptsize\itshape,text=arrowg,anchor=north west,align=left]
+  at (axis cs:0.255,17.3) {low pLDDT,\\high alignment};
+\node[font=\scriptsize\itshape,text=arrowg,anchor=south east,align=right]
+  at (axis cs:0.950,-7.2) {high pLDDT,\\low alignment};
+\node[font=\scriptsize,anchor=north east,align=right]
+  at (axis cs:0.950,20.9) {$\rho=0.54$\\[1pt]$28.8\%$ opposing};
+
+\end{axis}
+\end{tikzpicture}
+\end{document}

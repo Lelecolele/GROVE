@@ -1,0 +1,15 @@
+{
+  "scope": "retained PDFBench-derived reference FASTA used by the main MMseqs2 gate",
+  "path": "data/processed/grove_w1_refs.fasta",
+  "bytes": 2545052,
+  "sha256": "4b87d057b38d821b3c8acb1cf1d5542a69e7152b64ea2ce48f12a85f238e50da",
+  "n_headers": 6006,
+  "n_sequences": 6006,
+  "n_unique_headers": 6006,
+  "n_unique_sequences": 6006,
+  "all_sequences_nonempty": true,
+  "all_sequences_canonical": true,
+  "invalid_symbols": [],
+  "min_length": 20,
+  "max_length": 7785
+}

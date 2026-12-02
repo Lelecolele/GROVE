@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-07-06T07:10:58.089163+00:00",
+  "candidate_rows": 3061,
+  "text_rows": 820,
+  "per_group": {
+    "description_rerank/prodva": {
+      "task": "description_rerank",
+      "system": "prodva",
+      "n": 900,
+      "mrr": 0.4205,
+      "recall_at_1": 0.3011,
+      "recall_at_5": 0.5711,
+      "mean_true_vs_max_other_margin": -2.1973,
+      "median_rank": 4
+    },
+    "keyword_rerank/cfpgen_rerank": {
+      "task": "keyword_rerank",
+      "system": "cfpgen_rerank",
+      "n": 780,
+      "mrr": 0.19,
+      "recall_at_1": 0.0974,
+      "recall_at_5": 0.2808,
+      "mean_true_vs_max_other_margin": -2.7456,
+      "median_rank": 20
+    },
+    "keyword_w2/cfpgen": {
+      "task": "keyword_w2",
+      "system": "cfpgen",
+      "n": 260,
+      "mrr": 0.1895,
+      "recall_at_1": 0.0923,
+      "recall_at_5": 0.2731,
+      "mean_true_vs_max_other_margin": -2.6608,
+      "median_rank": 18
+    },
+    "keyword_w2/esm3": {
+      "task": "keyword_w2",
+      "system": "esm3",
+      "n": 260,
+      "mrr": 0.0261,
+      "recall_at_1": 0.0038,
+      "recall_at_5": 0.0269,
+      "mean_true_vs_max_other_margin": -5.4797,
+      "median_rank": 131
+    },
+    "keyword_w2/esm3_cond": {
+      "task": "keyword_w2",
+      "system": "esm3_cond",
+      "n": 210,
+      "mrr": 0.152,
+      "recall_at_1": 0.0857,
+      "recall_at_5": 0.219,
+      "mean_true_vs_max_other_margin": -3.5061,
+      "median_rank": 32
+    },
+    "keyword_w2/progen2": {
+      "task": "keyword_w2",
+      "system": "progen2",
+      "n": 260,
+      "mrr": 0.0236,
+      "recall_at_1": 0.0038,
+      "recall_at_5": 0.0192,
+      "mean_true_vs_max_other_margin": -5.8351,
+      "median_rank": 134
+    },
+    "keyword_w2/protgpt2": {
+      "task": "keyword_w2",
+      "system": "protgpt2",
+      "n": 260,
+      "mrr": 0.0206,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0154,
+      "mean_true_vs_max_other_margin": -6.2499,
+      "median_rank": 134
+    },
+    "keyword_w2/retrieval": {
+      "task": "keyword_w2",
+      "system": "retrieval",
+      "n": 131,
+      "mrr": 0.4246,
+      "recall_at_1": 0.2901,
+      "recall_at_5": 0.5725,
+      "mean_true_vs_max_other_margin": -1.0736,
+      "median_rank": 4
+    }
+  }
+}

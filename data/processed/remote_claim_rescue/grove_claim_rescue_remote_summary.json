@@ -1,0 +1,128 @@
+{
+  "random_eval": {
+    "rows": 260,
+    "mean_length": 209.23
+  },
+  "proteinclap": {
+    "base": {
+      "rows": 260,
+      "margin_pass_rate": 0.4962,
+      "mean_margin": -0.0297
+    },
+    "dpo": {
+      "rows": 260,
+      "margin_pass_rate": 0.4808,
+      "mean_margin": 0.3336
+    },
+    "random_dpo": {
+      "rows": 260,
+      "margin_pass_rate": 0.5346,
+      "mean_margin": -0.0944
+    }
+  },
+  "fold": {
+    "base": {
+      "rows": 260,
+      "fold_ok_rate": 1.0,
+      "mean_plddt": 0.5411,
+      "mean_ptm": 0.4335
+    },
+    "dpo": {
+      "rows": 260,
+      "fold_ok_rate": 1.0,
+      "mean_plddt": 0.5428,
+      "mean_ptm": 0.4246
+    },
+    "random_dpo": {
+      "rows": 260,
+      "fold_ok_rate": 1.0,
+      "mean_plddt": 0.5302,
+      "mean_ptm": 0.4008
+    }
+  },
+  "hmmer_pfam": {
+    "base": {
+      "rows": 260,
+      "domain_hit_rate": 0.3577,
+      "mean_domains": 0.7923
+    },
+    "dpo": {
+      "rows": 260,
+      "domain_hit_rate": 0.4038,
+      "mean_domains": 0.8692
+    },
+    "random_dpo": {
+      "rows": 260,
+      "domain_hit_rate": 0.3538,
+      "mean_domains": 0.7769
+    }
+  },
+  "hard_negative_protrek": {
+    "base": {
+      "rows": 260,
+      "mean_hard_negative_score": -0.1199,
+      "hard_margin_pass_rate": 0.5308,
+      "mean_hard_margin": 0.0691
+    },
+    "dpo": {
+      "rows": 260,
+      "mean_hard_negative_score": -0.2796,
+      "hard_margin_pass_rate": 0.5154,
+      "mean_hard_margin": 0.1301
+    },
+    "random_dpo": {
+      "rows": 260,
+      "mean_hard_negative_score": -0.0487,
+      "hard_margin_pass_rate": "not_computable_without_random_positive_protrek"
+    }
+  },
+  "validity_repeat": {
+    "base": {
+      "rows": 260,
+      "valid_aa_rate": 0.9808,
+      "mean_repeat_5mer_burden": 0.005
+    },
+    "dpo": {
+      "rows": 260,
+      "valid_aa_rate": 0.9808,
+      "mean_repeat_5mer_burden": 0.0048
+    },
+    "random_dpo": {
+      "rows": 260,
+      "valid_aa_rate": 0.9692,
+      "mean_repeat_5mer_burden": 0.0065
+    }
+  },
+  "cfpgen_full_pool_hmmer": {
+    "rows": 780,
+    "domain_hit_count": 519,
+    "domain_hit_rate": 0.6654,
+    "mean_domains": 2.1154
+  },
+  "blocked": {
+    "random_hard_lc": "random positive ProTrek not scored by this runner, so random Hard-LC margin remains incomplete; Swiss-Prot identity is now complete"
+  },
+  "swissprot_identity": {
+    "base": {
+      "rows": 260,
+      "hits": 106,
+      "novel_rate_tau_0_5": 0.95,
+      "mean_nearest_ref_identity": 0.1568,
+      "max_nearest_ref_identity": 0.823
+    },
+    "dpo": {
+      "rows": 260,
+      "hits": 104,
+      "novel_rate_tau_0_5": 0.9615,
+      "mean_nearest_ref_identity": 0.1567,
+      "max_nearest_ref_identity": 0.647
+    },
+    "random_dpo": {
+      "rows": 260,
+      "hits": 96,
+      "novel_rate_tau_0_5": 0.9731,
+      "mean_nearest_ref_identity": 0.1393,
+      "max_nearest_ref_identity": 0.666
+    }
+  }
+}

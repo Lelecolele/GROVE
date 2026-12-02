@@ -1,0 +1,37 @@
+{
+  "interpretation": "No-hit is an operational gate value, not measured zero identity. Spearman statistics condition on returned hits.",
+  "diagnostic_451": {
+    "n": 451,
+    "no_hit": {
+      "n": 156,
+      "mean_alignment": 1.224649358974359
+    },
+    "returned_hit": {
+      "n": 295,
+      "mean_alignment": 8.951890847457626,
+      "identity_alignment_spearman": 0.10392892648788256,
+      "two_sided_p": 0.07470215362748397
+    }
+  },
+  "cfpgen_260": {
+    "n": 260,
+    "no_hit": {
+      "n": 103,
+      "mean_alignment": 0.8538009708737865
+    },
+    "returned_hit": {
+      "n": 157,
+      "mean_alignment": 10.22520127388535,
+      "identity_alignment_spearman": -0.04454281863666499,
+      "two_sided_p": 0.5796233490347131
+    }
+  },
+  "inputs": {
+    "grove_w1_subset_lg.csv": "2c3a524df9fed4ffa016f3464f0f1047b2c6d439ee9c85837957f418c48f6e92",
+    "grove_w1_protrek_lg.csv": "1ba89276825ff524e94a07703233d8a896418602c2f52a1fa938407b9ec8e795",
+    "grove_w1_nn_lg.csv": "64f8c3196459fe67303adb2c9eb751bf30b914a6abcc56740d0f68b4ff9ad96c",
+    "grove_w2_candidates_5sys.csv": "e608b8fb9cf1a7a0314dbe38b2cac92c275a193f7b05bd630f0987f5a716204f",
+    "grove_w2_protrek_ext.csv": "62b12de12fc635cd326f6c0e679b10fa740e7da65d1432ecdbac819fc283e723",
+    "grove_w2_nn_ext.csv": "70a03c7ad5874905da51556408ae70e94af87e60095388ddfe086d2544d2c442"
+  }
+}

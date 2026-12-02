@@ -1,0 +1,30 @@
+{
+  "n_fold_records": 497,
+  "per_policy": {
+    "default": {
+      "n_selected": 260,
+      "n_folded": 260,
+      "mean_plddt": 0.692,
+      "mean_ptm": 0.571,
+      "fold_ok": 260
+    },
+    "best_protrek": {
+      "n_selected": 260,
+      "n_folded": 260,
+      "mean_plddt": 0.698,
+      "mean_ptm": 0.608,
+      "fold_ok": 260
+    },
+    "verifier": {
+      "n_selected": 260,
+      "n_folded": 260,
+      "mean_plddt": 0.702,
+      "mean_ptm": 0.591,
+      "fold_ok": 260
+    }
+  },
+  "verifier_mean_plddt": 0.702,
+  "baseline_mean_plddt": 0.698,
+  "designability_not_degraded": true,
+  "note": "Anti-gaming holds if the verifier (which never optimized structure) matches the baselines on the held-out designability axis."
+}

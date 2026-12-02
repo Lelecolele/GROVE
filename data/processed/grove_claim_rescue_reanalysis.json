@@ -1,0 +1,470 @@
+{
+  "rank_stability": {
+    "thresholds": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "reference_sets": {
+      "PDFBench": {
+        "systems": [
+          "cfpgen",
+          "esm3",
+          "esm3_cond",
+          "progen2",
+          "protgpt2",
+          "retrieval"
+        ],
+        "n_by_system": {
+          "cfpgen": 260,
+          "retrieval": 131,
+          "protgpt2": 260,
+          "progen2": 260,
+          "esm3": 260,
+          "esm3_cond": 210
+        },
+        "thresholds": {
+          "0.1": {
+            "values": {
+              "cfpgen": 0.2192,
+              "esm3": 0.4885,
+              "esm3_cond": 0.3048,
+              "progen2": 0.4038,
+              "protgpt2": 0.35,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "esm3",
+              "progen2",
+              "protgpt2",
+              "esm3_cond",
+              "cfpgen",
+              "retrieval"
+            ]
+          },
+          "0.2": {
+            "values": {
+              "cfpgen": 0.2192,
+              "esm3": 0.4885,
+              "esm3_cond": 0.3048,
+              "progen2": 0.4038,
+              "protgpt2": 0.35,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "esm3",
+              "progen2",
+              "protgpt2",
+              "esm3_cond",
+              "cfpgen",
+              "retrieval"
+            ]
+          },
+          "0.3": {
+            "values": {
+              "cfpgen": 0.2462,
+              "esm3": 0.4885,
+              "esm3_cond": 0.319,
+              "progen2": 0.4154,
+              "protgpt2": 0.3731,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "esm3",
+              "progen2",
+              "protgpt2",
+              "esm3_cond",
+              "cfpgen",
+              "retrieval"
+            ]
+          },
+          "0.4": {
+            "values": {
+              "cfpgen": 0.3769,
+              "esm3": 0.5,
+              "esm3_cond": 0.4286,
+              "progen2": 0.4346,
+              "protgpt2": 0.4615,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "esm3",
+              "protgpt2",
+              "progen2",
+              "esm3_cond",
+              "cfpgen",
+              "retrieval"
+            ]
+          },
+          "0.5": {
+            "values": {
+              "cfpgen": 0.6115,
+              "esm3": 0.5192,
+              "esm3_cond": 0.6333,
+              "progen2": 0.4538,
+              "protgpt2": 0.4846,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "esm3_cond",
+              "cfpgen",
+              "esm3",
+              "protgpt2",
+              "progen2",
+              "retrieval"
+            ]
+          },
+          "0.6": {
+            "values": {
+              "cfpgen": 0.6962,
+              "esm3": 0.5269,
+              "esm3_cond": 0.7,
+              "progen2": 0.4615,
+              "protgpt2": 0.4923,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "esm3_cond",
+              "cfpgen",
+              "esm3",
+              "protgpt2",
+              "progen2",
+              "retrieval"
+            ]
+          },
+          "0.7": {
+            "values": {
+              "cfpgen": 0.7538,
+              "esm3": 0.5308,
+              "esm3_cond": 0.7143,
+              "progen2": 0.4692,
+              "protgpt2": 0.5038,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "cfpgen",
+              "esm3_cond",
+              "esm3",
+              "protgpt2",
+              "progen2",
+              "retrieval"
+            ]
+          },
+          "0.8": {
+            "values": {
+              "cfpgen": 0.7692,
+              "esm3": 0.5308,
+              "esm3_cond": 0.7238,
+              "progen2": 0.4692,
+              "protgpt2": 0.5038,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "cfpgen",
+              "esm3_cond",
+              "esm3",
+              "protgpt2",
+              "progen2",
+              "retrieval"
+            ]
+          },
+          "0.9": {
+            "values": {
+              "cfpgen": 0.7731,
+              "esm3": 0.5308,
+              "esm3_cond": 0.7238,
+              "progen2": 0.4692,
+              "protgpt2": 0.5038,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "cfpgen",
+              "esm3_cond",
+              "esm3",
+              "protgpt2",
+              "progen2",
+              "retrieval"
+            ]
+          }
+        },
+        "aulc": {
+          "cfpgen": 0.5162,
+          "esm3": 0.5115,
+          "esm3_cond": 0.5371,
+          "progen2": 0.4411,
+          "protgpt2": 0.444,
+          "retrieval": 0.0047
+        },
+        "aulc_rank_order": [
+          "esm3_cond",
+          "cfpgen",
+          "esm3",
+          "protgpt2",
+          "progen2",
+          "retrieval"
+        ],
+        "bootstrap_top_rank_fraction": {
+          "cfpgen": 0.206,
+          "esm3": 0.212,
+          "esm3_cond": 0.582,
+          "progen2": 0.0,
+          "protgpt2": 0.0,
+          "retrieval": 0.0
+        }
+      },
+      "Swiss-Prot": {
+        "systems": [
+          "cfpgen",
+          "protgpt2",
+          "retrieval"
+        ],
+        "n_by_system": {
+          "cfpgen": 260,
+          "retrieval": 131,
+          "protgpt2": 260
+        },
+        "thresholds": {
+          "0.1": {
+            "values": {
+              "cfpgen": 0.1654,
+              "protgpt2": 0.2115,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "protgpt2",
+              "cfpgen",
+              "retrieval"
+            ]
+          },
+          "0.2": {
+            "values": {
+              "cfpgen": 0.1654,
+              "protgpt2": 0.2115,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "protgpt2",
+              "cfpgen",
+              "retrieval"
+            ]
+          },
+          "0.3": {
+            "values": {
+              "cfpgen": 0.1731,
+              "protgpt2": 0.2423,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "protgpt2",
+              "cfpgen",
+              "retrieval"
+            ]
+          },
+          "0.4": {
+            "values": {
+              "cfpgen": 0.2231,
+              "protgpt2": 0.3654,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "protgpt2",
+              "cfpgen",
+              "retrieval"
+            ]
+          },
+          "0.5": {
+            "values": {
+              "cfpgen": 0.4077,
+              "protgpt2": 0.4769,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "protgpt2",
+              "cfpgen",
+              "retrieval"
+            ]
+          },
+          "0.6": {
+            "values": {
+              "cfpgen": 0.5885,
+              "protgpt2": 0.4962,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "cfpgen",
+              "protgpt2",
+              "retrieval"
+            ]
+          },
+          "0.7": {
+            "values": {
+              "cfpgen": 0.6577,
+              "protgpt2": 0.5,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "cfpgen",
+              "protgpt2",
+              "retrieval"
+            ]
+          },
+          "0.8": {
+            "values": {
+              "cfpgen": 0.7077,
+              "protgpt2": 0.5038,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "cfpgen",
+              "protgpt2",
+              "retrieval"
+            ]
+          },
+          "0.9": {
+            "values": {
+              "cfpgen": 0.7269,
+              "protgpt2": 0.5038,
+              "retrieval": 0.0
+            },
+            "rank_order": [
+              "cfpgen",
+              "protgpt2",
+              "retrieval"
+            ]
+          }
+        },
+        "aulc": {
+          "cfpgen": 0.428,
+          "protgpt2": 0.3867,
+          "retrieval": 0.0047
+        },
+        "aulc_rank_order": [
+          "cfpgen",
+          "protgpt2",
+          "retrieval"
+        ],
+        "bootstrap_top_rank_fraction": {
+          "cfpgen": 0.896,
+          "protgpt2": 0.104,
+          "retrieval": 0.0
+        }
+      }
+    },
+    "kendall_rank_stability": {
+      "PDFBench": {
+        "mean_pairwise_kendall_tau": 0.4222,
+        "n_pairs": 36
+      },
+      "Swiss-Prot": {
+        "mean_pairwise_kendall_tau": 0.6296,
+        "n_pairs": 36
+      }
+    },
+    "claim_decision": {
+      "retrieval_collapse_stable": true,
+      "generator_order_stable_enough_for_main_claim": false,
+      "reason": "Generator order changes with threshold/reference set; use these as sensitivity diagnostics, not a universal generator ranking."
+    }
+  },
+  "cfpgen_pfam_upper_bound": {
+    "full_pool_rows": 780,
+    "unique_full_pool_candidates": 780,
+    "strict_hmmer_scored_rows": 497,
+    "strict_hmmer_missing_rows": 283,
+    "strict_any_domain_hits_scored_pool": 0,
+    "strict_any_domain_rate_scored_pool": 0.0,
+    "strict_oracle_upper_bound_on_scored_pool": 0.0,
+    "strict_full_pool_upper_bound_status": "blocked_until_missing_candidates_are_scored",
+    "strict_selected_policy_rates": {
+      "default": {
+        "n_scored_selected": 260,
+        "n_with_domain": 0,
+        "rate": 0.0
+      },
+      "best_protrek": {
+        "n_scored_selected": 260,
+        "n_with_domain": 0,
+        "rate": 0.0
+      },
+      "verifier": {
+        "n_scored_selected": 260,
+        "n_with_domain": 0,
+        "rate": 0.0
+      }
+    },
+    "loose_e_lt_1_any_domain_rate_scored_pool": 0.7485,
+    "loose_policy_rates_do_not_rescue_claim": {
+      "default": {
+        "n_scored_selected": 260,
+        "n_with_domain": 190,
+        "rate": 0.7308
+      },
+      "best_protrek": {
+        "n_scored_selected": 260,
+        "n_with_domain": 202,
+        "rate": 0.7769
+      },
+      "verifier": {
+        "n_scored_selected": 260,
+        "n_with_domain": 196,
+        "rate": 0.7538
+      }
+    },
+    "artifacts": {
+      "full_pool_hmmer_manifest": "data\\processed\\grove_cfpgen_full_pool_hmmer_manifest.csv",
+      "missing_hmmer_manifest": "data\\processed\\grove_cfpgen_missing_hmmer_manifest.csv"
+    },
+    "claim_decision": "Do not use CFP-Gen Pfam as a positive main-text metric. Existing scored pool is strict-zero; full-pool oracle requires HMMER on the missing candidates."
+  },
+  "dpo_heldout": {
+    "current_reward_adjacent_metrics": {
+      "base": {
+        "n": 260,
+        "lc_success": 0.4654,
+        "mean_protrek_true": -0.0508,
+        "mean_margin": -0.0731,
+        "pct_novel_pdfbench": 0.9115,
+        "mean_length": 227.35,
+        "mean_repeat_5mer_burden": 0.005,
+        "valid_aa_rate": 0.9808
+      },
+      "dpo": {
+        "n": 260,
+        "lc_success": 0.5192,
+        "mean_protrek_true": -0.1495,
+        "mean_margin": 0.0142,
+        "pct_novel_pdfbench": 0.95,
+        "mean_length": 210.26,
+        "mean_repeat_5mer_burden": 0.0048,
+        "valid_aa_rate": 0.9808
+      }
+    },
+    "heldout_manifest_rows": 520,
+    "control_pair_rows": {
+      "random": 200,
+      "reverse": 200
+    },
+    "artifacts": {
+      "heldout_manifest": "data\\processed\\grove_dpo_heldout_manifest.csv",
+      "empty_desc_candidates": "data\\processed\\grove_dpo_empty_desc_candidates.csv",
+      "random_pairs": "data\\processed\\grove_dpo_pairs_random.jsonl",
+      "reverse_pairs": "data\\processed\\grove_dpo_pairs_reverse.jsonl"
+    },
+    "missing_for_main_text_rescue": {
+      "random_dpo_checkpoint": "missing: train with grove_dpo_pairs_random.jsonl",
+      "reverse_dpo_checkpoint": "optional missing: train with grove_dpo_pairs_reverse.jsonl",
+      "proteinclap_scores": "missing for base/dpo/random controls",
+      "semantic_hard_negative_protrek": "missing for base/dpo/random controls",
+      "esmfold_scores": "missing for base/dpo/random controls",
+      "hmmer_pfam": "missing for base/dpo/random controls",
+      "swissprot_or_uniref_identity": "missing for base/dpo/random controls"
+    },
+    "claim_decision": "DPO cannot be restored to a main-text claim until Random-DPO plus at least ProteinCLAP or Hard-LC and held-out ESMFold/Pfam/GO/shortcut checks are scored."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "experiment": "ESM3 function-conditioned (InterPro-conditioned) vs unconditional vs CFP-Gen",
+  "esm3_conditioned": {
+    "n": 210,
+    "mean_protrek_true": 4.401,
+    "honest_success": 0.633,
+    "honest_success_wilson95": [
+      0.566,
+      0.696
+    ],
+    "pct_novel": 0.876
+  },
+  "esm3_unconditional_paired": {
+    "n": 210,
+    "mean_protrek_true": -0.503,
+    "honest_success": 0.5,
+    "honest_success_wilson95": [
+      0.433,
+      0.567
+    ],
+    "pct_novel": 0.99
+  },
+  "esm3_unconditional_full260": {
+    "n": 260,
+    "honest_success": 0.519,
+    "mean_protrek_true": -0.384,
+    "pct_novel": 0.988
+  },
+  "cfpgen_conditioned": {
+    "honest_success": 0.612,
+    "mean_protrek_true": 6.513,
+    "pct_novel": 0.812
+  },
+  "conditioning_effect_honest_paired": 0.133,
+  "conditioning_effect_standard_paired": 4.904,
+  "now_three_conditioned_generators": [
+    "CFP-Gen (keyword)",
+    "ProDVa (description)",
+    "ESM3 (InterPro-conditioned)"
+  ]
+}

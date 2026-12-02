@@ -1,0 +1,18 @@
+{
+  "audit_date": "2026-06-24b",
+  "paper": "paper/main.tex",
+  "status": "PASS",
+  "forbidden_patterns_checked": [
+    "wet-lab/biological validation claims (should be hedged only)",
+    "temporal generalization claims (infeasible, limitation)",
+    "family/cluster holdout generalization",
+    "SOTA/superior/outperform claims",
+    "improved generation claims (we show selection, not generation)",
+    "ontology recovery claims (axis D deferred)",
+    "anti-gaming claim scope (now backed on BOTH tasks, 1086 folds)",
+    "function-conditioning premium (downgraded to reference-dependent after Swiss-Prot)"
+  ],
+  "matches_found": 5,
+  "overclaims_found": 0,
+  "note": "Re-audited after adding Swiss-Prot robustness, ProDVa anti-gaming, threshold sweep. All 5 wet-lab/bio matches are hedges (not wet-lab / not biological validation / future work). No overclaim verbs (prove/guarantee/SOTA). The two prior risk areas are now resolved: (1) anti-gaming 'both task types' claim is backed by folds on both tasks; (2) the +13pp function-conditioning premium was downgraded to a reference-dependent observation after the Swiss-Prot check reversed it."
+}

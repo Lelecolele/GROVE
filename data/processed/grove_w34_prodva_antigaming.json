@@ -1,0 +1,30 @@
+{
+  "task": "description-guided (ProDVa)",
+  "n_fold_records": 589,
+  "per_policy": {
+    "default": {
+      "n_selected": 300,
+      "n_folded": 300,
+      "mean_plddt": 0.731,
+      "mean_ptm": 0.76,
+      "fold_ok": 300
+    },
+    "best_protrek": {
+      "n_selected": 300,
+      "n_folded": 300,
+      "mean_plddt": 0.734,
+      "mean_ptm": 0.76,
+      "fold_ok": 300
+    },
+    "verifier": {
+      "n_selected": 300,
+      "n_folded": 300,
+      "mean_plddt": 0.73,
+      "mean_ptm": 0.751,
+      "fold_ok": 300
+    }
+  },
+  "verifier_mean_plddt": 0.73,
+  "baseline_mean_plddt": 0.734,
+  "designability_not_degraded": true
+}

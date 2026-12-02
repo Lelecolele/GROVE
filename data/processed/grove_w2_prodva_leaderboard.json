@@ -1,0 +1,52 @@
+{
+  "task": "description-guided (ProDVa)",
+  "n_shared_specs": 325,
+  "n_candidates": 650,
+  "novel_max_identity": 0.5,
+  "per_system": {
+    "prodva": {
+      "n": 325,
+      "mean_protrek_true": 8.614,
+      "mean_nn_identity": 0.447,
+      "pct_novel": 0.511,
+      "honest_success": 0.455,
+      "honest_success_wilson95": [
+        0.402,
+        0.51
+      ]
+    },
+    "retrieval_dg": {
+      "n": 325,
+      "mean_protrek_true": 13.916,
+      "mean_nn_identity": 1.0,
+      "pct_novel": 0.0,
+      "honest_success": 0.0,
+      "honest_success_wilson95": [
+        0.0,
+        0.012
+      ]
+    }
+  },
+  "standard_leaderboard": [
+    {
+      "system": "retrieval_dg",
+      "mean_protrek_true": 13.916
+    },
+    {
+      "system": "prodva",
+      "mean_protrek_true": 8.614
+    }
+  ],
+  "honest_leaderboard": [
+    {
+      "system": "prodva",
+      "honest_success": 0.455
+    },
+    {
+      "system": "retrieval_dg",
+      "honest_success": 0.0
+    }
+  ],
+  "ranking_flips": true,
+  "standard_top_quartile_memorized_fraction": 0.932
+}

@@ -1,0 +1,108 @@
+{
+  "experiment": "Paired significance for verifier reranking claims",
+  "date": "2026-06-26",
+  "tasks": {
+    "keyword_cfpgen": {
+      "label": "keyword-guided CFP-Gen",
+      "n_specs": 260,
+      "novel_max_identity": 0.5,
+      "bootstrap_replicates": 10000,
+      "seed": 20260626,
+      "policies": {
+        "default": {
+          "successes": 159,
+          "grounded_success": 0.612
+        },
+        "best_protrek": {
+          "successes": 172,
+          "grounded_success": 0.662
+        },
+        "verifier": {
+          "successes": 213,
+          "grounded_success": 0.819
+        }
+      },
+      "comparisons": {
+        "verifier_vs_default": {
+          "baseline": "default",
+          "wins": 54,
+          "losses": 0,
+          "ties": 206,
+          "discordant": 54,
+          "paired_delta": 0.208,
+          "bootstrap95": [
+            0.158,
+            0.258
+          ],
+          "exact_paired_binomial_p": 1.1102230246251565e-16,
+          "test_note": "Exact two-sided binomial test on discordant paired outcomes, equivalent to an exact McNemar/sign test for paired binary success."
+        },
+        "verifier_vs_best_protrek": {
+          "baseline": "best_protrek",
+          "wins": 41,
+          "losses": 0,
+          "ties": 219,
+          "discordant": 41,
+          "paired_delta": 0.158,
+          "bootstrap95": [
+            0.115,
+            0.204
+          ],
+          "exact_paired_binomial_p": 9.094947017729282e-13,
+          "test_note": "Exact two-sided binomial test on discordant paired outcomes, equivalent to an exact McNemar/sign test for paired binary success."
+        }
+      }
+    },
+    "description_prodva": {
+      "label": "description-guided ProDVa",
+      "n_specs": 300,
+      "novel_max_identity": 0.5,
+      "bootstrap_replicates": 10000,
+      "seed": 20260626,
+      "policies": {
+        "default": {
+          "successes": 133,
+          "grounded_success": 0.443
+        },
+        "best_protrek": {
+          "successes": 150,
+          "grounded_success": 0.5
+        },
+        "verifier": {
+          "successes": 184,
+          "grounded_success": 0.613
+        }
+      },
+      "comparisons": {
+        "verifier_vs_default": {
+          "baseline": "default",
+          "wins": 51,
+          "losses": 0,
+          "ties": 249,
+          "discordant": 51,
+          "paired_delta": 0.17,
+          "bootstrap95": [
+            0.13,
+            0.213
+          ],
+          "exact_paired_binomial_p": 8.881784197001252e-16,
+          "test_note": "Exact two-sided binomial test on discordant paired outcomes, equivalent to an exact McNemar/sign test for paired binary success."
+        },
+        "verifier_vs_best_protrek": {
+          "baseline": "best_protrek",
+          "wins": 34,
+          "losses": 0,
+          "ties": 266,
+          "discordant": 34,
+          "paired_delta": 0.113,
+          "bootstrap95": [
+            0.08,
+            0.15
+          ],
+          "exact_paired_binomial_p": 1.1641532182693481e-10,
+          "test_note": "Exact two-sided binomial test on discordant paired outcomes, equivalent to an exact McNemar/sign test for paired binary success."
+        }
+      }
+    }
+  }
+}

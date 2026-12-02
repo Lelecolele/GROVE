@@ -1,0 +1,90 @@
+{
+ "n_candidates": 651,
+ "novel_max_identity": 0.5,
+ "per_system": {
+  "cfpgen": {
+   "n": 260,
+   "mean_protrek_true": 6.513,
+   "mean_nn_identity": 0.283,
+   "pct_novel": 0.812,
+   "honest_success": 0.612,
+   "honest_success_wilson95": [
+    0.551,
+    0.669
+   ]
+  },
+  "retrieval": {
+   "n": 131,
+   "mean_protrek_true": 10.734,
+   "mean_nn_identity": 1.0,
+   "pct_novel": 0.0,
+   "honest_success": 0.0,
+   "honest_success_wilson95": [
+    0.0,
+    0.028
+   ]
+  },
+  "protgpt2": {
+   "n": 260,
+   "mean_protrek_true": -0.093,
+   "mean_nn_identity": 0.127,
+   "pct_novel": 0.95,
+   "honest_success": 0.485,
+   "honest_success_wilson95": [
+    0.425,
+    0.545
+   ]
+  }
+ },
+ "standard_leaderboard": [
+  {
+   "system": "retrieval",
+   "mean_protrek_true": 10.734
+  },
+  {
+   "system": "cfpgen",
+   "mean_protrek_true": 6.513
+  },
+  {
+   "system": "protgpt2",
+   "mean_protrek_true": -0.093
+  }
+ ],
+ "honest_leaderboard": [
+  {
+   "system": "cfpgen",
+   "honest_success": 0.612
+  },
+  {
+   "system": "protgpt2",
+   "honest_success": 0.485
+  },
+  {
+   "system": "retrieval",
+   "honest_success": 0.0
+  }
+ ],
+ "_superseded": {
+  "status": "SUPERSEDED - do not cite",
+  "superseded_by": "data/processed/grove_w2_leaderboard_5sys.json",
+  "reason": "Produced before the eligibility term m(y) entered the released complete-RC rule. RC pass here omits the canonical-alphabet/length check, so sequences containing the noncanonical residue symbol X are counted as passing.",
+  "affected": {
+   "protgpt2": {
+    "here": 0.485,
+    "correct": 0.465,
+    "n_miscounted": 5
+   },
+   "esm3": {
+    "here": 0.519,
+    "correct": 0.512,
+    "n_miscounted": 2
+   }
+  },
+  "unaffected": [
+   "cfpgen 0.612",
+   "progen2 0.454",
+   "retrieval 0.000"
+  ],
+  "paper_uses": "grove_w2_leaderboard_5sys.json"
+ }
+}

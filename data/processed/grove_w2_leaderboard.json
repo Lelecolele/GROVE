@@ -1,0 +1,51 @@
+{
+  "n_shared_specs": 131,
+  "n_candidates_scored": 262,
+  "novel_max_identity": 0.5,
+  "per_system": {
+    "cfpgen": {
+      "n": 131,
+      "mean_protrek_true": 7.504,
+      "mean_nn_identity": 0.33,
+      "pct_novel": 0.802,
+      "honest_success": 0.664,
+      "honest_success_wilson95": [
+        0.58,
+        0.739
+      ]
+    },
+    "retrieval": {
+      "n": 131,
+      "mean_protrek_true": 10.734,
+      "mean_nn_identity": 1.0,
+      "pct_novel": 0.0,
+      "honest_success": 0.0,
+      "honest_success_wilson95": [
+        0.0,
+        0.028
+      ]
+    }
+  },
+  "standard_leaderboard": [
+    {
+      "system": "retrieval",
+      "mean_protrek_true": 10.734
+    },
+    {
+      "system": "cfpgen",
+      "mean_protrek_true": 7.504
+    }
+  ],
+  "honest_leaderboard": [
+    {
+      "system": "cfpgen",
+      "honest_success": 0.664
+    },
+    {
+      "system": "retrieval",
+      "honest_success": 0.0
+    }
+  ],
+  "ranking_flips": true,
+  "standard_top_quartile_memorized_fraction": 0.692
+}

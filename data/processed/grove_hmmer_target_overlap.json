@@ -1,0 +1,36 @@
+{
+  "axis": "target-specific Pfam recovery (candidate domain intersects its spec's reference domain)",
+  "task": "description-guided (ProDVa)",
+  "n_refs_with_domain": 285,
+  "per_policy": {
+    "default": {
+      "n_evaluable": 285,
+      "n_recovered_target_domain": 134,
+      "target_recovery_rate": 0.47,
+      "wilson95": [
+        0.413,
+        0.528
+      ]
+    },
+    "best_protrek": {
+      "n_evaluable": 285,
+      "n_recovered_target_domain": 147,
+      "target_recovery_rate": 0.516,
+      "wilson95": [
+        0.458,
+        0.573
+      ]
+    },
+    "verifier": {
+      "n_evaluable": 285,
+      "n_recovered_target_domain": 143,
+      "target_recovery_rate": 0.502,
+      "wilson95": [
+        0.444,
+        0.559
+      ]
+    }
+  },
+  "verifier_vs_default": 0.032,
+  "verifier_not_worse": true
+}

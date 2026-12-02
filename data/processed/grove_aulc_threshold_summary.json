@@ -1,0 +1,269 @@
+{
+  "date": "2026-06-29",
+  "definition": "AULC is normalized trapezoidal area of LC success over nearest-reference identity threshold tau.",
+  "main_threshold": 0.5,
+  "tasks": {
+    "keyword_cfpgen": {
+      "label": "keyword-guided CFP-Gen reranking pool",
+      "n_specs": 260,
+      "threshold_grid_n": 275,
+      "threshold_grid_minmax": [
+        0.0,
+        1.0
+      ],
+      "policies": {
+        "default": {
+          "aulc_dense": 0.5169,
+          "lc_success_at_0.5": 0.612,
+          "discrete": {
+            "0.3": {
+              "lc_success": 0.246,
+              "successes": 64,
+              "wilson95": [
+                0.198,
+                0.302
+              ]
+            },
+            "0.5": {
+              "lc_success": 0.612,
+              "successes": 159,
+              "wilson95": [
+                0.551,
+                0.669
+              ]
+            },
+            "0.7": {
+              "lc_success": 0.754,
+              "successes": 196,
+              "wilson95": [
+                0.698,
+                0.802
+              ]
+            }
+          }
+        },
+        "best_protrek": {
+          "aulc_dense": 0.5656,
+          "lc_success_at_0.5": 0.662,
+          "discrete": {
+            "0.3": {
+              "lc_success": 0.269,
+              "successes": 70,
+              "wilson95": [
+                0.219,
+                0.326
+              ]
+            },
+            "0.5": {
+              "lc_success": 0.662,
+              "successes": 172,
+              "wilson95": [
+                0.602,
+                0.716
+              ]
+            },
+            "0.7": {
+              "lc_success": 0.823,
+              "successes": 214,
+              "wilson95": [
+                0.772,
+                0.865
+              ]
+            }
+          }
+        },
+        "margin_only": {
+          "aulc_dense": 0.629,
+          "lc_success_at_0.5": 0.735,
+          "discrete": {
+            "0.3": {
+              "lc_success": 0.319,
+              "successes": 83,
+              "wilson95": [
+                0.266,
+                0.378
+              ]
+            },
+            "0.5": {
+              "lc_success": 0.735,
+              "successes": 191,
+              "wilson95": [
+                0.678,
+                0.785
+              ]
+            },
+            "0.7": {
+              "lc_success": 0.9,
+              "successes": 234,
+              "wilson95": [
+                0.858,
+                0.931
+              ]
+            }
+          }
+        },
+        "verifier": {
+          "aulc_dense": 0.6897,
+          "lc_success_at_0.5": 0.819,
+          "discrete": {
+            "0.3": {
+              "lc_success": 0.408,
+              "successes": 106,
+              "wilson95": [
+                0.35,
+                0.468
+              ]
+            },
+            "0.5": {
+              "lc_success": 0.819,
+              "successes": 213,
+              "wilson95": [
+                0.768,
+                0.861
+              ]
+            },
+            "0.7": {
+              "lc_success": 0.912,
+              "successes": 237,
+              "wilson95": [
+                0.871,
+                0.94
+              ]
+            }
+          }
+        }
+      }
+    },
+    "description_prodva": {
+      "label": "description-guided ProDVa reranking pool",
+      "n_specs": 300,
+      "threshold_grid_n": 380,
+      "threshold_grid_minmax": [
+        0.0,
+        1.0
+      ],
+      "policies": {
+        "default": {
+          "aulc_dense": 0.4731,
+          "lc_success_at_0.5": 0.443,
+          "discrete": {
+            "0.3": {
+              "lc_success": 0.16,
+              "successes": 48,
+              "wilson95": [
+                0.123,
+                0.206
+              ]
+            },
+            "0.5": {
+              "lc_success": 0.443,
+              "successes": 133,
+              "wilson95": [
+                0.388,
+                0.5
+              ]
+            },
+            "0.7": {
+              "lc_success": 0.743,
+              "successes": 223,
+              "wilson95": [
+                0.691,
+                0.789
+              ]
+            }
+          }
+        },
+        "best_protrek": {
+          "aulc_dense": 0.5012,
+          "lc_success_at_0.5": 0.5,
+          "discrete": {
+            "0.3": {
+              "lc_success": 0.18,
+              "successes": 54,
+              "wilson95": [
+                0.141,
+                0.227
+              ]
+            },
+            "0.5": {
+              "lc_success": 0.5,
+              "successes": 150,
+              "wilson95": [
+                0.444,
+                0.556
+              ]
+            },
+            "0.7": {
+              "lc_success": 0.78,
+              "successes": 234,
+              "wilson95": [
+                0.73,
+                0.823
+              ]
+            }
+          }
+        },
+        "margin_only": {
+          "aulc_dense": 0.5085,
+          "lc_success_at_0.5": 0.51,
+          "discrete": {
+            "0.3": {
+              "lc_success": 0.173,
+              "successes": 52,
+              "wilson95": [
+                0.135,
+                0.22
+              ]
+            },
+            "0.5": {
+              "lc_success": 0.51,
+              "successes": 153,
+              "wilson95": [
+                0.454,
+                0.566
+              ]
+            },
+            "0.7": {
+              "lc_success": 0.81,
+              "successes": 243,
+              "wilson95": [
+                0.762,
+                0.85
+              ]
+            }
+          }
+        },
+        "verifier": {
+          "aulc_dense": 0.5748,
+          "lc_success_at_0.5": 0.613,
+          "discrete": {
+            "0.3": {
+              "lc_success": 0.247,
+              "successes": 74,
+              "wilson95": [
+                0.201,
+                0.298
+              ]
+            },
+            "0.5": {
+              "lc_success": 0.613,
+              "successes": 184,
+              "wilson95": [
+                0.557,
+                0.667
+              ]
+            },
+            "0.7": {
+              "lc_success": 0.88,
+              "successes": 264,
+              "wilson95": [
+                0.838,
+                0.912
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
