@@ -2,7 +2,7 @@ English | [简体中文](README.zh-CN.md)
 
 # GROVE
 
-[Project website](https://lelecolele.github.io/GROVE/) · [项目网页（中文）](https://lelecolele.github.io/GROVE/?lang=zh)
+[Project website](https://grove-aaai2027.kajiyuki02.chatgpt.site/) · [项目网页（中文）](https://grove-aaai2027.kajiyuki02.chatgpt.site/?lang=zh)
 
 Code, processed data, and evaluation tools for **GROVE: Rethinking Evaluation of Function-Conditioned Protein Design—Target Specificity or Reference Overlap?**, accepted at **AAAI 2027**.
 

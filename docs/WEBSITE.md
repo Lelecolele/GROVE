@@ -1,6 +1,6 @@
 # Project website
 
-Public URL: https://lelecolele.github.io/GROVE/
+Public URL: https://grove-aaai2027.kajiyuki02.chatgpt.site/
 
 The static website lives in `site/`. English is the default; `?lang=zh` opens the Chinese version. There are no external font services, analytics, visitor accounts, or application backends.
 
@@ -31,6 +31,6 @@ Open http://127.0.0.1:8765/ and check desktop/mobile layouts, all three chart me
 
 ## Publication
 
-`.github/workflows/pages.yml` exports assets and deploys only `site/` through GitHub Pages. It runs on relevant pushes to `main` and supports manual dispatch. Pages uses the GitHub Actions publishing source. Website edits remain part of the same repository and use its configured maintainer identity.
+The public page is hosted independently with Sites; it does not depend on the account's GitHub Pages custom domain. Website source remains in this repository. To publish an update, regenerate the assets, copy the reviewed `site/` payload into the existing Sites deployment checkout's `dist/`, and publish a new version of that same Site. Keep the deployment manifest and all hosting credentials outside this public repository. Committing here alone does not publish a new hosted version.
 
 The page links to released manuscript sources. It does not invent a DOI, final bibliographic record, author list, or camera-ready PDF URL. Original code follows the repository MIT license; manuscript and figure rights remain governed by `THIRD_PARTY_NOTICES.md`.
