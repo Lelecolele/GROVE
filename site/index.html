@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103b39">
+  <meta name="description" content="GROVE separates target specificity from reference overlap in function-conditioned protein design. AAAI 2027 accepted paper, code, data, and reproducible results.">
+  <meta property="og:title" content="GROVE · Target specificity or reference overlap?">
+  <meta property="og:description" content="Rethinking evaluation of function-conditioned protein design. Accepted at AAAI 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lelecolele.github.io/GROVE/">
+  <link rel="canonical" href="https://lelecolele.github.io/GROVE/">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="results.js" defer></script>
+  <script src="app.js" defer></script>
+  <title>GROVE · AAAI 2027</title>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="header">
+    <div class="nav-wrap">
+      <a href="#" class="brand" aria-label="GROVE home"><img src="assets/icon.svg" alt="" width="32" height="32">GROVE</a>
+      <nav aria-label="Main navigation">
+        <a href="#overview" data-i18n="navOverview">Overview</a>
+        <a href="#method" data-i18n="navMethod">Method</a>
+        <a href="#results" data-i18n="navResults">Results</a>
+        <a href="#resources" data-i18n="navResources">Resources</a>
+      </nav>
+      <div class="nav-actions"><button id="language" type="button" aria-label="Switch to Chinese" hidden>中文</button><a class="nav-github" href="https://github.com/Lelecolele/GROVE">GitHub <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 7 4 12l5 5m6-10 5 5-5 5M13.5 4l-3 16"/></svg></a></div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-grid wrap">
+        <div class="hero-copy">
+          <div class="eyebrow light"><span class="conference">AAAI 2027</span><span data-i18n="accepted">Accepted paper</span></div>
+          <p class="hero-name">GROVE</p>
+          <h1 data-i18n="heroTitle">Target specificity<br>or <em>reference overlap?</em></h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Rethinking Evaluation of<br>Function-Conditioned Protein Design</p>
+          <p class="hero-description" data-i18n="heroDescription">A high score has more than one explanation.<br>GROVE makes the evidence behind it visible.</p>
+          <div class="hero-links"><a class="button primary" href="https://github.com/Lelecolele/GROVE" data-i18n="viewCode">Explore the code</a><a class="button ghost" href="https://github.com/Lelecolele/GROVE/blob/main/paper/main.tex" data-i18n="paperSource">Paper source</a></div>
+        </div>
+        <div class="hero-visual" aria-label="Conceptual overview of the two GROVE audits">
+          <div class="visual-label" data-i18n="visualLabel">BEYOND A SINGLE SCORE</div>
+          <div class="spec"><span class="tiny-label" data-i18n="specLabel">FUNCTIONAL SPECIFICATION</span><span data-i18n="specText">The function we ask for.</span><div class="sequence" aria-hidden="true"><span>M</span><span>A</span><span>G</span><span>W</span><span>K</span><span>L</span><span>V</span><span>F</span><span>G</span><span>A</span></div><small data-i18n="illustration">Illustrative sequence fragment</small></div>
+          <div class="connector" aria-hidden="true"><span></span></div>
+          <div class="audit-pair">
+            <div class="mini-audit"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="24" height="28" rx="4"/><rect x="17" y="16" width="24" height="28" rx="4"/><path d="M23 24h11m-11 6h11m-11 6h7"/></svg><strong data-i18n="referenceShort">Reference<br>control</strong><p data-i18n="referenceQuestion">Beyond a control.<br>Below a reference threshold.</p></div>
+            <div class="mini-audit accent"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38h32M12 31V20m12 11V8m12 23V25"/><circle cx="24" cy="8" r="3"/></svg><strong data-i18n="rankingShort">Same-task<br>target ranking</strong><p data-i18n="rankingQuestion">The assigned function.<br>Against every alternative.</p></div>
+          </div>
+          <div class="visual-footer"><span class="mini-vector" aria-hidden="true">[ RC, rank, … ]</span><span data-i18n="vectorLabel">Separate evidence.<br>One diagnostic vector.</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom wrap"><span data-i18n="domain">PROTEIN DESIGN · EVALUATION · REPRODUCIBILITY</span><a href="#overview" data-i18n="discover">Discover the work</a></div>
+    </section>
+
+    <section id="overview" class="section wrap">
+      <div class="section-intro"><p class="eyebrow" data-i18n="problemEyebrow">THE EVALUATION GAP</p><h2 data-i18n="problemTitle">A good match is only<br>the beginning of the story.</h2><p class="intro-copy" data-i18n="problemIntro">Protein–text alignment measures compatibility. It does not, by itself, tell us why a sequence matches a description. GROVE separates three explanations that a single score can conflate.</p></div>
+      <div class="explanations">
+        <article><span class="case-label amber" data-i18n="case1Label">REFERENCE OVERLAP</span><h3 data-i18n="case1Title">A familiar answer.</h3><p data-i18n="case1Body">Exact retrieval can score well and rank the target highly while reproducing a protein already in the declared reference database.</p><div class="case-takeaway" data-i18n="case1Takeaway">Target compatibility does not establish independence from references.</div></article>
+        <article><span class="case-label slate" data-i18n="case2Label">NONSPECIFIC COMPATIBILITY</span><h3 data-i18n="case2Title">Different, but for what?</h3><p data-i18n="case2Body">An unconditioned generator can stay below the reference-similarity threshold yet fail to distinguish its target from other specifications.</p><div class="case-takeaway" data-i18n="case2Takeaway">Reference distance does not establish target specificity.</div></article>
+        <article><span class="case-label teal" data-i18n="case3Label">FUNCTIONAL CONDITIONING</span><h3 data-i18n="case3Title">Evidence for the target.</h3><p data-i18n="case3Body">In the matched ESM3 comparison, InterPro conditioning improves reference control and target ranking, with greater resemblance to known references.</p><div class="case-takeaway" data-i18n="case3Takeaway">Report the gains and the tradeoff together.</div></article>
+      </div>
+    </section>
+
+    <section id="method" class="method-section section">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="methodEyebrow">THE GROVE FRAMEWORK</p><h2 data-i18n="methodTitle">Two audits.<br>A clearer explanation.</h2></div><p class="heading-note" data-i18n="methodIntro">GROVE reports a candidate-level diagnostic vector. Structural quality and annotation matches remain separate supporting evidence.</p></div>
+        <div class="method-details">
+          <article><span class="line-marker"></span><h3 data-i18n="rcTitle">Reference control</h3><p data-i18n="rcBody">Does a candidate favor its assigned specification over a fixed control, without closely matching a declared reference?</p><div class="formula" data-i18n="rcFormula">Eligible sequence <span>∩</span> Positive control margin <span>∩</span> Reference-gate passage</div></article>
+          <article><span class="line-marker mint"></span><h3 data-i18n="rankTitle">Same-task target ranking</h3><p data-i18n="rankBody">How does the assigned specification rank against every alternative in the same task, using the same scorer?</p><div class="formula" data-i18n="rankFormula">Mean reciprocal rank <span>·</span> Recall@5 <span>·</span> Median own-target rank</div></article>
+        </div>
+        <figure class="workflow"><a href="assets/workflow.svg" target="_blank" rel="noopener" aria-label="Open the full-size GROVE workflow figure"><img src="assets/workflow.svg" width="1030" height="629" loading="lazy" alt="GROVE workflow: inputs feed sequence eligibility, reference control and same-task target ranking, with separate supporting diagnostics."></a><figcaption><span data-i18n="figureCaption">The complete evaluation workflow, from the paper.</span><a href="assets/workflow.svg" target="_blank" rel="noopener" data-i18n="fullFigure">View full-size figure</a></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="results" class="section wrap">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="resultsEyebrow">EVIDENCE FROM PUBLIC OUTPUTS</p><h2 data-i18n="resultsTitle">Change the lens.<br>See a different picture.</h2></div><p class="heading-note" data-i18n="resultsIntro">Six systems, one 260-specification keyword ranking pool. Explore why a single metric cannot describe the whole result.</p></div>
+      <div class="results-layout">
+        <div class="chart-panel">
+          <div class="metric-controls" role="group" aria-label="Result metric" hidden><button type="button" data-metric="complete_rc" aria-pressed="true" data-i18n="metricRC">Reference control</button><button type="button" data-metric="mrr" aria-pressed="false" data-i18n="metricMRR">Target ranking</button><button type="button" data-metric="reference_gate" aria-pressed="false" data-i18n="metricGate">Reference gate</button></div>
+          <div class="chart-header"><span id="chart-label" data-i18n="chartRCLabel">Complete reference-control passage</span><span data-i18n="scale">Scale: 0–1</span></div>
+          <div id="result-chart" role="img" aria-label="Six-system keyword comparison"></div>
+          <noscript><p>Interactive results require JavaScript. <a href="https://github.com/Lelecolele/GROVE#keyword-comparison">Read the complete results table on GitHub.</a></p></noscript>
+          <p class="chart-footnote" data-i18n="chartFootnote">Candidate counts differ across systems. This is a diagnostic comparison, not a matched leaderboard.</p>
+        </div>
+        <aside class="chart-explanation" aria-live="polite" aria-atomic="true"><span class="eyebrow" data-i18n="readingEyebrow">READING THE RESULT</span><h3 id="metric-title">All three conditions matter.</h3><p id="metric-description">Complete reference control requires an eligible sequence, a positive target–control margin, and reference-gate passage for the same candidate.</p><div id="metric-insight" class="metric-insight">Exact retrieval has strong target compatibility, but its reference overlap gives it zero complete RC.</div><a href="https://github.com/Lelecolele/GROVE#keyword-comparison" class="text-link" data-i18n="fullResults">Full table and protocol on GitHub</a></aside>
+      </div>
+      <div class="paired">
+        <div class="paired-heading"><span class="eyebrow" data-i18n="pairedEyebrow">A MATCHED COMPARISON</span><h3 data-i18n="pairedTitle">What changes with conditioning?</h3><p data-i18n="pairedIntro">ESM3, evaluated on <strong>210 matched specification pairs</strong>. Unconditioned outputs compared with InterPro-conditioned outputs.</p></div>
+        <div class="paired-stat"><span data-i18n="pairedRC">Complete RC</span><div><span class="before">0.495</span><span class="change-word" data-i18n="to1">to</span><strong>0.633</strong></div><small data-i18n="rcCI">Paired Δ = +0.138<br>95% bootstrap CI [0.057, 0.219]</small></div>
+        <div class="paired-stat"><span data-i18n="pairedMRR">Target-ranking MRR</span><div><span class="before">0.021</span><span class="change-word" data-i18n="to2">to</span><strong>0.152</strong></div><small data-i18n="mrrCI">Paired Δ = +0.131<br>95% bootstrap CI [0.092, 0.171]</small></div>
+        <p class="paired-note" data-i18n="pairedNote">Reference-gate passage decreases from 0.991 to 0.876. Stronger specificity comes with greater reference resemblance; the comparison is not a fully parameter/length-matched intervention. <a href="https://github.com/Lelecolele/GROVE/blob/main/data/processed/grove_esm3_conditioned_matched_audit.json">Inspect the paired audit.</a></p>
+      </div>
+    </section>
+
+    <section class="scope-section">
+      <div class="wrap scope-layout"><div><p class="eyebrow" data-i18n="scopeEyebrow">RELEASED EVALUATION SCOPE</p><h2 data-i18n="scopeTitle">Traceable by design.</h2><p data-i18n="scopeIntro">The repository retains processed tables, scorer entry points, analysis scripts, and figure builders aligned with the manuscript.</p></div><div class="scope-stats"><div><strong>3,061</strong><span data-i18n="scopeRows">Candidate rows<br>across three evaluation scopes</span></div><div><strong>260</strong><span data-i18n="scopeKeyword">Keyword specifications<br>195 distinct text strings</span></div><div><strong>300</strong><span data-i18n="scopeDescription">Description-guided specifications<br>900 candidate rows</span></div></div></div>
+    </section>
+
+    <section id="resources" class="section wrap">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="resourceEyebrow">EXPLORE & REPRODUCE</p><h2 data-i18n="resourceTitle">From the paper<br>to the evidence.</h2></div><p class="heading-note" data-i18n="resourceIntro">Replay the retained results on a CPU. Fresh model scoring uses separately configured models and reference assets.</p></div>
+      <div class="resource-layout">
+        <div class="resource-links"><a href="https://github.com/Lelecolele/GROVE"><span class="resource-type">CODE</span><strong data-i18n="repoTitle">GitHub repository</strong><span data-i18n="repoDescription">Source, processed data, and reproduction tools</span></a><a href="https://github.com/Lelecolele/GROVE/tree/main/paper"><span class="resource-type">PAPER</span><strong data-i18n="sourceTitle">Manuscript & supplement</strong><span data-i18n="sourceDescription">Released LaTeX sources and paper figures</span></a><a href="https://github.com/Lelecolele/GROVE/blob/main/docs/REPRODUCIBILITY.md"><span class="resource-type">GUIDE</span><strong data-i18n="guideTitle">Reproduction guide</strong><span data-i18n="guideDescription">Commands, expected checks, and bootstrap conventions</span></a></div>
+        <div class="code-panel"><div class="code-heading"><span data-i18n="codeHeading">CPU REPLAY · PYTHON 3.10+</span><button id="copy-code" type="button" hidden data-i18n="copy">Copy</button></div><pre><code id="replay-code">git clone https://github.com/Lelecolele/GROVE.git
+cd GROVE
+python -m venv .venv
+
+# macOS / Linux
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+
+python -m pip install -r requirements.txt
+python scripts/replay_results.py
+python verify_package.py</code></pre><p data-i18n="codeNote">The verifier checks file integrity and replays the retained analyses in an isolated copy.</p><span id="copy-status" class="sr-only" role="status"></span></div>
+      </div>
+      <div class="boundaries"><div><span class="eyebrow" data-i18n="boundariesEyebrow">INTERPRETING THE EVIDENCE</span><h3 data-i18n="boundariesTitle">Keep the claims in scope.</h3></div><div><p data-i18n="boundary1">Reference distance is conditional on the declared database and search; it does not establish global novelty. Ranking uses specification rows, including repeated texts, with optimistic tie handling.</p><p data-i18n="boundary2">Scorer-consistent specificity, predicted structures, and annotation matches do not establish biological function. This release supports retained-data replay, not independent biological validation.</p><a href="https://github.com/Lelecolele/GROVE/blob/main/docs/LIMITATIONS.md" class="text-link" data-i18n="limitationsLink">Read the limitations and provenance notes</a></div></div>
+      <p class="publication-note" data-i18n="publicationNote">Accepted at AAAI 2027. The final proceedings citation and camera-ready PDF will be linked when available.</p>
+    </section>
+  </main>
+  <footer><div class="wrap footer-layout"><a class="footer-brand" href="#">GROVE<span data-i18n="footerTagline">Look beyond the score.</span></a><div><p data-i18n="maintainer">Repository & website maintained by <a href="https://github.com/Lelecolele">Lelecolele</a>.</p><p><a href="https://github.com/Lelecolele/GROVE/issues" data-i18n="issues">Questions & issues</a><span class="footer-separator">/</span><a href="https://github.com/Lelecolele/GROVE/blob/main/LICENSE" data-i18n="license">Code: MIT</a><span class="footer-separator">/</span><a href="https://github.com/Lelecolele/GROVE/blob/main/THIRD_PARTY_NOTICES.md" data-i18n="notices">Third-party notices</a></p></div></div></footer>
+</body>
+</html>

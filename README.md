@@ -2,6 +2,8 @@ English | [简体中文](README.zh-CN.md)
 
 # GROVE
 
+[Project website](https://lelecolele.github.io/GROVE/) · [项目网页（中文）](https://lelecolele.github.io/GROVE/?lang=zh)
+
 Code, processed data, and evaluation tools for **GROVE: Rethinking Evaluation of Function-Conditioned Protein Design—Target Specificity or Reference Overlap?**, accepted at **AAAI 2027**.
 
 A protein sequence can score well against a functional description because it responds to the target, resembles a known reference protein, or matches many descriptions equally well. **GROVE separates these explanations.** Given generated sequences, their assigned specifications, a shared scorer, and a declared reference database, it reports two complementary audits: reference control and same-task target ranking. Structural and annotation evidence stays visible as supporting context.

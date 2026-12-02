@@ -2,6 +2,8 @@
 
 # GROVE
 
+[项目网页（中文）](https://lelecolele.github.io/GROVE/?lang=zh) · [Project website](https://lelecolele.github.io/GROVE/)
+
 **GROVE: Rethinking Evaluation of Function-Conditioned Protein Design—Target Specificity or Reference Overlap?** 的代码、处理后数据与评测工具。论文已被 **AAAI 2027 接收**。
 
 蛋白质序列与功能描述的匹配分数很高，可能源于对目标功能的响应，也可能源于与已知参考蛋白相似，或对许多描述都具有较高匹配度。**GROVE 将这些解释分开评估。** 给定候选序列、指定功能、共享评分模型和声明的参考数据库，GROVE 分别报告参考控制与同任务目标排序，并保留结构和注释作为辅助证据。
