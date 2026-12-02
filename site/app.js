@@ -20,6 +20,14 @@ const chinese = {
   footerTagline:'看见分数背后的证据。',maintainer:'代码仓库与网页由 <a href="https://github.com/Lelecolele">Lelecolele</a> 维护。',issues:'问题与反馈',license:'代码：MIT',notices:'第三方权利声明'
 };
 
+Object.assign(chinese, {
+  navOverview:'摘要', publicationTitle:'<span class="project-name">GROVE</span>：重新思考功能条件蛋白质设计的评估——<br class="title-break">目标特异性还是参考重叠？', maintainerLabel:'项目维护者', venue:'AAAI 2027 · 已接收', supplement:'补充材料', codeLink:'代码', dataLink:'数据',
+  teaserCaption:'<strong>目标特异性与参考重叠是两个不同的问题。</strong> GROVE 分别报告两项互补审计，并将结构与注释证据作为独立的辅助信息保留。', abstractTitle:'摘要',
+  abstractBody:'功能条件蛋白质设计将自然语言描述或本体术语等功能规格转化为预期承载相应功能的蛋白质序列。现有基准同时报告蛋白质–文本对齐、可折叠性、新颖性和多样性，但指标覆盖面广并不能解释高对齐分数的来源：它可能反映对目标功能的真实响应，也可能源于与参考数据库中已有蛋白质的相似性，或与多种功能规格的广泛兼容。在 PDFBench 的公开输出上，精确检索探针在两类任务的对齐指标上均超过了被评估的生成模型；与此同时，无条件蛋白质语言模型虽低于参考相似度阈值，却在同任务备选规格中将指定目标排在接近随机的位置。因此，去除近重复序列与建立目标特异性是不同的要求。我们提出 GROVE，通过两项互补审计构建候选级诊断向量。<em>参考控制</em>检查候选是否比固定对照更偏向其指定功能，同时不与声明的参考过于相似；<em>同任务目标排序</em>检查其指定功能是否在任务内优于其他备选规格。结构和注释证据作为独立辅助信息保留。InterPro 注释条件能够同时改善两项审计，而 GROVE 区分了单一分数容易混淆的三种情况：精确检索、远离参考但对功能规格不敏感的生成，以及评分器下与功能条件一致的表现。',
+  methodTitle:'方法', methodSummary:'参考控制检查候选序列是否同时满足三个条件；目标排序检查指定功能能否从其他备选规格中脱颖而出。各项结果分别报告，不合并成单一的有效性分数。', resultsTitle:'实验结果', scopeTitle:'评估范围', resourceTitle:'复现与资源', boundariesTitle:'结论的适用范围',
+  license:'GROVE 代码：MIT', templateLicense:'网页布局：CC BY-SA 4.0', templateCredit:'本页基于 <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> 改编；该模板源自 <a href="https://nerfies.github.io/">Nerfies</a> 项目页。布局已针对 GROVE 调整。'
+});
+
 const metricCopy = {
   en: {
     complete_rc:{label:'Complete reference-control passage',title:'All three conditions matter.',description:'Complete reference control requires an eligible sequence, a positive target–control margin, and reference-gate passage for the same candidate.',insight:'Exact retrieval has strong target compatibility, but its reference overlap gives it zero complete RC.'},

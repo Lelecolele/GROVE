@@ -8,7 +8,9 @@ The static website lives in `site/`. English is the default; `?lang=zh` opens th
 
 - `site/index.html`: English page structure and copy.
 - `site/app.js`: Chinese translations, metric selection, and copy interaction.
-- `site/style.css`: responsive layout.
+- `site/academic.css`: responsive GROVE layout customizations.
+- `site/assets/template.css` and `site/assets/bulma.min.css`: retained academic-template styles.
+- `site/TEMPLATE_LICENSE.md`: template attribution, adaptation license, and third-party notices.
 - `site/results.js`: generated six-system keyword statistics. Do not edit manually.
 - `site/assets/workflow.svg`: copy of the manuscript figure in `docs/assets/workflow.svg`.
 

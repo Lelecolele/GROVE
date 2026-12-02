@@ -9,3 +9,7 @@ The MIT license applies to original GROVE software and original software documen
 - Manuscript text and paper figures under `paper/` and the workflow preview in `docs/assets/` are research-publication materials and are excluded from the software license grant. Publication rights are separate.
 
 Bibliographic author names and public model/repository identifiers are scientific attribution. No personal contact details are added as project-maintainer metadata.
+
+## Project website template
+
+The website layout adapts the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template), originally based on [Nerfies](https://nerfies.github.io/). Template-derived layout and styles retain CC BY-SA 4.0; they are excluded from the repository's MIT license grant. Bulma 0.9.1 retains its upstream MIT notice. See [site/TEMPLATE_LICENSE.md](site/TEMPLATE_LICENSE.md) and [site/assets/BULMA_LICENSE.txt](site/assets/BULMA_LICENSE.txt). These are template credits, not GROVE project contributors. Research text and figures retain their separate publication rights.
