@@ -1,0 +1,14 @@
+% Generated from retained CSV/JSON estimates; see supplement_evidence_sources.json.
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Scorer & Sequence MRR [95\% CI] & Sequence Top-1 [95\% CI] (\%) & Class MRR & Class Top-1 (\%) \\
+\midrule
+ProTrek & $0.6730\;[0.5199,0.7727]$ & $52.83\;[29.45,67.82]$ & 0.4927 & 27.38 \\
+ProteinCLAP & $0.4679\;[0.3678,0.5347]$ & $20.84\;[11.26,27.45]$ & 0.3685 & 12.48 \\
+\bottomrule
+\end{tabular}
+\caption{FPbase emission-class retrieval on 619 sequences. Sequence columns weight proteins equally and use 5{,}000 resamples of 81 sequence clusters. Class columns weight the six emission classes equally. Uniform random ranking gives MRR 0.4083 and Top-1 16.67\%; always predicting the largest (green) class gives sequence-weighted Top-1 49.92\%.}
+\label{tab:s-spectral-calibration}
+\end{table*}

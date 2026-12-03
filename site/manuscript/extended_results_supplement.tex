@@ -1,0 +1,248 @@
+\clearpage
+\FloatBarrier
+\section{L.\quad Cross-Scorer Ranking and Annotation Sensitivity}
+
+The extended experiments test ranking and reference control separately.
+Tables in Sections L--Q retain the original candidate denominators and report
+conditioned-minus-control differences. Confidence intervals are pointwise
+95\% task-cluster bootstrap intervals from 10{,}000 resamples, unless stated
+otherwise. Each resample retains paired arms and all seeds for the selected
+task. These intervals quantify sampling variation over the fixed tasks;
+they do not quantify biological-function uncertainty or provide simultaneous
+coverage over the reported comparisons.
+
+The original keyword pool has 260 entries but only 195 distinct texts.
+The 210 task-matched ESM3 pairs contain 158 distinct assigned texts and
+209 distinct reference sequences. Historical generation metadata do not
+establish matching of decoding settings and lengths within these pairs.
+Table~\ref{tab:extended-systems} supplies the complete two-scorer panel;
+the 260-row and 780-row CFP-Gen cohorts overlap. The 210-pair unconditioned
+subset differs from the full 260-row unconditioned cohort.
+
+\input{sections/extended_systems_table}
+
+\paragraph{Ranking gains survive text-pool changes.}
+We compare the original pool, exact-text deduplication, and deduplication
+followed by removal of alternatives with comparable full GO/InterPro label
+sets. The last rule leaves 166--195 alternatives including the target,
+depending on the target. All 210 protein pairs remain in every comparison.
+Table~\ref{tab:extended-ranking} reports within-policy effects.
+Smaller pools increase absolute ranking scores mechanically, so differences
+between policies do not measure improved generation.
+
+\input{sections/extended_ranking_table}
+
+A separate grouping analysis produces 130 full-label groups, falling back to
+exact text when annotation parsing fails. Group scores take the maximum
+member score. A directional multiple-answer rule accepts broader labels
+implied by the target; it does not treat parent and child labels as equivalent.
+Under this rule, paired MRR gains are 0.2851 $[0.2250,0.3465]$ for ProTrek
+and 0.1560 $[0.1172,0.1960]$ for ProteinCLAP. The original 300-description
+pool contains no exact duplicates, but lacks verified full ontology labels
+for the corresponding grouping analysis. These policies test annotation
+sensitivity without establishing functional equivalence of generated proteins.
+
+\paragraph{Scorer agreement is partial.}
+For each original task we compute the change in reciprocal rank between arms.
+Across scorers, these 210 changes have Spearman correlation
+0.408 $[0.278,0.527]$ and Pearson correlation 0.351 $[0.162,0.525]$.
+Signs agree for 144/210 pairs: 125 improve under both scorers and 19 decline
+under both. Another 65 have opposite signs, and one contains a tie.
+The observed marginal sign frequencies imply 62.57\% chance agreement,
+compared with 68.57\% observed agreement. This supports a shared average
+effect with task-level disagreement.
+The separate correlation of 0.382 in the main paper concerns target--control
+margins for 1{,}680 CFP-Gen/ProDVa candidates, a different statistic and cohort.
+
+\FloatBarrier
+\section{M.\quad Hard Controls Change Complete RC}
+
+\paragraph{Cyclic offsets preserve direction, with uncertainty.}
+All 259 nonzero offsets give positive complete-RC point differences on the
+original 210 pairs against PDFBench. ProTrek gains range from 4.29 to
+25.71 pp (median 16.19); ProteinCLAP gains range from 5.71 to 20.48 pp
+(median 14.29). Pointwise intervals exclude zero for 252/259 ProTrek offsets
+and 251/259 ProteinCLAP offsets. Approximate simultaneous bootstrap bands
+within each endpoint exclude zero for only 136/259 and 87/259 offsets.
+The original $+7$ lies at the 24.52nd and 75.29th percentiles, respectively.
+The offsets share candidates and are correlated sensitivity scenarios.
+Full-pool ranking uses no sampled control and stays unchanged in this scan.
+
+The semantic-hard rule uses functional text alone: token Jaccard similarity
+plus a 0.25 shared-stem bonus. It excludes the target and alternatives
+containing all target tokens, then breaks score ties by original specification
+ID. Both arms and scorers use the same fixed mapping. Full-label coverage
+relations occur in 93/210 pairs, so these controls do not guarantee mutually
+exclusive functions.
+
+The exploratory extension fixes the top five distinct control texts under
+this rule after the single-control analysis. Each candidate can pass one
+control or all of the first three/five controls. These are different endpoints;
+the five comparisons share texts and candidates and are not independent
+replications. Table~\ref{tab:extended-hard} retains every individual control
+and the joint rules. Its intervals use bootstrap seed 20261030.
+
+\input{sections/extended_hard_table}
+
+Requiring positive margins against all five controls yields preference gains
+of 9.52 pp $[2.38,17.14]$ and 12.86 pp $[5.71,20.00]$ for ProTrek and
+ProteinCLAP. The corresponding complete-RC intervals against Swiss-Prot
+include zero. Positive joint-rule effects do not establish improvement against
+each individual hard control.
+
+Changing from cyclic $+7$ to the single hard control reduces the original
+PDFBench complete-RC gain by 14.76 pp for ProTrek and 9.52 pp for ProteinCLAP.
+The paired intervals for these changes are $[-25.24,-4.76]$ and
+$[-19.05,0.00]$ (bootstrap seed 20260722).
+Both scorers lose 35 positive-margin conditioned candidates on net;
+unconditioned net losses are two and ten. Reference search and eligibility
+stay fixed. This is an arithmetic decomposition of indicator changes,
+without a biological causal interpretation.
+
+\FloatBarrier
+\section{N.\quad Reference Search Changes the Passing Set}
+
+The standardized database comparison uses MMseqs2 version 13-45111+ds-2,
+\texttt{easy-search -s 5.7 --max-seqs 5 -e 10}, four CPU threads, and no
+coverage filter. PDFBench contains 6{,}006 reference sequences and the fixed
+Swiss-Prot snapshot contains 575{,}503. The original historical executable
+was unavailable; this comparison uses the same current executable for both
+banks. We keep the identity threshold at 0.5 and also report 0.4 and 0.6.
+
+\input{sections/extended_banks_table}
+
+At threshold 0.5, the CFP-Gen minus ProtGPT2 complete-RC difference changes
+from $+14.62$ to $-5.00$ pp under ProTrek when switching from PDFBench to
+Swiss-Prot. ProteinCLAP changes from $+9.62$ to $-9.62$ pp.
+Unfiltered ranks and margins remain unchanged at fixed sequences, scorer,
+text pool, and controls. The reference bank changes which candidates enter
+the joint event. Writing RC as $e q$, where $e$ is the eligible reference-pass
+fraction and $q$ is positive-margin frequency within that subset, describes
+this selection algebra without assigning biological causes.
+
+\paragraph{No-hit and observed-low evidence differ.}
+The historical operational gate lets no-hit candidates pass. No-hit records
+an unsuccessful search, not a measured zero identity. On the original 210
+pairs, conditioned/unconditioned no-hit counts are 110/193; counts with
+returned hits at identity at most 0.5 are 74/15.
+Requiring an actual qualifying hit while keeping the full denominator gives
+ProTrek RC counts 69/210 versus 7/210 and ProteinCLAP counts 64/210 versus
+7/210. Their gains are 29.52 pp $[22.38,36.67]$ and 27.14 pp
+$[20.48,33.81]$. With both query and target coverage at least 80\%, gains
+remain 10.48 pp $[5.71,15.71]$ and 8.10 pp $[3.33,12.86]$.
+These are observed-low contributions over all candidates, not rates
+conditional on the hit-only subset.
+
+\paragraph{Profile search leaves unresolved queries.}
+The stronger sequence search uses sensitivity 7.5 and maximum 300 hits.
+Two profile-search iterations discover candidate hits and then realign the
+original sequences. Across 3{,}061 query IDs, the profile procedure discovers
+59{,}415 pairs and retains 52{,}261 after realignment. It loses 7{,}154 pairs;
+5{,}598 retained pairs occur only in profile search and 7{,}387 only in the
+stronger sequence search. We therefore also evaluate their union.
+Of 1{,}306 original no-hit queries, the union recovers 335, including 49
+above the identity threshold; 971 remain unresolved.
+On the original 210 ESM3 pairs, union-search complete-RC gains are 6.67 pp
+$[-1.90,15.24]$ for ProTrek and 10.00 pp $[1.43,18.57]$ for ProteinCLAP.
+Coverage filters can remove all qualifying hits and increase operational
+passage. Higher passage under that policy does not establish greater novelty.
+
+\FloatBarrier
+\section{O.\quad Three-Seed Generation Separates Ranking from RC}
+
+The new ESM3 experiment uses 205 original tasks after excluding five
+toxin-activity targets before generation. Seeds 2026102901, 2026102902, and
+2026102903 produce 615 pairs. Each pair shares the model revision, reset random-number-generator state,
+length, temperature 0.7, and decoding steps. Only the conditioned arm receives
+supported InterPro spans. Lengths stay within 40--400 residues.
+The procedure omits 277 unsupported and 185 out-of-range annotations and
+clips 191 retained spans across 81 tasks. It tests the supported, clipped
+conditioning input and does not reconstruct the historical generation run.
+All 1{,}230 outputs meet the length/alphabet eligibility rule.
+
+\input{sections/extended_seeds_table}
+
+\input{sections/extended_seed_rc_table}
+
+The independent bootstrap unit is the task, so all three seeds remain
+together in each resample. The new and historical cohorts remain separate.
+Both scorers support average ranking gains, but the stronger Swiss-Prot
+search reverses complete RC: both effects are $-12.52$ pp and both intervals
+exclude zero (Table~\ref{tab:extended-seed-rc}).
+
+\paragraph{Low complexity limits interpretation.}
+A single residue supplies at least 90\% of each sequence in 117/615
+conditioned outputs and 431/615 unconditioned outputs. Eligibility therefore
+does not imply useful sequence quality. We retain every output in the primary
+analysis. A post-hoc sensitivity analysis removes pairs where either arm
+meets this repetition criterion, leaving 153 pairs from 115 tasks.
+The primary estimate first averages retained seeds within each task and then
+weights tasks equally. MRR gains are 0.2057 $[0.1478,0.2676]$ for ProTrek
+and 0.0981 $[0.0590,0.1425]$ for ProteinCLAP, with task-cluster resampling.
+This selected subset supports an effect beyond extreme repetition, but does
+not remove complexity as a contributor to the full-cohort difference.
+
+\FloatBarrier
+\section{P.\quad External Tasks and a Second Generator}
+
+An external ESM3 experiment uses 64 enzyme tasks derived from CARE
+\cite{yang2024care}, two seeds per
+task, and a fixed pool of 137 Enzyme Commission (EC) descriptions. Each pair shares weights, lengths,
+temperature, decoding steps, and seed. MRR gains are 0.3243
+$[0.2388,0.4118]$ for ProTrek and 0.1114 $[0.0548,0.1760]$ for ProteinCLAP.
+Task bootstraps retain both seeds. The 137 texts are distinct under both
+exact text and EC-label grouping. With Swiss-Prot and the stronger sequence
+search, cyclic-control complete-RC gains are $-3.12$ pp under both scorers,
+with intervals $[-15.62,10.16]$ and $[-14.06,7.03]$.
+A separate 16-task, three-seed ESM3 experiment yields MRR gains 0.0576
+$[-0.0647,0.2087]$ and $-0.0306$ $[-0.0962,0.0206]$.
+We retain this inconclusive comparison separately.
+
+ZymCTRL \cite{munsamy2022zymctrl} tests correct versus shuffled EC conditioning on 64 tasks with two
+seeds and the same 137-text ranking pool. This contrast differs from
+conditioned versus unconditioned generation. A fixed cyclic $+7$ permutation
+within each 16-task block changes the EC labels. Both arms share weights,
+seed, temperature 1, top-$k$ 9, top-$p$ 1, repetition penalty 1.2, and a
+512-token generation cap; natural stopping permits unequal realized lengths.
+ProTrek MRR rises from 0.0462 to 0.6736, a gain of 0.6274
+$[0.5316,0.7206]$. ProteinCLAP rises from 0.0407 to 0.1675, a gain of
+0.1269 $[0.0639,0.1960]$.
+
+The expansion followed inspection of the original 16-task pilot.
+ProteinCLAP's pilot gain was 0.0657 $[-0.0408,0.2157]$; its gain on the
+48 added tasks is 0.1473 $[0.0744,0.2281]$.
+The 48 tasks are a subset of the 64-task total, and the aggregate intervals
+are descriptive rather than a prospectively fixed confirmatory study.
+One shuffled output contains a noncanonical residue; its reciprocal rank and
+Recall@5 contribute zero to the unchanged 128-output denominator.
+Only 5/128 pairs have equal realized lengths. ProteinCLAP truncates inputs
+above 510 residues, affecting 32 correct-arm and 26 shuffled-arm outputs.
+Scoring the shuffled arm against its actual supplied labels yields MRR
+0.6901/0.1774 under ProTrek/ProteinCLAP, supporting response to the changed
+label within this computational test. These studies do not establish enzyme
+activity, training-data independence, or general generator ordering.
+
+\FloatBarrier
+\section{Q.\quad Evidence Sources and Remaining Limits}
+
+The accompanying source package records a file-to-table provenance map and
+the source CSVs for the new tables. Historical source packages retain scores,
+candidate sequences, protocols, search receipts, failed prechecks, and
+analysis revisions. The complete two-scorer table, filtered ranking, fixed
+hard-control mappings, reference-bank comparisons, and cross-scorer task
+effects originate from the October 30 result consolidation.
+The October 29 completion package supplies the profile search, annotation
+policies, and new three-seed generation. The October 30 follow-ups supply
+the no-hit, low-complexity, and margin/reference decompositions.
+
+Finite-pool simulations also sample 32, 64, or 128 alternative texts per
+candidate, with 50 repetitions. Naive sampled-pool MRR overestimates
+full-pool MRR; taking the reciprocal of an inclusion-probability-corrected
+rank also retains bias. This experiment does not establish accurate
+approximation for arbitrary large pools or measure deployment overhead.
+Sequence search requires candidate sequences and a declared reference bank;
+the exact-reference calibration probe additionally needs a target-to-reference
+mapping. Each component therefore has different data requirements.
+The remaining limits include unknown model training overlap, incomplete
+description-task ontology annotations, and absent experimental functional
+measurements. Computational consistency checks do not resolve these limits.

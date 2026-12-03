@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllllll}
+\toprule
+Scorer & Seed & $N$ pairs & Cond. MRR & Uncond. MRR & $\Delta$ & 95\% CI \\
+\midrule
+ProTrek & pooled & 615 & 0.1608 & 0.0158 & $+0.1449$ & $[0.1141, 0.1778]$ \\
+ProTrek & 2026102901 & 205 & 0.1458 & 0.0158 & $+0.1301$ & $[0.0947, 0.1688]$ \\
+ProTrek & 2026102902 & 205 & 0.1742 & 0.0144 & $+0.1597$ & $[0.1186, 0.2042]$ \\
+ProTrek & 2026102903 & 205 & 0.1623 & 0.0173 & $+0.1450$ & $[0.1070, 0.1849]$ \\
+ProteinCLAP & pooled & 615 & 0.0976 & 0.0173 & $+0.0803$ & $[0.0582, 0.1046]$ \\
+ProteinCLAP & 2026102901 & 205 & 0.0990 & 0.0156 & $+0.0834$ & $[0.0571, 0.1126]$ \\
+ProteinCLAP & 2026102902 & 205 & 0.0895 & 0.0203 & $+0.0692$ & $[0.0434, 0.0971]$ \\
+ProteinCLAP & 2026102903 & 205 & 0.1042 & 0.0160 & $+0.0882$ & $[0.0611, 0.1180]$ \\
+\bottomrule
+\end{tabular}
+\caption{New ESM3 generation on 205 tasks with three seeds. Pooled intervals resample tasks while keeping all seeds. The original 210-pair cohort is separate.}
+\label{tab:extended-seeds}
+\end{table*}

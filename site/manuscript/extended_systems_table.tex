@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllllll}
+\toprule
+Scorer & Cohort & $N$ & RC (\%) & MRR & R@5 (\%) & Median rank \\
+\midrule
+ProTrek & CFP-Gen (three candidates) & 780 & 57.56 & 0.1900 & 28.08 & 19.5 \\
+ProTrek & CFP-Gen & 260 & 61.15 & 0.1895 & 27.31 & 17.5 \\
+ProTrek & ESM3 (uncond., full) & 260 & 51.15 & 0.0261 & 2.69 & 130.5 \\
+ProTrek & ESM3 (InterPro) & 210 & 63.33 & 0.1520 & 21.90 & 32.0 \\
+ProTrek & ProGen2 & 260 & 45.38 & 0.0236 & 1.92 & 133.5 \\
+ProTrek & ProtGPT2 & 260 & 46.54 & 0.0206 & 1.54 & 134.0 \\
+ProTrek & Retrieval & 131 & 0.00 & 0.4246 & 57.25 & 4.0 \\
+ProTrek & ESM3 (uncond., paired) & 210 & 49.52 & 0.0215 & 1.43 & 140.0 \\
+ProteinCLAP & CFP-Gen (three candidates) & 780 & 61.03 & 0.1174 & 17.05 & 33.0 \\
+ProteinCLAP & CFP-Gen & 260 & 60.77 & 0.1141 & 16.54 & 32.0 \\
+ProteinCLAP & ESM3 (uncond., full) & 260 & 50.00 & 0.0239 & 1.54 & 135.5 \\
+ProteinCLAP & ESM3 (InterPro) & 210 & 61.90 & 0.1094 & 16.67 & 39.0 \\
+ProteinCLAP & ProGen2 & 260 & 50.00 & 0.0219 & 0.77 & 115.0 \\
+ProteinCLAP & ProtGPT2 & 260 & 51.15 & 0.0270 & 3.08 & 135.0 \\
+ProteinCLAP & Retrieval & 131 & 0.00 & 0.2437 & 37.40 & 9.0 \\
+ProteinCLAP & ESM3 (uncond., paired) & 210 & 45.71 & 0.0164 & 0.48 & 141.5 \\
+\bottomrule
+\end{tabular}
+\caption{Full keyword panel. All rows use the original 260-entry pool, cyclic $+7$, PDFBench references, and identity threshold 0.5. RC is the mean candidate-level conjunction of eligibility, positive margin, and reference passage. Cohorts differ and overlap; these rows are not matched model comparisons.}
+\label{tab:extended-systems}
+\end{table*}

@@ -13,3 +13,5 @@ Bibliographic author names and public model/repository identifiers are scientifi
 ## Project website template
 
 The website layout adapts the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template), originally based on [Nerfies](https://nerfies.github.io/). Template-derived layout and styles retain CC BY-SA 4.0; they are excluded from the repository's MIT license grant. Bulma 0.9.1 retains its upstream MIT notice. See [site/TEMPLATE_LICENSE.md](site/TEMPLATE_LICENSE.md) and [site/assets/BULMA_LICENSE.txt](site/assets/BULMA_LICENSE.txt). These are template credits, not GROVE project contributors. Research text and figures retain their separate publication rights.
+
+The current-paper excerpts under `site/manuscript/`, manuscript abstract and reported results, and `site/assets/workflow-current.svg` are research-publication materials. They are excluded from the software and template license grants; their publication rights remain separate.

@@ -1,0 +1,16 @@
+% Generated from retained CSV/JSON estimates; see supplement_evidence_sources.json.
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{llrrc}
+\toprule
+Scorer & Rule & C retained & U retained & C$-$U [95\% CI] (pp) \\
+\midrule
+ProTrek & Fixed $+7$ RC & 133/210 (63.33\%) & 104/210 (49.52\%) & $+13.81\;[5.71,21.90]$ \\
+ProTrek & Top-5 + gate & 36/210 (17.14\%) & 3/210 (1.43\%) & $+15.71\;[10.48,21.43]$ \\
+ProteinCLAP & Fixed $+7$ RC & 130/210 (61.90\%) & 96/210 (45.71\%) & $+16.19\;[7.62,24.76]$ \\
+ProteinCLAP & Top-5 + gate & 28/210 (13.33\%) & 1/210 (0.48\%) & $+12.86\;[8.57,17.62]$ \\
+\bottomrule
+\end{tabular}
+\caption{Retention under two rules on the original 210 task-matched pairs and historical PDFBench reference gate. Both rules use the same eligibility checks, threshold 0.5, and operational treatment of completed no-hit searches. Task membership identifies the generation arm; it supplies no biological positive/negative label.}
+\label{tab:s-rule-retention}
+\end{table*}

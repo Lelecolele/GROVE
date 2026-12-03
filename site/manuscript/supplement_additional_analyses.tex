@@ -1,0 +1,173 @@
+% Supplement-only extensions from retained experiment artifacts.
+\FloatBarrier
+\section{R.\quad Sequence Composition and RC Components}
+\label{sec:s-composition-components}
+
+The sequence-composition groups make the retained ranking effects explicit
+(Table~\ref{tab:s-composition-groups}). We reuse the 205-task, three-seed cohort
+and the repetition criterion from Section~O: one residue supplies at least
+90\% of the sequence. The four groups partition all 615 pairs. A task can
+contribute seeds to several groups, so their task counts overlap.
+The subgroup estimates first average retained seeds within each task and
+then weight tasks equally. Each interval uses 10{,}000 task-cluster
+resamples with seed 20261030; the full-cohort interval retains the original
+205-task analysis with bootstrap seed 20261029. These are pointwise,
+exploratory intervals without a multiple-comparison adjustment.
+
+\input{sections/supplement_composition_table}
+
+The neither-repeating subset retains 153 pairs from 115 tasks, including
+54, 52, and 47 pairs from the three generation seeds. Its positive ranking
+differences occur in both scorers. The subset contains 24.88\% of the original
+pairs and changes the task and seed composition. Grouping by an output
+property provides a descriptive sensitivity analysis; it does not isolate
+the causal contribution of sequence complexity.
+
+\paragraph{Reference-search components.}
+Complete RC separates into two disjoint contributions under the operational
+gate. The observed-low component requires a returned hit whose maximum
+identity is at most 0.5; the no-hit component requires a completed search
+with no returned hit. Both require an eligible sequence and a positive
+target--control margin. With the full per-arm denominator retained,
+\[
+\mathrm{RC}=\mathrm{RC}_{\mathrm{observed\text{-}low}}
+             +\mathrm{RC}_{\mathrm{no\text{-}hit}}.
+\]
+Table~\ref{tab:s-rc-components} gives the counts and paired task-cluster
+intervals for sensitive Swiss-Prot search. For both scorers, the component
+differences sum to $+11.38-23.90=-12.52$ percentage points. We compute each
+interval directly from common bootstrap draws rather than combining
+interval endpoints. No-hit remains an unresolved search outcome, separate
+from an observed low-identity match. The retained files also report the
+corresponding decomposition for the other reference/search settings.
+
+\input{sections/supplement_rc_components_table}
+
+\section{S.\quad Selection Rules Under a Shared Gate}
+\label{sec:s-rule-comparison}
+
+Fixed-control RC and top-5 ranking with the same reference gate produce
+different retention profiles (Table~\ref{tab:s-rule-retention}). This
+exploratory reanalysis uses the original 210 task-matched ESM3 pairs,
+both scorers, and the complete 260-entry text pool. Fixed-control RC
+requires a positive margin against the cyclic $+7$ control. The alternative
+requires target rank at most five. Both retain the same eligibility rule,
+identity threshold 0.5, and per-arm denominator of 210. Rank uses one plus
+the number of strictly higher scores, preserving the original tie rule.
+
+\input{sections/supplement_rule_retention_table}
+
+We compare conditioned-minus-unconditioned passage under each rule and
+their paired difference. The 10{,}000 bootstrap draws resample task pairs
+with seed 20261028 and use identical draws across rules. These pointwise
+95\% intervals describe an exploratory comparison whose historical ranking
+and RC results were already known. The original generation records establish
+task matching, without establishing shared seeds, versions, or realized
+lengths across arms.
+
+\input{sections/supplement_rule_comparison_table}
+
+Table~\ref{tab:s-rule-comparison} retains both operational no-hit passage and
+the hit-required analysis on the full denominator. Top-5 reduces retention
+in both generation arms. Its difference from fixed-control RC varies with
+the reference bank and hit policy. These contrasts describe the selectivity
+of the rules; generation-arm membership supplies no functional ground truth.
+The retained source tables also include $k=1,10,130$, clustering by the 158
+distinct assigned texts, two-rule overlaps, and random-label reference
+calculations. We keep those settings as descriptive sensitivities and do not
+select a preferred $k$ from their results.
+
+\section{T.\quad External Measurements and Scorer Calibration}
+\label{sec:s-external-measurements}
+
+\paragraph{Emission-class calibration.}
+FPbase~\cite{lambert2019fpbase} provides reported emission peaks for a
+separate scorer-calibration analysis. Filtering the first 1{,}000 retrieved
+API records for length, canonical residues, source DOI, a single default
+state, and emission range leaves 619 distinct sequences after resolving
+same-sequence label conflicts. Later API pagination returned HTTP 403,
+so the cohort covers this retrieved subset. The six fixed texts name blue,
+green, yellow, orange, red, and far-red emission. Their corresponding bins
+are $[410,490)$, $[490,530)$, $[530,570)$, $[570,600)$, $[600,650)$, and
+$[650,750)$ nm. These operational bins summarize reported peaks; they do
+not establish mutually exclusive biological functions.
+
+\input{sections/supplement_spectral_table}
+
+MMseqs2 clustering at 80\% identity and 80\% coverage in both directions
+gives 81 clusters. Table~\ref{tab:s-spectral-calibration} reports sequence
+and class weighting with the uniform-ranking and largest-class baselines.
+Cluster intervals use 5{,}000 resamples with seed 20261028. Reporting both
+weightings makes the class composition explicit. Source DOI records provide
+provenance, while individual source measurements and model training overlap
+remain outside this computational reanalysis.
+
+\paragraph{Retrospective brightness selection.}
+We reuse all 264 designed sequences in Source data~8 of
+\citet{gonzalezsomermeyer2022gfp}, spanning three GFP backgrounds and six
+background-by-experimental-plate strata. The measured endpoint is
+\texttt{fiji\_value}, the image-derived median pixel value of each colony
+streak under the source study's imaging conditions. Predictions in the
+source data do not serve as measured labels. Within each stratum, a frozen
+rule selects the top 20\% of candidates, rounded up. We convert measured
+brightness to within-stratum percentiles and weight strata equally.
+
+\input{sections/supplement_brightness_table}
+
+Table~\ref{tab:s-brightness-selection} retains all five selection rules.
+Full-rank selection uses the green target's rank among the six color texts,
+with target score and then sequence hash breaking ties. The distance rule
+uses one minus full-length positional identity to the matched wild-type
+(WT) sequence. Intervals use 5{,}000 within-stratum candidate resamples
+with seed 20261028 and reselect candidates in each draw. The paired
+contrasts of the text-control and full-rank rules against target score have
+intervals containing zero; their exact estimates remain in the source JSONs.
+These intervals condition on the three backgrounds and the published
+candidate set, whose original generation and release involved selection.
+
+All candidates have 78.38--97.48\% positional identity to their reconstructed
+matched WT. A diagnostic gate at identity 0.5 therefore admits zero
+candidates. This three-WT, positional-identity calculation has a distinct
+reference scope from the paper's MMseqs2 audit. We retain the unchanged
+threshold and the empty selected set rather than assign it a fluorescence
+score. The endpoint measures brightness, separate from spectral specificity;
+this reanalysis adds no new wet-lab measurements.
+
+\section{U.\quad Extended Artifact Map}
+\label{sec:s-extended-artifacts}
+
+Table~\ref{tab:s-extended-artifacts} extends the historical inventory in
+Section~A to the later analyses. The manuscript source includes
+\path{sections/supplement_evidence_sources.json}, which records each group's
+repository-relative directory, exact file names, SHA-256 checksums, and
+generated-table labels. Paths identify the retained project archive;
+they do not assert that every artifact is already available in the public
+repository. The supplementary tables reuse stored estimates and intervals.
+Their rendering introduces no new generation, scoring, or reference search.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{llp{0.37\textwidth}p{0.34\textwidth}}
+\toprule
+ID & Sections & Cohort or analysis & Source records \\
+\midrule
+E1 & L--O & Historical cohorts and 205 tasks $\times$ 3 seeds & Six consolidated metric/effect CSVs \\
+E2 & O, R & 615 pairs; four composition groups; RC components & Protocol, frozen inputs, group counts, effect/component CSVs \\
+E3 & S & 210 paired tasks; 260 text entries & Protocol, frozen inputs, paired effects, retention and rule overlaps \\
+E4 & P, T & CARE 16 tasks $\times$ 3 seeds; FPbase 619; GFP 264 & Analysis definitions, input manifest, two-scorer result JSONs \\
+E5 & P & CARE-derived ESM3, 64 tasks $\times$ 2 seeds & Frozen protocol, task/pool/schedule files, report and hash manifest \\
+E6 & P & ZymCTRL, 64 tasks $\times$ 2 seeds, including the pilot & Protocol, tasks, schedule, text pool, report and hash manifest \\
+E7 & L--O & Annotation policy, profile search, three-seed generation & Completion report and its execution/source pointers \\
+E8 & N & Original 210 pairs: observed-hit and coverage analyses & Retained observed-hit analysis report \\
+E9 & M & Original 210 pairs: hard-control RC components & Retained semantic-hard decomposition report \\
+\bottomrule
+\end{tabular}
+\caption{Later-study provenance groups. The machine-readable source map supplies exact paths and hashes for each row. E2 and E3 reanalyze retained cohorts; E4's 16-task generation is separate from E5. The ZymCTRL pilot and added tasks are parts of E6, not additional independent cohorts.}
+\label{tab:s-extended-artifacts}
+\end{table*}
+
+Rendering checks compare the displayed values with their source files,
+preserve cohort denominators, and verify the RC component identity.
+They establish transcription consistency, separate from independent
+scientific validation. Existing analysis receipts retain their original
+scope and review status.

@@ -12,7 +12,9 @@ The static website lives in `site/`. English is the default; `?lang=zh` opens th
 - `site/assets/template.css` and `site/assets/bulma.min.css`: retained academic-template styles.
 - `site/TEMPLATE_LICENSE.md`: template attribution, adaptation license, and third-party notices.
 - `site/results.js`: generated six-system keyword statistics. Do not edit manually.
-- `site/assets/workflow.svg`: copy of the manuscript figure in `docs/assets/workflow.svg`.
+- `site/assets/workflow-current.svg`: direct SVG export of Figure 1 referenced by the 3 December 2026 manuscript.
+- `site/assets/workflow.svg`: archived figure generated from the earlier public paper snapshot; not used by the current page.
+- `site/EVIDENCE.md`, `site/evidence.json`, and `site/manuscript/`: current-manuscript source mapping, reported effects and content excerpts without author/contact metadata.
 
 Regenerate the website assets from the released candidate tables:
 
@@ -21,7 +23,7 @@ python scripts/build_project_site.py
 python scripts/update_manifest.py
 ```
 
-The export calls the same aggregation used by `scripts/replay_results.py`; it performs no inference or reference searches. The displayed matched ESM3 numbers and confidence intervals come from `data/processed/grove_esm3_conditioned_matched_audit.json`. If those results are intentionally revised, update the paired-comparison text in both languages as well.
+The export calls the same aggregation used by `scripts/replay_results.py`; it performs no inference or reference searches. The interactive six-system chart still uses released candidate tables. The current page additionally summarizes the manuscript snapshot dated 3 December 2026. Its original-pair RC interval follows the main-paper table [0.057, 0.224]; the historical JSON and the separate supplementary rule analysis retain [0.057, 0.219]. See `site/EVIDENCE.md` for this source-specific distinction. Do not overwrite archived results to make these intervals match. New experiment summaries do not imply that every extended artifact is already public or covered by the historical CPU replay. The export script does not overwrite `workflow-current.svg` or the current evidence snapshot.
 
 ## Local preview
 

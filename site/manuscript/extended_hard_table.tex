@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllll}
+\toprule
+Scorer & Control & Preference $\Delta$ [CI] & PDFBench RC $\Delta$ [CI] & Swiss-Prot RC $\Delta$ [CI] \\
+\midrule
+ProTrek & cyclic7 & $+21.43\;[13.33,29.52]$ & $+13.81\;[5.71,21.90]$ & $-3.33\;[-11.90,5.24]$ \\
+ProTrek & hard\_1 & $+5.71\;[-3.33,14.29]$ & $-0.95\;[-9.52,7.62]$ & $-12.38\;[-20.48,-4.29]$ \\
+ProTrek & hard\_2 & $-0.48\;[-9.52,8.57]$ & $-7.14\;[-16.19,1.90]$ & $-17.62\;[-26.19,-9.05]$ \\
+ProTrek & hard\_3 & $+7.14\;[-2.38,16.19]$ & $+0.48\;[-8.57,9.52]$ & $-11.90\;[-20.48,-3.33]$ \\
+ProTrek & hard\_4 & $+13.33\;[4.29,22.86]$ & $+5.71\;[-3.81,15.24]$ & $-5.71\;[-14.76,3.33]$ \\
+ProTrek & hard\_5 & $+7.62\;[-0.95,16.19]$ & $+0.00\;[-8.57,8.57]$ & $-11.90\;[-20.48,-3.33]$ \\
+ProTrek & all\_top3 & $+10.00\;[1.43,18.57]$ & $+4.76\;[-3.33,12.86]$ & $-2.38\;[-10.00,4.76]$ \\
+ProTrek & all\_top5 & $+9.52\;[2.38,17.14]$ & $+4.76\;[-1.90,11.90]$ & $+0.00\;[-6.19,6.67]$ \\
+ProteinCLAP & cyclic7 & $+26.67\;[18.57,34.76]$ & $+16.19\;[7.62,24.76]$ & $+1.90\;[-6.67,10.48]$ \\
+ProteinCLAP & hard\_1 & $+14.76\;[5.71,23.81]$ & $+6.67\;[-2.38,15.71]$ & $-4.29\;[-12.86,4.76]$ \\
+ProteinCLAP & hard\_2 & $+15.24\;[6.67,23.81]$ & $+8.57\;[0.00,17.14]$ & $-4.29\;[-12.86,4.29]$ \\
+ProteinCLAP & hard\_3 & $+13.81\;[5.71,21.90]$ & $+6.67\;[-1.43,14.76]$ & $-6.67\;[-14.76,1.43]$ \\
+ProteinCLAP & hard\_4 & $+9.05\;[0.00,18.10]$ & $+1.90\;[-6.67,10.95]$ & $-9.52\;[-18.57,-0.48]$ \\
+ProteinCLAP & hard\_5 & $+1.90\;[-7.14,10.95]$ & $-4.76\;[-13.81,4.29]$ & $-13.33\;[-22.38,-4.29]$ \\
+ProteinCLAP & all\_top3 & $+21.43\;[13.81,29.05]$ & $+16.19\;[9.05,23.81]$ & $+6.67\;[-0.48,13.81]$ \\
+ProteinCLAP & all\_top5 & $+12.86\;[5.71,20.00]$ & $+9.52\;[2.86,16.20]$ & $+2.86\;[-3.33,9.05]$ \\
+\bottomrule
+\end{tabular}
+\caption{Control sensitivity on the original 210 pairs, in percentage points. Preference ignores the reference gate; complete RC includes it at identity threshold 0.5. All-top rules require positive margins against every named control. Intervals use a shared bootstrap with seed 20261030.}
+\label{tab:extended-hard}
+\end{table*}
