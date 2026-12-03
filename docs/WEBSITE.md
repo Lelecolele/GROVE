@@ -29,6 +29,8 @@ The export calls the same aggregation used by `scripts/replay_results.py`; it pe
 
 The bilingual page introduces the research question in plain language before the full workflow figure. A clearly labeled hypothetical example explains why a high matching score is not enough. Expandable sections retain the paper abstract, metric definitions, counting rules, full study tables and evaluation settings. Main results, inconclusive findings, repetitive-sequence limitations and protocol sensitivity remain visible without expanding the details. The readability update changes presentation and explanations, not the released metric data, numerical study tables, manuscript excerpts or original workflow figure.
 
+The first-reader review adds explicit evaluation inputs and outputs, three hypothetical result patterns, and explanations of generator/scorer roles and separate study populations. The paired-result summary distinguishes the higher combined RC pass rate from the lower reference-check pass rate in that experiment. Public replay instructions explicitly describe recomputation from retained tables, not new sequence generation or scoring.
+
 ## Local preview
 
 ```bash

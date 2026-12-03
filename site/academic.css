@@ -67,3 +67,19 @@ body{font-family:Inter,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-ser
 @media(max-width:1023px){.chart-row{grid-template-columns:145px 1fr 40px}}
 @media(max-width:768px){.glossary dl{grid-template-columns:1fr;gap:1.3rem}.chart-row{grid-template-columns:175px 1fr 40px}.plain-overview{font-size:1rem}.explain-example{padding:1.2rem}.explain-example h3{font-size:1.1rem}}
 @media(max-width:480px){.chart-row{grid-template-columns:125px 1fr 39px}.paired-stat small{font-size:.8125rem}.metric-controls button{padding:8px 4px}}
+
+/* Help first-time readers connect the research question with its practical use. */
+.project-purpose{max-width:900px;margin:-.6rem auto 1.8rem;font-size:1.12rem;line-height:1.75;color:#526174}
+.interpretation-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:1.4rem}
+.interpretation-cases article{border-top:2px solid #c5d2e7;padding-top:1rem;min-width:0}
+.interpretation-cases h4{font-size:1.05rem;line-height:1.55;font-weight:650;color:#263346;margin:0 0 .8rem}
+.interpretation-cases p{font-size:1rem;line-height:1.8;margin-top:.8rem}
+.interpretation-cases .case-facts{color:#334155;font-size:.94rem;line-height:1.9}
+.evaluation-io{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:1.3rem 0;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px}
+.evaluation-io h3{font-size:1.15rem;line-height:1.5;font-weight:650;color:#263346;margin-bottom:.7rem}
+.evaluation-io p,.usefulness,.model-roles{font-size:1rem;line-height:1.85;color:#526174}
+.usefulness{margin:1.5rem 0 2.5rem}.usefulness strong{color:#263346}
+.model-roles{margin-top:1.5rem;padding:1rem 1.2rem;background:#f8fafc;border-left:3px solid #c5d2e7}
+.research-takeaway{background:#f4f7fc}.research-takeaway .section-lead{margin-bottom:0;text-align:left;line-height:1.9}
+@media(max-width:900px){.interpretation-cases{grid-template-columns:1fr;gap:1.3rem}}
+@media(max-width:600px){.project-purpose{font-size:1rem;margin-top:0}.evaluation-io{grid-template-columns:1fr;gap:1.4rem;padding:1.2rem}.interpretation-cases p{font-size:1rem}.interpretation-cases .case-facts{font-size:.94rem}}
