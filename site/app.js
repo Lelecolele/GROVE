@@ -71,17 +71,7 @@ const chinese = {
   "protocol2": "Swiss-Prot · 原始",
   "protocol3": "Swiss-Prot · 高灵敏度",
   "searchSettings": "原始搜索：灵敏度 5.7、最多 5 个命中；高灵敏度搜索：7.5、最多 300 个命中。PDFBench 含 6,006 条参考序列，固定 Swiss-Prot 快照含 575,503 条，比较时保持阈值不变。",
-  "componentTitle": "低相似度命中与 no-hit 是不同证据",
-  "componentBody": "在高灵敏度 Swiss-Prot 搜索下，两个评分器的 RC 差值均分解为 <strong>低相似度命中贡献 +11.38 pp − no-hit 贡献 23.90 pp = −12.52 pp</strong>。每个分量仍要求序列合格且差值为正，分母均为每侧全部 615 条输出。no-hit 不是实测零相似度，也不能直接相加各分量的置信区间端点。",
   "hardControlNote": "对照选择也会独立影响结果：在历史 210 对中，将循环 +7 替换为单个语义困难对照，会使 ProTrek 在 PDFBench 下的 RC 增益从 +13.81 pp 变为 −0.95 pp [−9.52, 7.62]。完整文本池排序不使用抽样对照，因此不会随这种对照替换而改变。",
-  "supportTitle": "补充分析与已有测量数据检查",
-  "rulesTitle": "不同筛选规则保留不同候选",
-  "rulesBody": "在历史 210 对中，ProTrek 固定对照 RC 分别保留 133/210 条条件输出与 104/210 条无条件输出；前五排名加相同门槛则分别保留 36/210 与 3/210。这是探索性的筛选差异比较，生成条件标签不是生物学真值。",
-  "fpbaseTitle": "FPbase：发射类别评分器校准",
-  "fpbaseBody": "独立的 619 条荧光蛋白序列构成 81 个序列簇与 6 个发射类别。按序列等权的 MRR：ProTrek 为 0.6730 [0.5199, 0.7727]，ProteinCLAP 为 0.4679 [0.3678, 0.5347]；按类别等权的 MRR 为 0.4927 / 0.3685，均匀随机排名的 MRR 为 0.4083。数据仅覆盖已获取的子集，类别不均衡且训练重叠未知。",
-  "brightnessTitle": "已发表 GFP 设计：筛选提升尚不确定",
-  "brightnessBody": "回顾性分析使用 264 条已发表设计的实测亮度，在 6 个背景×实验板分层内分别选取前 20%。完整排名筛选在 ProTrek / ProteinCLAP 下的亮度百分位提升为 +3.17 [−2.80, 11.95] / +3.06 [−6.45, 9.28] 个百分点，区间均包含零。相对于三个匹配野生型、采用 0.5 阈值的位置 identity 门槛不保留任何候选；此参考范围不同于 MMseqs2 审计。未新增湿实验测量。",
-  "evidenceLink": "<a href=\"EVIDENCE.md\">查看来源映射、论文内容摘录与估计说明</a> · <a href=\"evidence.json\">下载结构化证据快照</a>",
   "scopeTitle": "分开报告队列与分母",
   "scopeIntro": "各研究的任务存在重叠，候选集合也不同。不能将样本量相加视为一个独立队列，也不能合成总体生成模型排行榜。",
   "scopeRows": "原始关键词文本池<br>195 条不同文本；分别分析 260 行与 780 行 CFP-Gen 队列",
@@ -101,14 +91,16 @@ const chinese = {
   "boundariesEyebrow": "证据的解释边界",
   "boundariesTitle": "结论的适用范围",
   "boundary1": "参考距离取决于声明的数据库和搜索过程，不能证明全局新颖性。目标排序以功能规格行为单位，包含重复文本，并采用乐观并列处理。",
-  "boundary2": "排序增益依赖评分器。已发表的荧光测量仅用于独立校准与回顾性筛选；没有新增湿实验验证所生成的 ESM3 或 ZymCTRL 候选。这些诊断不能证明生物学活性、从头设计来源或未出现在模型训练数据中。",
+  "boundary2": "评分器下的排序、预测结构与注释匹配不能证明生物学活性、从头设计来源或未出现在模型训练数据中；没有新增湿实验测量验证生成的 ESM3 或 ZymCTRL 候选。",
   "limitationsLink": "阅读局限性与数据来源说明",
   "publicationNote": "论文已被 AAAI 2027 接收。网页内容已同步至 2026 年 12 月 3 日论文；所附内容摘录不含作者及联系方式元数据，此处不提供未经确认的正式出版引用或公开论文 PDF。",
   "maintainer": "代码仓库与网页由 <a href=\"https://github.com/Lelecolele\">Lelecolele</a> 维护。",
   "issues": "问题与反馈",
   "license": "GROVE 代码：MIT",
   "templateLicense": "网页布局：CC BY-SA 4.0",
-  "templateCredit": "本页基于 <a href=\"https://github.com/eliahuhorwitz/Academic-project-page-template\">Academic Project Page Template</a> 改编；该模板源自 <a href=\"https://nerfies.github.io/\">Nerfies</a> 项目页。布局已针对 GROVE 调整。"
+  "templateCredit": "本页基于 <a href=\"https://github.com/eliahuhorwitz/Academic-project-page-template\">Academic Project Page Template</a> 改编；该模板源自 <a href=\"https://nerfies.github.io/\">Nerfies</a> 项目页。布局已针对 GROVE 调整。",
+  "evidenceResourceTitle": "当前论文证据",
+  "evidenceResourceBody": "内容摘录、报告结果与当前补充材料 L–Q 的研究范围"
 };
 
 const metricCopy = {

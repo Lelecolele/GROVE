@@ -23,7 +23,7 @@ python scripts/build_project_site.py
 python scripts/update_manifest.py
 ```
 
-The export calls the same aggregation used by `scripts/replay_results.py`; it performs no inference or reference searches. The interactive six-system chart still uses released candidate tables. The current page additionally summarizes the manuscript snapshot dated 3 December 2026. Its original-pair RC interval follows the main-paper table [0.057, 0.224]; the historical JSON and the separate supplementary rule analysis retain [0.057, 0.219]. See `site/EVIDENCE.md` for this source-specific distinction. Do not overwrite archived results to make these intervals match. New experiment summaries do not imply that every extended artifact is already public or covered by the historical CPU replay. The export script does not overwrite `workflow-current.svg` or the current evidence snapshot.
+The export calls the same aggregation used by `scripts/replay_results.py`; it performs no inference or reference searches. The interactive six-system chart still uses released candidate tables. The current page additionally summarizes the manuscript snapshot dated 3 December 2026. Its original-pair RC interval follows the main-paper table [0.057, 0.224]; the historical JSON and the supplementary hard-control table retain [0.057, 0.219]. See `site/EVIDENCE.md` for this source-specific distinction. Do not overwrite archived results to make these intervals match. New experiment summaries do not imply that every extended artifact is already public or covered by the historical CPU replay. The export script does not overwrite `workflow-current.svg` or the current evidence snapshot.
 
 ## Local preview
 

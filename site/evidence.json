@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-03",
-  "basis": "Current manuscript and supplementary tables; no experiments rerun for this website update.",
+  "basis": "Current main manuscript and supplementary Sections L–Q plus the R artifact map; no experiments rerun for this website update.",
   "abstract": "Function-conditioned protein design maps a functional specification to a protein sequence. Benchmarks report alignment, foldability, novelty, and diversity, but these measurements do not attribute a high alignment score to target response, reference overlap, or compatibility with many specifications. On public PDFBench outputs, exact retrieval outscores the evaluated generators on alignment in both task settings. Conversely, unconditioned protein language models largely clear the reference gate while ranking their assigned specification near chance. We introduce GROVE, a candidate-level diagnostic vector with two complementary audits. Reference control tests target preference over a fixed control together with a declared-reference gate; same-task target ranking compares the assigned specification against the full task pool. Structural and annotation evidence remain separate supporting diagnostics. InterPro conditioning improves average target ranking across two scorers and a separate three-seed generation experiment, while reference-control gains depend on the reference bank, search settings, and control texts. GROVE distinguishes exact retrieval, reference-distant but specification-insensitive generation, and scorer-consistent evidence of functional conditioning without treating computational diagnostics as biological validation.",
   "sources": [
     {
@@ -17,11 +17,6 @@
       "source": "paper/sections/extended_results_supplement.tex",
       "sha256": "e683bbe1b1e0accea999e31552af90353abbe990b54a8ad1736e0907e465227e",
       "public_excerpt": "manuscript/extended_results_supplement.tex"
-    },
-    {
-      "source": "paper/sections/supplement_additional_analyses.tex",
-      "sha256": "33d04a9f69d1891d48acff26191bf4db5873f4a508d7ffdd46f361f13a486901",
-      "public_excerpt": "manuscript/supplement_additional_analyses.tex"
     },
     {
       "source": "paper/sections/extended_seeds_table.tex",
@@ -44,38 +39,17 @@
       "public_excerpt": "manuscript/extended_systems_table.tex"
     },
     {
-      "source": "paper/sections/supplement_composition_table.tex",
-      "sha256": "903e29675abc75bbb4d70e4c3b226f8863c4bb4ba464b89d57c514395428e993",
-      "public_excerpt": "manuscript/supplement_composition_table.tex"
-    },
-    {
-      "source": "paper/sections/supplement_rc_components_table.tex",
-      "sha256": "64821095ecf62ca8df57131af475c11c47528149648132d7ea43586a72c36162",
-      "public_excerpt": "manuscript/supplement_rc_components_table.tex"
-    },
-    {
-      "source": "paper/sections/supplement_rule_comparison_table.tex",
-      "sha256": "ca2e5cf50c5df43d023b811930c1a2914b0e2391a9d70902baaa69eec412e4e8",
-      "public_excerpt": "manuscript/supplement_rule_comparison_table.tex"
-    },
-    {
-      "source": "paper/sections/supplement_rule_retention_table.tex",
-      "sha256": "997c0f15c708642e2cca09430bbfd559c03485e88924d31f81491b012a710598",
-      "public_excerpt": "manuscript/supplement_rule_retention_table.tex"
-    },
-    {
-      "source": "paper/sections/supplement_spectral_table.tex",
-      "sha256": "f870617124cb02983a6acfffb96b54a2d86562793929e0de574b8c7a60185f49",
-      "public_excerpt": "manuscript/supplement_spectral_table.tex"
-    },
-    {
-      "source": "paper/sections/supplement_brightness_table.tex",
-      "sha256": "08f6cf1b97c6e11bf8a213fc530ff320214c1613b011213eee9c88f6569d71c5",
-      "public_excerpt": "manuscript/supplement_brightness_table.tex"
-    },
-    {
       "source": "paper/figures/figure1_grove_overview.pdf",
       "sha256": "233fee20cbc03129d8dfc9f16c37f6b4f8d51d49d14682e51f64dfbaa2fa8345"
+    },
+    {
+      "source": "paper/supplement.tex",
+      "sha256": "f3b3b51d7d8c2141f462188c864138bbecd27974a78640b559d761c92cbbb733"
+    },
+    {
+      "source": "paper/sections/supplement_artifact_map.tex",
+      "sha256": "7b297e599e8129d70f0fa5d3baa93fe1cbe2736a69064539e77c4f53762e456f",
+      "public_excerpt": "manuscript/supplement_artifact_map.tex"
     }
   ],
   "ranking_effects": [
@@ -155,11 +129,11 @@
       0.057,
       0.224
     ],
-    "archived_audit_and_supplement_rule_comparison": [
+    "policy": "Preserve estimates from their named sources; do not overwrite archived raw analyses or imply they are identical bootstrap outputs.",
+    "archived_audit_and_supplement_hard_control_table": [
       0.057,
       0.219
-    ],
-    "policy": "Preserve estimates from their named sources; do not overwrite archived raw analyses or imply they are identical bootstrap outputs."
+    ]
   },
   "publication_scope": "Website figures, manuscript content excerpts and reported estimates. Repository CPU replay covers previously released historical candidate tables; not all extended experiment artifacts are publicly released."
 }

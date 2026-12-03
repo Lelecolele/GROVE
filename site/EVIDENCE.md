@@ -9,19 +9,16 @@ The following content excerpts omit the manuscript author/contact metadata. They
 - [paper/main.tex](manuscript/main-content.tex)
 - [paper/sections/extended_results_main.tex](manuscript/extended_results_main.tex)
 - [paper/sections/extended_results_supplement.tex](manuscript/extended_results_supplement.tex)
-- [paper/sections/supplement_additional_analyses.tex](manuscript/supplement_additional_analyses.tex)
 - [paper/sections/extended_seeds_table.tex](manuscript/extended_seeds_table.tex)
 - [paper/sections/extended_seed_rc_table.tex](manuscript/extended_seed_rc_table.tex)
 - [paper/sections/extended_hard_table.tex](manuscript/extended_hard_table.tex)
 - [paper/sections/extended_systems_table.tex](manuscript/extended_systems_table.tex)
-- [paper/sections/supplement_composition_table.tex](manuscript/supplement_composition_table.tex)
-- [paper/sections/supplement_rc_components_table.tex](manuscript/supplement_rc_components_table.tex)
-- [paper/sections/supplement_rule_comparison_table.tex](manuscript/supplement_rule_comparison_table.tex)
-- [paper/sections/supplement_rule_retention_table.tex](manuscript/supplement_rule_retention_table.tex)
-- [paper/sections/supplement_spectral_table.tex](manuscript/supplement_spectral_table.tex)
-- [paper/sections/supplement_brightness_table.tex](manuscript/supplement_brightness_table.tex)
+
+- [Current supplementary artifact map](manuscript/supplement_artifact_map.tex).
 
 - [Current Figure 1](assets/workflow-current.svg), from `paper/figures/figure1_grove_overview.pdf`.
+
+The current supplement retains Sections L–Q and an R artifact map. The website follows that scope; previously drafted additional measurement/selection analyses are not presented as part of this manuscript.
 
 ## What the comparisons mean
 
@@ -30,8 +27,7 @@ The following content excerpts omit the manuscript author/contact metadata. They
 - ZymCTRL expanded after pilot inspection and allows unequal realized lengths; its intervals are descriptive. The separate 16-task ESM3 result remains inconclusive.
 - Extreme repetition affects the 615-pair cohort. The neither-repeating subgroup is post-hoc and changes the task/seed population. Eligibility is not a sequence-quality guarantee.
 - No-hit means a completed search returned no hit. It is distinct from measured low identity and does not establish zero identity, global novelty or independence from training data. Incomplete searches do not pass RC.
-- The current main-paper RC table reports +0.138 [0.057, 0.224] for the historical 210 pairs. The archived JSON and the supplement's separate rule-comparison analysis report an upper bound of 0.219. The website's original-pair panel follows the current main-paper table; archived results are preserved, not silently rewritten. These source-specific interval estimates must not be treated as identical bootstrap outputs.
-- FPbase emission calibration and the 264-design GFP brightness reanalysis reuse published measurements. Their cohorts and endpoints differ from the generated ESM3/ZymCTRL candidates. They add no new wet-lab validation, and the full-rank brightness-lift intervals include zero.
+- The current main-paper RC table reports +0.138 [0.057, 0.224] for the historical 210 pairs. The archived JSON and the supplement's hard-control table report an upper bound of 0.219. The website's original-pair panel follows the current main-paper table; archived results are preserved, not silently rewritten. These source-specific interval estimates must not be treated as identical bootstrap outputs.
 
 ## Public release and reproducibility scope
 
