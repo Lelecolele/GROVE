@@ -25,6 +25,10 @@ python scripts/update_manifest.py
 
 The export calls the same aggregation used by `scripts/replay_results.py`; it performs no inference or reference searches. The interactive six-system chart still uses released candidate tables. The current page additionally summarizes the manuscript snapshot dated 3 December 2026. Its original-pair RC interval follows the main-paper table [0.057, 0.224]; the historical JSON and the supplementary hard-control table retain [0.057, 0.219]. See `site/EVIDENCE.md` for this source-specific distinction. Do not overwrite archived results to make these intervals match. New experiment summaries do not imply that every extended artifact is already public or covered by the historical CPU replay. The export script does not overwrite `workflow-current.svg` or the current evidence snapshot.
 
+## Reading flow
+
+The bilingual page introduces the research question in plain language before the full workflow figure. A clearly labeled hypothetical example explains why a high matching score is not enough. Expandable sections retain the paper abstract, metric definitions, counting rules, full study tables and evaluation settings. Main results, inconclusive findings, repetitive-sequence limitations and protocol sensitivity remain visible without expanding the details. The readability update changes presentation and explanations, not the released metric data, numerical study tables, manuscript excerpts or original workflow figure.
+
 ## Local preview
 
 ```bash
