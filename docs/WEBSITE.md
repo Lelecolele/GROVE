@@ -9,6 +9,7 @@ The static website lives in `site/`. English is the default; `?lang=zh` opens th
 - `site/index.html`: English page structure and copy.
 - `site/app.js`: Chinese translations, metric selection, and copy interaction.
 - `site/academic.css`: responsive GROVE layout customizations.
+- `site/example.js`: bilingual teaching example with four hypothetical reference-search outcomes; no inference or database search.
 - `site/assets/template.css` and `site/assets/bulma.min.css`: retained academic-template styles.
 - `site/TEMPLATE_LICENSE.md`: template attribution, adaptation license, and third-party notices.
 - `site/results.js`: generated six-system keyword statistics. Do not edit manually.
@@ -30,6 +31,8 @@ The export calls the same aggregation used by `scripts/replay_results.py`; it pe
 The bilingual page introduces the research question in plain language before the full workflow figure. A clearly labeled hypothetical example explains why a high matching score is not enough. Expandable sections retain the paper abstract, metric definitions, counting rules, full study tables and evaluation settings. Main results, inconclusive findings, repetitive-sequence limitations and protocol sensitivity remain visible without expanding the details. The readability update changes presentation and explanations, not the released metric data, numerical study tables, manuscript excerpts or original workflow figure.
 
 The first-reader review adds explicit evaluation inputs and outputs, three hypothetical result patterns, and explanations of generator/scorer roles and separate study populations. The paired-result summary distinguishes the higher combined RC pass rate from the lower reference-check pass rate in that experiment. Public replay instructions explicitly describe recomputation from retained tables, not new sequence generation or scoring.
+
+The complete worked example follows an invented 80-residue sequence from fixed inputs through eligibility, target-control margin, reference search, full-pool ranking and the retained output record. Its four selectable reference outcomes distinguish a passing identity, a close match, a completed no-hit search and an incomplete search. All example sequences, scores and search results are explicitly hypothetical and separate from research results.
 
 ## Local preview
 

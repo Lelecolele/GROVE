@@ -83,3 +83,30 @@ body{font-family:Inter,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-ser
 .research-takeaway{background:#f4f7fc}.research-takeaway .section-lead{margin-bottom:0;text-align:left;line-height:1.9}
 @media(max-width:900px){.interpretation-cases{grid-template-columns:1fr;gap:1.3rem}}
 @media(max-width:600px){.project-purpose{font-size:1rem;margin-top:0}.evaluation-io{grid-template-columns:1fr;gap:1.4rem;padding:1.2rem}.interpretation-cases p{font-size:1rem}.interpretation-cases .case-facts{font-size:.94rem}}
+
+/* A worked record makes every check traceable to one teaching sequence. */
+.worked-example{background:#f5f8fd;border-block:1px solid #e2e8f0}
+.worked-notice{max-width:850px;margin:0 auto 2rem;padding:1rem 1.25rem;background:#eaf0fb;border-left:3px solid #8daaf0;font-size:1rem;line-height:1.85;color:#334155}
+.worked-step{margin-top:1.5rem;padding:1.6rem 1.8rem;background:#fff;border:1px solid #dce3ec;border-radius:8px;min-width:0}
+.worked-step h3{font-size:1.25rem;font-weight:650;line-height:1.5;color:#263346;margin:0 0 1rem}
+.worked-step h4{font-size:1.05rem;font-weight:650;line-height:1.5;color:#263346;margin:0 0 .75rem}
+.worked-step p{font-size:1rem;line-height:1.85;color:#475569;margin:0 0 1rem}.worked-step p:last-child{margin-bottom:0}
+.worked-step .worked-small{font-size:.875rem;color:#526174}
+.worked-step .worked-sequence{margin:1rem 0;padding:1rem 1.2rem;background:#f1f5f9;border:1px solid #dce3ec;border-radius:5px;color:#334155;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem;line-height:1.8;box-shadow:none}
+.worked-sequence code{font-size:inherit;background:transparent;color:inherit;padding:0}
+.worked-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.worked-checks article+article{border-left:1px solid #dce3ec;padding-left:1.4rem}
+.worked-step .worked-calculation{font-size:1.2rem;font-weight:650;color:#2563eb;font-variant-numeric:tabular-nums;line-height:1.6}
+.worked-switch{margin-top:1.4rem;border-top:1px solid #dce3ec;padding-top:1.2rem}
+.worked-switch label{display:block;font-weight:600;color:#334155;font-size:1rem;margin-bottom:.55rem}
+.worked-switch select{appearance:none;width:100%;max-width:460px;min-height:46px;padding:.65rem 2.8rem .65rem .9rem;font:inherit;color:#263346;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23526174' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 1rem center;border:1px solid #94a3b8;border-radius:5px;cursor:pointer}
+.worked-switch select:focus-visible{outline:3px solid #93b4f6;outline-offset:3px}.worked-switch .worked-small{margin-top:.65rem}
+.worked-ranking{list-style:decimal;margin:1.2rem 0 1.2rem 1.6rem;padding:0;max-width:650px;font-variant-numeric:tabular-nums}
+.worked-ranking li{position:relative;padding:.65rem 4rem .65rem .8rem;font-size:1rem;line-height:1.65;border-bottom:1px solid #e2e8f0;color:#475569}
+.worked-ranking li strong{position:absolute;right:.8rem;top:.65rem;color:#334155}.worked-ranking .is-target{background:#eaf0fb;color:#1e40af;font-weight:650}.worked-ranking .is-control{background:#f1f5f9}
+.worked-record{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#dce3ec;border:1px solid #dce3ec;margin:1.2rem 0}
+.worked-record>div{padding:1rem;background:#f8fafc;min-width:0}.worked-record dt{font-size:.875rem;color:#526174;margin-bottom:.5rem}.worked-record dd{font-size:1.05rem;font-weight:600;line-height:1.65;color:#263346;margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#worked-rc[data-outcome="pass"]{color:#166534}#worked-rc[data-outcome="nonpass"]{color:#9a3412}#worked-rc[data-outcome="incomplete"]{color:#475569}
+.worked-step .worked-interpretation{padding:1.15rem 1.25rem;border-left:3px solid #8daaf0;background:#f4f7fc;margin:1.2rem 0 1.4rem}
+@media(max-width:900px){.worked-checks{grid-template-columns:1fr}.worked-checks article+article{border-left:0;padding-left:0;border-top:1px solid #dce3ec;padding-top:1.2rem}.worked-record{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.page-tools{gap:14px;flex-wrap:wrap}.page-tools nav{justify-content:center;flex-wrap:wrap;gap:10px 18px}.worked-step{padding:1.2rem}.worked-step h3{font-size:1.15rem}.worked-record{grid-template-columns:1fr}.worked-switch select{font-size:.94rem}.worked-step .worked-sequence{padding:.9rem;font-size:.94rem}.worked-notice{padding:1rem}}

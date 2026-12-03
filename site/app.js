@@ -144,7 +144,45 @@ const chinese = {
   "modelRoles": "下图中，CFP-Gen、ESM3、ProGen2 和 ProtGPT2 负责生成序列；“检索已知蛋白”直接选取已有序列作为对照；ProTrek 负责给序列与描述评分。切换指标，可以看同一批输出的不同方面。",
   "studyTerms": "详情中的几个名称：InterPro 提供用作生成标签的蛋白质功能注释；CARE 是一项外部比较的任务来源；EC 标签表示酶功能类别；随机种子控制一次生成的随机过程，多个种子用于在不同随机抽样下重复任务。",
   "takeawayTitle": "GROVE 最终让评估多回答了什么？",
-  "takeawayBody": "匹配分数告诉你：在某个评分模型看来，序列与描述有多匹配。GROVE 进一步给出与其他功能的比较、与已知序列的比对，以及未通过检查的具体原因。这样就能分别报告对目标功能的偏好和与参考库的重合，并说清这些判断依赖的数据库与评分设置。"
+  "takeawayBody": "匹配分数告诉你：在某个评分模型看来，序列与描述有多匹配。GROVE 进一步给出与其他功能的比较、与已知序列的比对，以及未通过检查的具体原因。这样就能分别报告对目标功能的偏好和与参考库的重合，并说清这些判断依赖的数据库与评分设置。",
+  "navExample": "完整例子",
+  "workedTitle": "跟着一条序列，完整走一遍 GROVE",
+  "workedNotice": "<strong>教学示意，不是实验结果。</strong>下面的序列、功能描述、得分和参考搜索结果均为虚构，用来演示计算过程。网页不会调用模型或搜索数据库。",
+  "workedInputTitle": "1. 准备序列，以及希望它实现的功能",
+  "workedCandidate": "<strong>候选序列 S001：</strong>一条 80 个氨基酸的教学序列。<strong>目标功能：</strong>“分解淀粉”。",
+  "workedSequenceNote": "每个字母代表一个氨基酸。这串虚构字符不代表已设计成功或经实验确认能分解淀粉的蛋白。",
+  "workedSettings": "<strong>先固定规则，再看结果。</strong>允许 20 种标准氨基酸字母，长度范围设为 40–400；固定一个评分模型和下方的 6 条功能描述；在看分数前选定“转运糖类”为对照；固定参考库 R-demo、搜索设置，并将一致率阈值设为 50%。",
+  "workedSetupNote": "R-demo 和这 6 条描述只用于教学。实际评估要记录评分模型、数据库版本与搜索参数；这里的 6 条描述不是论文中的 260 条任务列表。",
+  "workedChecksTitle": "2. 逐项完成 RC 的三项检查",
+  "workedBasicTitle": "基本格式",
+  "workedBasicText": "80 个字母都在允许范围内，长度也合格。<strong>通过。</strong>这只检查格式，不判断能否折叠或实现功能。",
+  "workedMarginTitle": "目标与固定对照比较",
+  "workedMarginText": "“分解淀粉”得分 0.72，“转运糖类”得分 0.48。得分差大于零，<strong>通过。</strong>这一项只要求目标高于预先选定的对照。",
+  "workedReferenceTitle": "搜索固定参考库",
+  "workedSwitchLabel": "只改变假设的参考搜索结果",
+  "workedOptionBase": "已完成 · 最高一致率 32%",
+  "workedOptionClose": "已完成 · 最高一致率 82%",
+  "workedOptionNoHit": "已完成 · 没有返回命中",
+  "workedOptionIncomplete": "搜索尚未完成",
+  "workedSwitchHint": "序列和 6 个得分都不变。观察参考检查、RC 与下方解读怎样一起变化。",
+  "workedRankingTitle": "3. 把目标放进完整功能列表中排名",
+  "workedRankingIntro": "让同一条序列与全部 6 条描述分别评分，再按得分排序。这些虚构的匹配分数不是概率：0.72 不表示有 72% 的功能成功率。",
+  "workedFunction0": "分解蛋白质",
+  "workedFunction1": "分解淀粉 · 目标",
+  "workedFunction2": "分解脂肪",
+  "workedFunction3": "结合 DNA",
+  "workedFunction4": "转运糖类 · 固定对照",
+  "workedFunction5": "结合氧气",
+  "workedRankingRead": "<strong>目标在 6 条描述中排第 2。</strong>它高于固定对照，但“分解蛋白质”的得分更高。因此，RC 通过并不等于目标功能排名第一。",
+  "workedOutputTitle": "4. 保留完整记录，再解释它说明了什么",
+  "workedFieldCandidate": "序列 / 格式检查",
+  "workedFieldMargin": "目标 − 对照",
+  "workedFieldReference": "参考搜索记录",
+  "workedFieldRC": "RC 综合结果",
+  "workedFieldRank": "目标名次 / 名次倒数",
+  "workedFieldRecall": "是否进入前 5",
+  "workedAggregation": "<strong>从一条到一批：</strong>对每条序列的 RC（0 或 1）取平均，得到 RC 通过率；对名次倒数取平均，得到 MRR；对是否进入前 5（0 或 1）取平均，得到 Recall@5。这里的 0.50 是这条序列的名次倒数，不是一批序列的 MRR，也不是成功概率。",
+  "workedNextStep": "这份记录帮助你决定接下来检查什么：换更难区分的对照功能、检查结论对参考库与评分模型是否稳健，再通过实验检验实际功能。GROVE 把这些尚未解决的问题明确留下来。"
 };
 
 const metricCopy = {
@@ -241,6 +279,7 @@ function setLanguage(next, updateURL = false) {
     history.replaceState(null,'',url);
   }
   renderChart();
+  renderWorkedExample(next);
 }
 
 languageButton.hidden = false;
