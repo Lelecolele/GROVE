@@ -2,7 +2,7 @@
 
 # GROVE
 
-[项目网页（中文）](https://leleco.com.cn/GROVE/?lang=zh) · [Project website](https://leleco.com.cn/GROVE/) · [当前论文证据](site/EVIDENCE.md)
+[项目网页（中文）](https://lelecolele.github.io/GROVE/?lang=zh) · [Project website](https://lelecolele.github.io/GROVE/) · [当前论文证据](site/EVIDENCE.md)
 
 **GROVE: Rethinking Evaluation of Function-Conditioned Protein Design—Target Specificity or Reference Overlap?** 的代码、处理后数据与评测工具。论文已被 **AAAI 2027 接收**。
 

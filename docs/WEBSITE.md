@@ -1,10 +1,10 @@
 # Project website
 
-Primary URL (GitHub Pages): https://leleco.com.cn/GROVE/
+Primary URL (GitHub Pages): https://lelecolele.github.io/GROVE/
 
-Chinese: https://leleco.com.cn/GROVE/?lang=zh
+Chinese: https://lelecolele.github.io/GROVE/?lang=zh
 
-The account's user site binds `leleco.com.cn`, so GitHub Pages inherits that domain for this project. The default `https://lelecolele.github.io/GROVE/` address may redirect there. No additional domain purchase is needed for this deployment.
+The project uses GitHub Pages' free `github.io` address. The obsolete user-site custom-domain binding was removed with the owner's approval, so this project and the personal homepage use their default GitHub Pages URLs. No domain purchase is required.
 
 The static website lives in `site/`. English is the default; `?lang=zh` opens the Chinese version. There are no external font services, analytics, visitor accounts, or application backends.
 
