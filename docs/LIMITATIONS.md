@@ -1,6 +1,6 @@
 # Interpretation and limitations
 
-These notes cover the current manuscript summary in the READMEs and website. The repository's CPU replay and `paper/` source directory still correspond to the earlier released historical snapshot; current content excerpts and source-specific estimates are mapped in [site/EVIDENCE.md](../site/EVIDENCE.md).
+These notes cover the manuscript summary in the READMEs and website. The repository's CPU replay corresponds to the released historical data. Manuscript sources are no longer distributed; source identities and estimate conventions remain documented in [site/EVIDENCE.md](../site/EVIDENCE.md).
 
 - GROVE is a computational diagnostic framework. Alignment, predicted folding confidence, reference distance and annotations do not establish binding, biochemical activity, de novo provenance or independence from model training data.
 - Reference control and full-pool target ranking answer different questions. RC is conditional on the reference bank, search settings, threshold, eligibility and control text. A completed no-hit search is a distinct unresolved outcome, not measured zero identity or a global novelty certificate. Zero sentinels in historical files are not identity measurements.
@@ -11,4 +11,4 @@ These notes cover the current manuscript summary in the READMEs and website. The
 - Reported intervals are pointwise task-cluster intervals, not simultaneous guarantees across all analyses. Overlapping tasks, nested pilot/expanded studies and repeated seeds must not be counted as independent replications.
 - Duplicate text strings and optimistic ties remain part of the original specification-level ranking protocol. A tie-free uniform-ranking expectation is not an exact null distribution for duplicated texts.
 - Reranking metrics aligned with a selection objective are computational diagnostics. Pfam presence and structural confidence provide supporting context, not independent confirmation of the requested function. No new wet-lab measurements validate the generated candidates.
-- The release verifies retained historical scores and summaries without rerunning external scorers. Current-paper excerpts document additional results but do not imply that all extended raw inputs, score matrices, models or reference assets are publicly bundled.
+- The release verifies retained historical scores and summaries without rerunning external scorers. Website source notes document additional results but do not imply that all extended raw inputs, score matrices, models or reference assets are publicly bundled.

@@ -59,17 +59,17 @@ def main():
     args = parser.parse_args()
     paths = verify_manifest()
     print(f"[PASS] SHA-256: {len(paths)} payload files", flush=True)
+    # Manuscript-only audits require locally supplied paper sources; they are not
+    # part of this public code/data verification. Retained audit scripts remain available.
     checks = [
-        ("280 manuscript checks", ["src/grove_final_manuscript_claim_gate.py"]),
-        ("11 traceability checks", ["src/grove_reviewer_audit.py"]),
-        ("451-row structural scatter", ["paper/figures/build_fig3_data.py"]),
+        ("451-row structural scatter", ["scripts/figures/build_fig3_data.py"]),
         ("keyword reference-control aggregation", ["src/grove_w2_leaderboard_5sys.py"]),
         ("210-pair ESM3 bootstrap", ["src/grove_esm3_conditioned_matched_audit.py"]),
         ("candidate-level keyword table", ["scripts/replay_results.py"]),
         ("regression and input-validation tests", ["-m", "unittest", "discover", "-s", "tests", "-v"]),
     ]
     if args.figures:
-        checks.append(("four supplementary figures", ["paper/figures/gen_fig_supplement.py"]))
+        checks.append(("four supplementary figures", ["scripts/figures/gen_fig_supplement.py"]))
     with tempfile.TemporaryDirectory(prefix="grove-replay-") as temporary:
         sandbox = Path(temporary)
         for relative in paths:

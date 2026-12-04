@@ -10,7 +10,7 @@ Code, processed data, and evaluation tools for **GROVE: Rethinking Evaluation of
 
 [![Current paper Figure 1: GROVE inputs, reference control, same-task target ranking and candidate diagnostic vector](site/assets/workflow-current.svg)](site/assets/workflow-current.svg)
 
-[View full-size Figure 1](site/assets/workflow-current.svg) · [Manuscript content excerpts and provenance](site/EVIDENCE.md)
+[View full-size Figure 1](site/assets/workflow-current.svg) · [Result provenance and release scope](site/EVIDENCE.md)
 
 This README follows the **3 December 2026 manuscript and the current supplement’s Sections L–Q plus the R artifact map**, consistent with the project website. The repository provides CPU replay for its released historical candidate tables. Later manuscript comparisons are documented in [the evidence snapshot](site/evidence.json); not every underlying extended artifact is publicly released or covered by those replay commands.
 
@@ -88,7 +88,7 @@ The same 615 pairs use cyclic +7 controls and identity threshold 0.5. Difference
 
 Original search uses sensitivity 5.7 and at most 5 hits; sensitive search uses 7.5 and at most 300. PDFBench has 6,006 reference sequences; the fixed Swiss-Prot snapshot has 575,503. The threshold is unchanged. On the historical 210 pairs, replacing cyclic +7 with one semantic-hard control changes ProTrek’s PDFBench RC gain from +13.81 pp to −0.95 pp [−9.52, 7.62]. Full-pool ranking uses no sampled control and is unchanged by that control swap.
 
-Sources: [current main-paper evidence](site/manuscript/extended_results_main.tex), [supplementary L–Q protocols](site/manuscript/extended_results_supplement.tex), [three-seed ranking](site/manuscript/extended_seeds_table.tex), and [RC sensitivity](site/manuscript/extended_seed_rc_table.tex).
+Reported effects and source identities: [evidence snapshot](site/evidence.json). Manuscript files are not distributed in this code repository.
 
 ## Released evaluation data
 
@@ -100,7 +100,7 @@ Sources: [current main-paper evidence](site/manuscript/extended_results_main.tex
 
 These **3,061 released candidate rows** describe the historical ranking table, not the total scope of the current paper. The original 210-pair ESM3 comparison is a subset of the keyword comparison; the 260-row and 780-row CFP-Gen cohorts overlap. Later studies may reuse tasks. Do not sum these scopes into one independent cohort.
 
-Processed records are in `data/processed/`. Candidate IDs identify sequences; specification IDs are task-scoped. Raw benchmark caches, model weights, and full reference banks are obtained separately. See [data schemas and provenance](docs/DATA.md) and [the current artifact map](site/manuscript/supplement_artifact_map.tex).
+Processed records are in `data/processed/`. Candidate IDs identify sequences; specification IDs are task-scoped. Raw benchmark caches, model weights, and full reference banks are obtained separately. See [data schemas and provenance](docs/DATA.md) and [the evidence and release-scope notes](site/EVIDENCE.md).
 
 ## Install
 
@@ -137,8 +137,8 @@ The verifier checks `MANIFEST.sha256`, runs the historical analyses in a tempora
 | Six-system keyword comparison | `scripts/replay_results.py` | Table below |
 | Five-system complete reference control | `src/grove_w2_leaderboard_5sys.py` | `grove_w2_leaderboard_5sys.json` |
 | Matched ESM3 conditioning comparison | `src/grove_esm3_conditioned_matched_audit.py` | 210 pairs; complete RC 0.495 → 0.633 |
-| Structural/alignment scatter | `paper/figures/build_fig3_data.py` | 451 rows; Spearman 0.5365 |
-| Supplementary figures | `paper/figures/gen_fig_supplement.py` | Four figure PDFs |
+| Structural/alignment scatter | `scripts/figures/build_fig3_data.py` | 451 rows; Spearman 0.5365 |
+| Supplementary figures | `scripts/figures/gen_fig_supplement.py` | Four figure PDFs |
 
 `python verify_package.py` runs the first four analyses and their checks in an isolated copy. To also rebuild the supplementary figures, install a working `pdflatex` with the required Times/newtx fonts and run:
 
@@ -157,7 +157,7 @@ Set `GROVE_ASSET_ROOT` to the external asset directory and `GROVE_OUTPUT_ROOT` t
 ## What the verifier checks
 
 1. Every manifest-listed payload matches its SHA-256 digest.
-2. The 280 numerical/protocol assertions for the archived manuscript snapshot and 11 traceability assertions pass.
+2. Verification runs from the released code and data without requiring manuscript files.
 3. The structural scatter reconstructs 451 rows and the reported statistics.
 4. The keyword RC aggregation and matched ESM3 bootstrap reproduce the retained outputs.
 5. Eight regression/input-validation tests pass, including the published keyword table and missing-data checks.
@@ -189,4 +189,4 @@ Original GROVE code: [MIT License](LICENSE). Third-party software, benchmark-der
 
 **GROVE: Rethinking Evaluation of Function-Conditioned Protein Design—Target Specificity or Reference Overlap?** — AAAI 2027, accepted.
 
-[Current manuscript content excerpts](site/EVIDENCE.md) document the results summarized here and on the website, without author/contact metadata. The anonymous [main source](paper/main.tex) and [supplement source](paper/supplement.tex) under `paper/` are an earlier released snapshot. The excerpts are evidence records, not a standalone compilable paper package. The final proceedings citation and public paper PDF will be linked when available.
+This repository hosts code, processed data, reproduction tools, and project documentation. Manuscript PDFs, LaTeX sources, and supplementary-text excerpts are not distributed here. The final proceedings citation and public paper link will be added when available.

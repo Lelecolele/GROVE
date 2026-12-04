@@ -19,7 +19,7 @@ The static website lives in `site/`. English is the default; `?lang=zh` opens th
 - `site/results.js`: generated six-system keyword statistics. Do not edit manually.
 - `site/assets/workflow-current.svg`: direct SVG export of Figure 1 referenced by the 3 December 2026 manuscript.
 - `site/assets/workflow.svg`: archived figure generated from the earlier public paper snapshot; not used by the current page.
-- `site/EVIDENCE.md`, `site/evidence.json`, and `site/manuscript/`: current-manuscript source mapping, reported effects and content excerpts without author/contact metadata.
+- `site/EVIDENCE.md` and `site/evidence.json`: reported effects, historical source hashes, and release-scope notes. Manuscript source files and supplementary-text excerpts are not hosted in this repository.
 
 Regenerate the website assets from the released candidate tables:
 

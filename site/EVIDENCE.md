@@ -2,23 +2,11 @@
 
 This website summarizes the current manuscript and supplementary analyses. It preserves the original academic-page layout and uses the exact Figure 1 referenced by the current manuscript, converted directly to SVG. No new generation, model scoring, reference search or statistical experiment was performed for this update.
 
-## Source map
+## Source identities and released data
 
-The following content excerpts omit the manuscript author/contact metadata. They are readable evidence excerpts, not a standalone compilable paper package. Figure and manuscript rights remain separate from the website template and software licenses. Source SHA-256 hashes and displayed effects are recorded in [evidence.json](evidence.json).
+Manuscript PDFs, LaTeX sources, and supplementary-text excerpts are no longer distributed in this code repository. Historical source SHA-256 hashes and displayed effects remain recorded in [evidence.json](evidence.json); the source paths identify the research archive and are not downloadable repository files.
 
-- [paper/main.tex](manuscript/main-content.tex)
-- [paper/sections/extended_results_main.tex](manuscript/extended_results_main.tex)
-- [paper/sections/extended_results_supplement.tex](manuscript/extended_results_supplement.tex)
-- [paper/sections/extended_seeds_table.tex](manuscript/extended_seeds_table.tex)
-- [paper/sections/extended_seed_rc_table.tex](manuscript/extended_seed_rc_table.tex)
-- [paper/sections/extended_hard_table.tex](manuscript/extended_hard_table.tex)
-- [paper/sections/extended_systems_table.tex](manuscript/extended_systems_table.tex)
-
-- [Current supplementary artifact map](manuscript/supplement_artifact_map.tex).
-
-- [Current Figure 1](assets/workflow-current.svg), from `paper/figures/figure1_grove_overview.pdf`.
-
-The current supplement retains Sections L–Q and an R artifact map. The website follows that scope; previously drafted additional measurement/selection analyses are not presented as part of this manuscript.
+The website retains its project overview, result summaries, and [workflow illustration](assets/workflow-current.svg). Released input tables and replay coverage are described in the repository's [data guide](https://github.com/Lelecolele/GROVE/blob/main/docs/DATA.md) and [reproduction guide](https://github.com/Lelecolele/GROVE/blob/main/docs/REPRODUCIBILITY.md).
 
 ## What the comparisons mean
 
@@ -31,4 +19,4 @@ The current supplement retains Sections L–Q and an R artifact map. The website
 
 ## Public release and reproducibility scope
 
-The existing [repository paper directory](https://github.com/Lelecolele/GROVE/tree/main/paper) is an earlier released source snapshot. The content excerpts above document the current-paper additions used by this page. The repository's CPU replay commands reproduce its released historical tables, not every later experiment summarized here. Paths in the research archive do not imply that all underlying extended artifacts have already been publicly released. No public PDF URL, DOI, final proceedings record, or new contributor attribution is inferred from local files.
+The repository's CPU replay commands reproduce its released historical tables, not every later experiment summarized here. Paths in the research archive do not imply that all underlying extended artifacts have been publicly released. This repository now distributes code, data and documentation; manuscript files are maintained separately. No public PDF URL, DOI, or final proceedings record is inferred from local files.

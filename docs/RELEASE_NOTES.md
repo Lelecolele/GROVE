@@ -1,3 +1,10 @@
+# Code-focused update — 2026-12-05
+
+- Removed manuscript and supplement sources, AAAI formatting files, paper PDFs, and website manuscript excerpts from the current repository tree.
+- Retained all processed data, scorer and analysis code, and the project website. Figure-generation code and scatter data now live in `scripts/figures/`.
+- Removed paper-download links and updated the public verifier to run without manuscript files. Manuscript-only audit scripts remain available for use with separately supplied historical sources; their old results below are historical records.
+- Git history is retained. This update does not purge earlier commits.
+
 # Public release — 2026-12-02
 
 ## Source basis

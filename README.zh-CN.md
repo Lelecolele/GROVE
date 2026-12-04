@@ -10,7 +10,7 @@
 
 [![当前论文 Figure 1：输入、参考控制、同任务目标排序与候选诊断向量](site/assets/workflow-current.svg)](site/assets/workflow-current.svg)
 
-[查看完整 Figure 1](site/assets/workflow-current.svg) · [论文内容摘录与来源](site/EVIDENCE.md)
+[查看完整 Figure 1](site/assets/workflow-current.svg) · [结果来源与公开范围](site/EVIDENCE.md)
 
 本 README 依据 **2026 年 12 月 3 日论文，以及当前补充材料 L–Q 节和 R 节来源索引**更新，与项目网站一致。仓库支持已发布历史候选数据表的 CPU 重放；后续论文比较另见[证据快照](site/evidence.json)。这不表示所有扩展实验的底层材料都已公开，或都能由现有重放命令复现。
 
@@ -88,7 +88,7 @@
 
 原始搜索采用灵敏度 5.7、最多 5 个命中；高灵敏度搜索采用 7.5、最多 300 个命中。PDFBench 参考库含 6,006 条序列，固定 Swiss-Prot 快照含 575,503 条，比较时阈值不变。在历史 210 对中，将循环 +7 替换为单个语义困难对照，使 ProTrek 在 PDFBench 下的 RC 增益从 +13.81 pp 变为 −0.95 pp [−9.52, 7.62]。完整文本池排序不依赖抽样对照，不随这种对照替换而改变。
 
-来源：[当前主文证据](site/manuscript/extended_results_main.tex)、[补充材料 L–Q 协议](site/manuscript/extended_results_supplement.tex)、[三种子排序表](site/manuscript/extended_seeds_table.tex)与 [RC 敏感性表](site/manuscript/extended_seed_rc_table.tex)。
+结果与来源标识见[证据快照](site/evidence.json)。此代码仓库不再分发论文文件。
 
 ## 已发布的评测数据
 
@@ -100,7 +100,7 @@
 
 这 **3,061 条已发布候选记录**对应历史排序表，不是当前论文全部实验的总样本量。原始 ESM3 的 210 对分析是关键词比较的子集；260 行与 780 行 CFP-Gen 队列存在重叠。后续研究也可能复用任务，不能将各范围相加视为独立大队列。
 
-处理后数据位于 `data/processed/`。候选 ID 标识序列，规格 ID 在任务范围内有效。原始缓存、模型权重和完整参考库需单独获取，见[数据字段与来源](docs/DATA.md)及[当前来源索引](site/manuscript/supplement_artifact_map.tex)。
+处理后数据位于 `data/processed/`。候选 ID 标识序列，规格 ID 在任务范围内有效。原始缓存、模型权重和完整参考库需单独获取，见[数据字段与来源](docs/DATA.md)及[证据与公开范围说明](site/EVIDENCE.md)。
 
 ## 安装
 
@@ -137,8 +137,8 @@ python verify_package.py
 | 六系统关键词比较 | `scripts/replay_results.py` | 下表 |
 | 五系统完整参考控制 | `src/grove_w2_leaderboard_5sys.py` | `grove_w2_leaderboard_5sys.json` |
 | 匹配的 ESM3 条件生成比较 | `src/grove_esm3_conditioned_matched_audit.py` | 210 对；完整 RC 从 0.495 到 0.633 |
-| 结构与匹配度散点图 | `paper/figures/build_fig3_data.py` | 451 条记录；Spearman 0.5365 |
-| 补充图 | `paper/figures/gen_fig_supplement.py` | 4 张 PDF 图 |
+| 结构与匹配度散点图 | `scripts/figures/build_fig3_data.py` | 451 条记录；Spearman 0.5365 |
+| 补充图 | `scripts/figures/gen_fig_supplement.py` | 4 张 PDF 图 |
 
 `python verify_package.py` 在隔离副本中运行前四项分析及检查。若还要重建补充图，需要安装可用的 `pdflatex` 及 Times/newtx 字体包，然后运行：
 
@@ -157,7 +157,7 @@ python verify_package.py --figures
 ## 校验器检查什么
 
 1. 清单中的每个发布文件与 SHA-256 校验值一致。
-2. 历史论文快照的 280 项数值与协议检查、11 项可追溯性检查通过。
+2. 验证仅依赖公开代码和数据，不再要求论文源码。
 3. 散点图重建出 451 条记录及对应统计量。
 4. 关键词 RC 汇总和匹配 ESM3 bootstrap 重现保留结果。
 5. 8 项回归与输入验证测试通过，包括论文表格和缺失数据检查。
@@ -189,4 +189,4 @@ GROVE 原创代码采用 [MIT 许可证](LICENSE)。第三方软件、基准派�
 
 **GROVE: Rethinking Evaluation of Function-Conditioned Protein Design—Target Specificity or Reference Overlap?** — AAAI 2027，已接收。
 
-[当前论文内容摘录](site/EVIDENCE.md)记录本页和网站中的结果，不含作者及联系方式元数据。`paper/` 下的匿名[主文源码](paper/main.tex)与[补充材料源码](paper/supplement.tex)仍是较早发布快照。当前摘录用于证据查阅，不是可独立编译的完整论文包。正式出版引用与公开论文 PDF 将在可用时补充。
+本仓库主要提供代码、处理后数据、复现工具和项目说明，不再分发论文 PDF、LaTeX 源码或补充材料正文摘录。正式出版引用和公开论文链接将在可用时补充。

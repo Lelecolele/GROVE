@@ -8,14 +8,12 @@ Run `python verify_package.py` from the repository root after installing `requir
 
 | Analysis | Source | Expected result |
 |---|---|---|
-| Manuscript numerical/protocol assertions | `src/grove_final_manuscript_claim_gate.py` | 280/280 |
-| Traceability and claim wording | `src/grove_reviewer_audit.py` | 11/11; no forbidden affirmative overclaim matches |
-| Structural scatter | `paper/figures/build_fig3_data.py` | 451 rows; Spearman 0.5365; 130 opposing quadrants, split 65/65 |
+| Structural scatter | `scripts/figures/build_fig3_data.py` | 451 rows; Spearman 0.5365; 130 opposing quadrants, split 65/65 |
 | Five-system complete RC | `src/grove_w2_leaderboard_5sys.py` | All fields match; floating-point tolerance 1e-14 |
 | Matched ESM3 | `src/grove_esm3_conditioned_matched_audit.py` | 210 pairs; complete RC 0.495238 → 0.633333 |
 | Six-system keyword table | `scripts/replay_results.py` | README table reproduced from rows |
 
-The original audit names are historical filenames. Some assertions inspect retained summaries rather than regenerating underlying scores. Passing them does not imply all results have been independently recomputed.
+The manuscript-only helpers `src/grove_final_manuscript_claim_gate.py` and `src/grove_reviewer_audit.py` are retained as code, but are excluded from the public verifier because manuscript sources are no longer distributed. They require the corresponding historical `paper/main.tex` and `paper/supplement.tex` supplied locally. The default replay suite checks the released data and does not claim a fresh manuscript audit.
 
 ## Dependencies
 
@@ -27,9 +25,8 @@ The default requirements pin the versions tested for this public release: NumPy 
 python verify_package.py --figures
 ```
 
-This additionally rebuilds four supplementary figures in the temporary copy. A working `pdflatex` and the Times/newtx font packages used by the figure generator are required. To retain rendered outputs, run `python paper/figures/gen_fig_supplement.py` in a separate working copy; that historical script overwrites figure files. Pre-rendered PDFs are included.
+This additionally rebuilds four supplementary figures in the temporary copy. A working `pdflatex` and the Times/newtx font packages used by the figure generator are required. To retain rendered outputs, run `python scripts/figures/gen_fig_supplement.py` in a separate working copy; that historical script overwrites figure files. Figure outputs are generated locally; pre-rendered paper PDFs are not distributed.
 
-The manuscript snapshot can be compiled from `paper/` using `pdflatex`, `bibtex`, then two further `pdflatex` passes for `main.tex` and `supplement.tex`. Compiling does not turn this anonymous snapshot into a camera-ready edition.
 
 ## Paired bootstrap conventions
 

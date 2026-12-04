@@ -20,3 +20,10 @@ data/cache/
 .DS_Store
 data/processed/grove_final_manuscript_claim_gate.json
 data/processed/grove_reviewer_audit.json
+
+# Manuscripts are maintained separately from the public code release.
+/paper/
+/site/manuscript/
+/scripts/figures/*.pdf
+/scripts/figures/*.png
+/scripts/figures/*.svg

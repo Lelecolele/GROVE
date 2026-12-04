@@ -5,38 +5,31 @@
   "sources": [
     {
       "source": "paper/main.tex",
-      "sha256": "ffb9dde4fd163a53d0cd4eb9916707a64bc608a8990c987bf987238ef6fa4750",
-      "public_excerpt": "manuscript/main-content.tex"
+      "sha256": "ffb9dde4fd163a53d0cd4eb9916707a64bc608a8990c987bf987238ef6fa4750"
     },
     {
       "source": "paper/sections/extended_results_main.tex",
-      "sha256": "8de4dd305fa8abf158f61f47033296edab667ae1d558c765ef8c5d091428604f",
-      "public_excerpt": "manuscript/extended_results_main.tex"
+      "sha256": "8de4dd305fa8abf158f61f47033296edab667ae1d558c765ef8c5d091428604f"
     },
     {
       "source": "paper/sections/extended_results_supplement.tex",
-      "sha256": "e683bbe1b1e0accea999e31552af90353abbe990b54a8ad1736e0907e465227e",
-      "public_excerpt": "manuscript/extended_results_supplement.tex"
+      "sha256": "e683bbe1b1e0accea999e31552af90353abbe990b54a8ad1736e0907e465227e"
     },
     {
       "source": "paper/sections/extended_seeds_table.tex",
-      "sha256": "9384ce121a775065fd444db9fe38edf7557d44f768f75a2d7fe8b8340066406a",
-      "public_excerpt": "manuscript/extended_seeds_table.tex"
+      "sha256": "9384ce121a775065fd444db9fe38edf7557d44f768f75a2d7fe8b8340066406a"
     },
     {
       "source": "paper/sections/extended_seed_rc_table.tex",
-      "sha256": "edb1fbfed4f1a764d377f14b9856a6b748718551c9a7c013129c113936c017b6",
-      "public_excerpt": "manuscript/extended_seed_rc_table.tex"
+      "sha256": "edb1fbfed4f1a764d377f14b9856a6b748718551c9a7c013129c113936c017b6"
     },
     {
       "source": "paper/sections/extended_hard_table.tex",
-      "sha256": "5690432851c4c786731de27645f5f77c09b3816a747ab99eba183f6944a4a996",
-      "public_excerpt": "manuscript/extended_hard_table.tex"
+      "sha256": "5690432851c4c786731de27645f5f77c09b3816a747ab99eba183f6944a4a996"
     },
     {
       "source": "paper/sections/extended_systems_table.tex",
-      "sha256": "b5edfd871400f9bb79d5620f9ba592d1f3192b8f010551a2c0f505ed9d1976e3",
-      "public_excerpt": "manuscript/extended_systems_table.tex"
+      "sha256": "b5edfd871400f9bb79d5620f9ba592d1f3192b8f010551a2c0f505ed9d1976e3"
     },
     {
       "source": "paper/figures/figure1_grove_overview.pdf",
@@ -48,8 +41,7 @@
     },
     {
       "source": "paper/sections/supplement_artifact_map.tex",
-      "sha256": "7b297e599e8129d70f0fa5d3baa93fe1cbe2736a69064539e77c4f53762e456f",
-      "public_excerpt": "manuscript/supplement_artifact_map.tex"
+      "sha256": "7b297e599e8129d70f0fa5d3baa93fe1cbe2736a69064539e77c4f53762e456f"
     }
   ],
   "ranking_effects": [
@@ -135,5 +127,6 @@
       0.219
     ]
   },
-  "publication_scope": "Website figures, manuscript content excerpts and reported estimates. Repository CPU replay covers previously released historical candidate tables; not all extended experiment artifacts are publicly released."
+  "publication_scope": "Website figures, historical source identities and reported estimates. Manuscript files are not hosted here. Repository CPU replay covers previously released historical candidate tables; not all extended experiment artifacts are publicly released.",
+  "manuscript_distribution": "Manuscript files and excerpts are not hosted in this repository; source paths and hashes are historical provenance only."
 }
