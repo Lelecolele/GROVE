@@ -32,7 +32,7 @@ The bilingual page introduces the research question in plain language before the
 
 The first-reader review adds explicit evaluation inputs and outputs, three hypothetical result patterns, and explanations of generator/scorer roles and separate study populations. The paired-result summary distinguishes the higher combined RC pass rate from the lower reference-check pass rate in that experiment. Public replay instructions explicitly describe recomputation from retained tables, not new sequence generation or scoring.
 
-The complete worked example follows an invented 80-residue sequence from fixed inputs through eligibility, target-control margin, reference search, full-pool ranking and the retained output record. Its four selectable reference outcomes distinguish a passing identity, a close match, a completed no-hit search and an incomplete search. All example sequences, scores and search results are explicitly hypothetical and separate from research results.
+The complete worked example is collapsed by default and expands on demand. It follows an invented 80-residue sequence from fixed inputs through eligibility, target-control margin, reference search, full-pool ranking and the retained output record. Its four selectable reference outcomes distinguish a passing identity, a close match, a completed no-hit search and an incomplete search. All example sequences, scores and search results are explicitly hypothetical and separate from research results.
 
 ## Local preview
 

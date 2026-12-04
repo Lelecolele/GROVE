@@ -182,7 +182,9 @@ const chinese = {
   "workedFieldRank": "目标名次 / 名次倒数",
   "workedFieldRecall": "是否进入前 5",
   "workedAggregation": "<strong>从一条到一批：</strong>对每条序列的 RC（0 或 1）取平均，得到 RC 通过率；对名次倒数取平均，得到 MRR；对是否进入前 5（0 或 1）取平均，得到 Recall@5。这里的 0.50 是这条序列的名次倒数，不是一批序列的 MRR，也不是成功概率。",
-  "workedNextStep": "这份记录帮助你决定接下来检查什么：换更难区分的对照功能、检查结论对参考库与评分模型是否稳健，再通过实验检验实际功能。GROVE 把这些尚未解决的问题明确留下来。"
+  "workedNextStep": "这份记录帮助你决定接下来检查什么：换更难区分的对照功能、检查结论对参考库与评分模型是否稳健，再通过实验检验实际功能。GROVE 把这些尚未解决的问题明确留下来。",
+  "workedExpand": "展开完整例子",
+  "workedCollapse": "收起完整例子"
 };
 
 const metricCopy = {
