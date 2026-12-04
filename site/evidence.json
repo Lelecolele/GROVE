@@ -32,8 +32,9 @@
       "sha256": "b5edfd871400f9bb79d5620f9ba592d1f3192b8f010551a2c0f505ed9d1976e3"
     },
     {
-      "source": "paper/figures/figure1_grove_overview.pdf",
-      "sha256": "233fee20cbc03129d8dfc9f16c37f6b4f8d51d49d14682e51f64dfbaa2fa8345"
+      "source": "paper/figures/figure1_editable.svg",
+      "sha256": "7b45d03f817f661a71c444d5394cd3f1e1f4ff93b3ff414a455de37476cf940a",
+      "updated": "2026-12-05"
     },
     {
       "source": "paper/supplement.tex",

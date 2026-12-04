@@ -2,6 +2,8 @@
 
 The website summarizes the manuscript and supplementary analyses dated 3 December 2026. Reported estimates and source hashes are recorded in [evidence.json](evidence.json).
 
+Figure 1 was synchronized with the current editable manuscript SVG on 5 December 2026.
+
 ## Source identities and released data
 
 Source paths in the evidence record identify files in the research archive. The public repository hosts code and data; manuscript files are maintained separately.
