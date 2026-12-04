@@ -12,7 +12,7 @@ Code, processed data, and evaluation tools for **GROVE: Rethinking Evaluation of
 
 [View full-size Figure 1](site/assets/workflow-current.svg) · [Result provenance and release scope](site/EVIDENCE.md)
 
-This README follows the **3 December 2026 manuscript and the current supplement’s Sections L–Q plus the R artifact map**, consistent with the project website. The repository provides CPU replay for its released historical candidate tables. Later manuscript comparisons are documented in [the evidence snapshot](site/evidence.json); not every underlying extended artifact is publicly released or covered by those replay commands.
+This README follows the **5 December 2026 main paper and supplement, including Sections L–Q and the R artifact map**, consistent with the project website. The repository provides CPU replay for its released historical candidate tables. Later manuscript comparisons are documented in [the evidence snapshot](site/evidence.json); not every underlying extended artifact is publicly released or covered by those replay commands.
 
 ## Main findings
 
@@ -27,11 +27,19 @@ This README follows the **3 December 2026 manuscript and the current supplement�
 | Reference control (RC) | Does the candidate favor its target over a fixed control while clearing a declared-reference gate? | Candidate-level conjunction of eligibility, positive target–control margin, and reference-gate passage |
 | Same-task target ranking | Where does the assigned target rank against the complete same-task specification pool? | MRR, Recall@5, and median own-target rank |
 
-Fix the scorer, control mapping, text pool, reference bank, and threshold before comparison. Complete RC keeps every prespecified candidate in its denominator; ineligibility, undefined margins, or incomplete searches count as non-passes. Ranking requires all K scores, uses the better tied rank, and is computed without filtering on RC passage. Complete RC is **not** the product of marginal passage rates.
+Fix the scorer and control mapping before comparison. Keep the function pool, reference bank and search settings fixed as well. RC retains every prespecified candidate in its denominator. Ineligible sequences and undefined margins count as non-passes. Incomplete searches also count as non-passes. Historical ranking uses complete within-task score vectors and assigns the better rank to ties. Ranking is never filtered by RC passage. The external studies retain all 128 planned outputs per arm and assign zero reciprocal rank and Recall@5 to invalid outputs. Their average-rank tie convention gives the same valid-output ranks here because no target-score ties occurred. A completed search with no hits passes the operational reference gate. It remains recorded as “no hit” with identity unmeasured. Complete RC is the mean of candidate-level conjunctions.
 
-A completed search with no returned hit passes the operational reference gate, but **no-hit is a distinct unresolved outcome, not measured zero identity**. ProteinCLAP cross-scorer checks, semantic-hard controls, ESMFold pLDDT/pTM, Pfam-A/Pfam2GO, and sequence repetition provide supporting evidence; they do not become additional terms in either core audit.
+A completed search with no returned hit passes the operational reference gate. No-hit remains distinct from measured zero identity.
+
+ProteinCLAP repeats the margin and ranking analyses with another scorer and supports RC sensitivity checks. Semantic-hard controls change the fixed-control comparison. These robustness analyses are reported separately from the primary protocol. ESMFold confidence, Pfam annotations and sequence repetition remain supporting fields.
 
 ## Results
+
+### Reference calibration
+
+On 131 shared keyword tasks, retrieved proteins scored 10.73 on average versus 7.50 for CFP-Gen. On 325 description tasks, retrieval scored 13.92 versus 8.61 for ProDVa. Every retrieved sequence failed RC in both settings because it exactly matched a declared reference.
+
+Across all 780 CFP-Gen outputs, Recall@1 is 9.74% and Recall@5 is 28.08%; median target rank is 19.5. For the annotated references on 131 tasks, Recall@1 is 0.290 and Recall@5 is 0.573 with median rank 4. On the 75 tasks where the reference itself reaches the top five, CFP-Gen MRR is 0.299 versus 0.249 across all 131 reference tasks. Unconditioned models remain at 0.015–0.038 in both scopes.
 
 ### Keyword comparison
 
@@ -56,6 +64,9 @@ On 210 historical specification pairs under the original PDFBench protocol, Inte
 | Reference gate | 0.991 | 0.876 | −0.114 [−0.162, −0.067] |
 | Complete RC | 0.495 | 0.633 | +0.138 [0.057, 0.224] |
 | Target-ranking MRR | 0.021 | 0.152 | +0.131 [0.092, 0.171] |
+| Recall@5 | 0.014 | 0.219 | +0.205 [0.148, 0.267] |
+
+Median own-target rank falls from 140 to 32.
 
 These are task-matched outputs; the historical records do not establish equal decoding settings or lengths. The RC interval above follows the current main-paper table, as does the website. The archived audit JSON and the supplementary hard-control table retain an upper bound of 0.219; those source-specific estimates are preserved rather than overwritten. See [the estimate note](site/EVIDENCE.md#what-the-comparisons-mean).
 
@@ -73,7 +84,46 @@ Paired changes with pointwise 95% task-cluster bootstrap intervals; each resampl
 
 The 205-task ESM3 study shares weights, random state, sequence length, temperature, and decoding steps within pairs; five toxin-activity tasks were excluded before generation. It is separate from the historical 210-pair cohort. The external studies use a fixed 137-text EC pool. ZymCTRL permits unequal realized lengths and expanded after pilot inspection, so its intervals are descriptive. Cohorts and contrasts differ; effect sizes do not establish a universal generator ordering.
 
-**Sequence quality remains a limitation.** One residue supplies at least 90% of 431/615 unconditioned and 117/615 conditioned outputs. Removing pairs with either arm meeting that criterion leaves 153 pairs from 115 tasks. Task-weighted ΔMRR remains +0.2057 [0.1478, 0.2676] / +0.0981 [0.0590, 0.1425] for ProTrek / ProteinCLAP. This post-hoc subset changes the population and does not isolate the causal contribution of complexity.
+Ranking gains persist after removing extreme repetition. A single amino acid accounts for at least 90% of 431/615 unconditioned outputs and 117/615 conditioned outputs. Excluding pairs with either sequence meeting this threshold leaves 153 pairs from 115 tasks. With equal task weighting, ΔMRR is +0.2057 [0.1478, 0.2676] for ProTrek and +0.0981 [0.0590, 0.1425] for ProteinCLAP. This post-hoc subset changes the population. It supports a ranking effect beyond extreme repetition without isolating the contribution of sequence complexity.
+
+### Arm-level MRR in the new generation studies
+
+The table reports both arm means and their paired MRR differences for the three new generation studies. Reported differences use unrounded scores and may differ slightly from subtraction of the displayed arm means.
+
+| Study | Scorer | Unconditioned / shuffled MRR | Conditioned / correct MRR | ΔMRR [95% CI] |
+|---|---|---|---|---|
+| ESM3, 205 tasks × 3 seeds | ProTrek | 0.0158 | 0.1608 | +0.1449 [0.1141,0.1778] |
+| ESM3, 205 tasks × 3 seeds | ProteinCLAP | 0.0173 | 0.0976 | +0.0803 [0.0582,0.1046] |
+| CARE-derived ESM3, 64 × 2 | ProTrek | 0.0334 | 0.3577 | +0.3243 [0.2388,0.4118] |
+| CARE-derived ESM3, 64 × 2 | ProteinCLAP | 0.0332 | 0.1446 | +0.1114 [0.0548,0.1760] |
+| ZymCTRL, 64 × 2 | ProTrek | 0.0462 | 0.6736 | +0.6274 [0.5316,0.7206] |
+| ZymCTRL, 64 × 2 | ProteinCLAP | 0.0407 | 0.1675 | +0.1269 [0.0639,0.1960] |
+
+CARE-derived ESM3 and ZymCTRL use the same fixed pool of 137 distinct enzyme-function descriptions. ZymCTRL compares correct with shuffled EC labels and permits unequal realized lengths. Its 64-task set includes a 16-task pilot inspected before expansion, so aggregate intervals are descriptive. ProteinCLAP truncates inputs beyond 510 residues, affecting 32 correct-arm and 26 shuffled-arm outputs. One invalid shuffled output contributes zero reciprocal rank and Recall@5 within the unchanged 128-output denominator. The separate 16-task ESM3 result remains inconclusive.
+
+ZymCTRL also responds to the labels it actually receives. Scoring the shuffled outputs against their supplied labels gives MRR 0.6901 / 0.1774 under ProTrek / ProteinCLAP. Against the original intended targets, the same outputs score 0.0462 / 0.0407. This is an auxiliary comparison of the same sequences.
+
+### ESM3 results by random seed
+
+The 205-task ESM3 study holds model weights and random state fixed within each pair. Sequence length, sampling temperature and generation steps also match. Five toxin-activity tasks were excluded before generation. Each of the three seeds gives a positive ΔMRR with a pointwise 95% interval above zero under both scorers. Pooled intervals resample whole tasks while retaining all three seeds.
+
+| Seed · 205 pairs each | ProTrek ΔMRR [95% CI] | ProteinCLAP ΔMRR [95% CI] |
+|---|---|---|
+| 2026102901 | +0.1301 [0.0947, 0.1688] | +0.0834 [0.0571, 0.1126] |
+| 2026102902 | +0.1597 [0.1186, 0.2042] | +0.0692 [0.0434, 0.0971] |
+| 2026102903 | +0.1450 [0.1070, 0.1849] | +0.0882 [0.0611, 0.1180] |
+
+### Text-pool sensitivity
+
+All 210 historical ESM3 pairs remain in these comparisons. Ranking gains persist after exact-text deduplication and after removing alternatives with comparable full GO/InterPro label sets.
+
+| Pool policy | ProTrek ΔMRR [95% CI] | ProteinCLAP ΔMRR [95% CI] |
+|---|---|---|
+| Original · 260 entries | +0.1305 [0.0920, 0.1713] | +0.0930 [0.0658, 0.1225] |
+| Exact-text deduplication · 195 texts | +0.1384 [0.0998, 0.1792] | +0.1077 [0.0798, 0.1378] |
+| Comparable labels excluded · 166–195 texts | +0.2357 [0.1811, 0.2929] | +0.1704 [0.1295, 0.2133] |
+
+The last policy starts from deduplicated texts and removes non-target alternatives with full-label coverage in either direction on both GO and InterPro axes. The target representative is retained and both arms use the same alternatives. Gains compare arms within each policy. Removing alternatives can raise absolute MRR mechanically, so changes between policies do not measure better generation. Supplement Section L reports the full rules and intervals.
 
 ### Reference-search and control sensitivity
 
@@ -190,3 +240,14 @@ Original GROVE code: [MIT License](LICENSE). Third-party software, benchmark-der
 **GROVE: Rethinking Evaluation of Function-Conditioned Protein Design—Target Specificity or Reference Overlap?** — AAAI 2027, accepted.
 
 This repository hosts code, processed data, reproduction tools, and project documentation. Manuscript PDFs, LaTeX sources, and supplementary-text excerpts are not distributed here. The final proceedings citation and public paper link will be added when available.
+
+
+Authors: Leandro Yu Jin Liang¹, Bin Feng¹, Zi-Ang Ma², Jingyu Liu¹*, Ming Zhang¹*.
+
+* Corresponding authors.
+
+¹ State Key Laboratory of Multimedia Information Processing, School of Computer Science; PKU-Anker LLM Lab; Beijing Key Laboratory of Software and Hardware Cooperative Artificial Intelligence Systems; Peking University, Beijing, China.
+
+² Health Science Center, Peking University.
+
+Supported in part by the National Natural Science Foundation of China (Grant 62276002).

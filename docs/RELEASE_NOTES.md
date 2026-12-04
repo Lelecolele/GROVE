@@ -1,3 +1,12 @@
+# Paper and website synchronization — 2026-12-05
+
+- Synchronized the English and Chinese website and READMEs with the current main paper and supplement.
+- Updated the abstract, manuscript date, complete affiliation details, funding acknowledgment and source-file hashes.
+- Added the description-task calibration, historical Recall@5 and median rank, new-generation arm means, individual ESM3 seeds and text-pool sensitivity.
+- Clarified external-study validity rules, tie handling, ProteinCLAP truncation and the distinction between robustness checks and supporting diagnostics.
+- Retained the separate inconclusive comparison, reference/control sensitivity and low-complexity analysis.
+- Kept all historical processed data, replay scripts and generated chart data unchanged. Full manuscript files remain outside the public repository.
+
 # Code-focused update — 2026-12-05
 
 - Removed manuscript and supplement sources, AAAI formatting files, paper PDFs, and website manuscript excerpts from the current repository tree.

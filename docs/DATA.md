@@ -22,11 +22,11 @@ This release is assembled from the retained anonymous code/data and manuscript-s
 
 Candidate IDs are join keys. Specification IDs are meaningful **within a task**; use `(task, spec_id)` when crossing task pools. A candidate row is not necessarily an independent biological sample.
 
-The 260 keyword specification rows contain **195 distinct exact text strings**. The published ranking protocol retains specification rows rather than deduplicating their text. The scorer uses rank = 1 + the number of strictly greater scores, so exact ties receive the best tied rank. Reinterpretations using deduplicated texts or pessimistic tie handling are different evaluation settings.
+The 260 keyword specification rows contain **195 distinct exact text strings**. The original released ranking protocol retains specification rows rather than deduplicating their text. The current paper separately reports exact-text deduplication and annotation-based pool sensitivity. The scorer uses rank = 1 + the number of strictly greater scores, so exact ties receive the best tied rank. Reinterpretations using deduplicated texts or pessimistic tie handling are different evaluation settings.
 
 ## Reference-search semantics
 
-The main identity statistic is the maximum identity among hits returned by the declared MMseqs2 search. A completed search with no returned hit is encoded as zero. This is a censored search result, not a measured zero global sequence similarity. The declared-reference gate passes identity ≤ 0.5; the keyword eligibility range is 40–400 canonical residues and the description range 40–600.
+The main identity statistic is the maximum identity among hits returned by the declared MMseqs2 search. Some released historical tables encode a completed search with no returned hit using a zero sentinel. Read that sentinel with its hit/no-hit status; the current diagnostic record leaves identity unmeasured for no-hit. This is a censored search result, not a measured zero global sequence similarity. The declared-reference gate passes identity ≤ 0.5; the keyword eligibility range is 40–400 canonical residues and the description range 40–600.
 
 ## Historical and superseded summaries
 
@@ -39,3 +39,10 @@ Legacy names including `honest_success`, `pct_novel`, `grounded_success`, and `l
 ## Known provenance gaps
 
 The retained raw PDFBench cache has no published hashes in this package. Swiss-Prot has a snapshot timestamp and FASTA hash but no retained release identifier; Pfam-A has a content hash but no retained release label. These gaps prevent claiming bit-for-bit end-to-end regeneration from this repository alone.
+
+
+## Current-paper extensions and public replay
+
+The current paper reports new ESM3 generation on 205 tasks with three seeds and separate CARE-derived ESM3 and ZymCTRL contrasts on 64 tasks with two seeds. These reported summaries are recorded in site/evidence.json. Their full candidate sequences and score matrices are not all part of this public release.
+
+The external contrasts keep all 128 planned outputs per arm. Invalid outputs contribute zero reciprocal rank and Recall@5. Their validity rules differ from the historical PDFBench length ranges. ZymCTRL permits canonical sequences of length 40–512, while ProteinCLAP truncates inputs above 510 residues. These conventions describe the manuscript experiments and do not change the historical replay tables.
