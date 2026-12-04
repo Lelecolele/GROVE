@@ -2,7 +2,7 @@ English | [简体中文](README.zh-CN.md)
 
 # GROVE
 
-[Project website](https://grove-aaai2027.kajiyuki02.chatgpt.site/) · [项目网页（中文）](https://grove-aaai2027.kajiyuki02.chatgpt.site/?lang=zh) · [Current-paper evidence](site/EVIDENCE.md)
+[Project website](https://leleco.com.cn/GROVE/) · [项目网页（中文）](https://leleco.com.cn/GROVE/?lang=zh) · [Current-paper evidence](site/EVIDENCE.md)
 
 Code, processed data, and evaluation tools for **GROVE: Rethinking Evaluation of Function-Conditioned Protein Design—Target Specificity or Reference Overlap?**, accepted at **AAAI 2027**.
 

@@ -1,6 +1,10 @@
 # Project website
 
-Public URL: https://grove-aaai2027.kajiyuki02.chatgpt.site/
+Primary URL (GitHub Pages): https://leleco.com.cn/GROVE/
+
+Chinese: https://leleco.com.cn/GROVE/?lang=zh
+
+The account's user site binds `leleco.com.cn`, so GitHub Pages inherits that domain for this project. The default `https://lelecolele.github.io/GROVE/` address may redirect there. No additional domain purchase is needed for this deployment.
 
 The static website lives in `site/`. English is the default; `?lang=zh` opens the Chinese version. There are no external font services, analytics, visitor accounts, or application backends.
 
@@ -44,6 +48,10 @@ Open http://127.0.0.1:8765/ and check desktop/mobile layouts, all three chart me
 
 ## Publication
 
-The public page is hosted independently with Sites; it does not depend on the account's GitHub Pages custom domain. Website source remains in this repository. To publish an update, regenerate the assets, copy the reviewed `site/` payload into the existing Sites deployment checkout's `dist/`, and publish a new version of that same Site. Keep the deployment manifest and all hosting credentials outside this public repository. Committing here alone does not publish a new hosted version.
+GitHub Pages publishes `site/` using `.github/workflows/pages.yml`. Reviewed changes to `site/` pushed to `main` trigger deployment automatically; the workflow can also be dispatched manually. It uploads only the static website, not the repository root, and does not regenerate research outputs. The repository Pages source is GitHub Actions, and the `github-pages` environment permits `main`.
+
+Use relative asset paths so the site works under `/GROVE/`. Keep the README links, canonical URL and Open Graph URL aligned with the actual Pages address. Run `python scripts/update_manifest.py` after source changes and verify the manifest before committing.
+
+The earlier Sites deployment at https://grove-aaai2027.kajiyuki02.chatgpt.site/ remains a separate copy. GitHub Pages updates do not automatically publish to Sites; updating that copy requires the existing Sites deployment checkout and its publication workflow. Hosting credentials and deployment manifests stay outside this public repository.
 
 The page links to released manuscript sources. Its author order, affiliations, and corresponding-author markers follow the user-confirmed manuscript author block. Only Leandro Yu Jin Liang links to the maintainer GitHub profile; coauthors are plain text. It does not invent a DOI, final bibliographic record, or camera-ready PDF URL. Original code follows the repository MIT license; manuscript and figure rights remain governed by `THIRD_PARTY_NOTICES.md`.
