@@ -246,8 +246,11 @@ Authors: Leandro Yu Jin Liang¹, Bin Feng¹, Zi-Ang Ma², Jingyu Liu¹*, Ming Zh
 
 * Corresponding authors.
 
-¹ State Key Laboratory of Multimedia Information Processing, School of Computer Science; PKU-Anker LLM Lab; Beijing Key Laboratory of Software and Hardware Cooperative Artificial Intelligence Systems; Peking University, Beijing, China.
+¹ State Key Laboratory of Multimedia Information Processing, School of Computer Science,  
+PKU-Anker LLM Lab, Beijing Key Laboratory of Software and Hardware  
+Cooperative Artificial Intelligence Systems,  
+Peking University, Beijing, China
 
-² Health Science Center, Peking University.
+² Health Science Center, Peking University
 
 Supported in part by the National Natural Science Foundation of China (Grant 62276002).

@@ -246,8 +246,11 @@ GROVE 原创代码采用 [MIT 许可证](LICENSE)。第三方软件、基准派�
 
 * 通讯作者。
 
-¹ State Key Laboratory of Multimedia Information Processing, School of Computer Science; PKU-Anker LLM Lab; Beijing Key Laboratory of Software and Hardware Cooperative Artificial Intelligence Systems; Peking University, Beijing, China.
+¹ State Key Laboratory of Multimedia Information Processing, School of Computer Science,  
+PKU-Anker LLM Lab, Beijing Key Laboratory of Software and Hardware  
+Cooperative Artificial Intelligence Systems,  
+Peking University, Beijing, China
 
-² Health Science Center, Peking University.
+² Health Science Center, Peking University
 
 本研究部分受国家自然科学基金项目资助（项目编号 62276002）。
